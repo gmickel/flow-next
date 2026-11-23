@@ -4,6 +4,12 @@ All notable changes to the flow-next.
 
 Flow-Next changed shape with 5.0.0. One command, `/flow-next:flow`, reads whatever you have and picks the route, and `flow --auto` runs the same route unattended. If you are arriving from 4.x, start with [the 5.0.0 entry](#flow-next-500---2026-09-12) and [the flow skill](plugins/flow-next/skills/flow-next-flow/SKILL.md) before reading the items below.
 
+## Unreleased
+
+### Fixed
+
+- **Landing can select specifications without traversing a repository-wide tree.** It reads the specification and task entries at the immutable pull request head and, when needed, base commit in one GraphQL request per snapshot. Unreadable or incomplete required evidence stops for a person.
+
 ## [flow-next 9.20.3] - 2026-12-12
 
 ### Fixed
