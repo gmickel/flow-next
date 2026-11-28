@@ -12,6 +12,6 @@ Check `.flow/tasks/` for unfinished tasks on open specs and move what remains in
 
 Keep the `.flow/config.json` keys Flow reads: `tracker.type`, `tracker.readyState`, `tracker.perTracker`, `tracker.resolved`, and `tracker.transport`. Linked issues keep working because `edge` still reads and writes Classic's markers.
 
-List every remaining Classic artefact with what it was for—`.flow/tasks/`, `.flow/memory/`, `.flow/review-receipts/`, `.flow/artifacts/`, `.flow/meta.json`, `.flow/.flow_version`, unused `.flow/config.json` keys, spec JSON twins, and runtime state—and delete only what the person approves.
+List every remaining Classic artefact with what it was for—`.flow/tasks/`, `.flow/memory/`, `.flow/review-receipts/`, `.flow/artifacts/`, `.flow/meta.json`, `.flow/.flow_version`, unused `.flow/config.json` keys, spec JSON twins, and runtime state—and delete only what the person approves; leave `.flow/memory/` when anything in the repository still reads it.
 
 In `CLAUDE.md` / `AGENTS.md`, replace Classic's block with the sentence from `prime.md`: `Use the Flow skill for development work in this repository.`

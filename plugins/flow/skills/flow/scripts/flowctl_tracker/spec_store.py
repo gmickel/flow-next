@@ -125,15 +125,6 @@ def _parse_blocks(yaml_text: str) -> list[tuple[str, Any, list[str]]]:
                 if sm:
                     mapping[sm.group(1)] = _unquote(sm.group(2))
             entries.append((key, mapping, raw_lines))
-        elif key == "repos":
-            items: list[str] = []
-            for sub in raw_lines[1:]:
-                lm = re.match(r"^\s*-\s*(.+?)\s*$", sub)
-                if lm:
-                    val = _unquote(lm.group(1))
-                    if val is not None:
-                        items.append(val)
-            entries.append((key, items, raw_lines))
         elif key in ("id", "title"):
             entries.append((key, _unquote(rest), raw_lines))
         else:
