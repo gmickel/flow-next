@@ -7,8 +7,7 @@ title: <title>
 #   identifier: "<key>"
 #   url: "<url>"
 #   snapshot: "sha256:<hash>"
-# repos:
-#   - <repo>
+# repo: <owner/name>        # when the work is in another repository, as the forge writes it
 # after: [<spec-id>, ...]   # specs that must be finished before this one starts; one line
 ---
 

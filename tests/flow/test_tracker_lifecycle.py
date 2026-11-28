@@ -1294,9 +1294,7 @@ class Round6LockedCollisionScan(unittest.TestCase):
                 "---\n"
                 "id: fn-1-demo\n"
                 "title: Demo Spec\n"
-                "repos:\n"
-                "  - api\n"
-                "  - web\n"
+                "repo: o/api\n"
                 "custom_owner: team-core\n"
                 "---\n"
                 + body
@@ -1313,7 +1311,7 @@ class Round6LockedCollisionScan(unittest.TestCase):
             _fm, _eol, after_body = SS.split_frontmatter(after)
             self.assertEqual(after_body, body)
             doc, _ = SS.load_spec_doc(path)
-            self.assertEqual(doc["repos"], ["api", "web"])
+            self.assertEqual(doc["repo"], "o/api")
             self.assertEqual(doc["custom_owner"], "team-core")
             self.assertEqual(doc["tracker"]["id"], GH_NODE)
             self.assertEqual(doc["tracker"]["identifier"], "#42")
@@ -1324,8 +1322,7 @@ class Round6LockedCollisionScan(unittest.TestCase):
                 "---\r\n"
                 "id: fn-2-crlf\r\n"
                 "title: CRLF Spec\r\n"
-                "repos:\r\n"
-                "  - api\r\n"
+                "repo: o/api\r\n"
                 "custom_owner: team-core\r\n"
                 "---\r\n"
                 + body_crlf
@@ -1346,7 +1343,7 @@ class Round6LockedCollisionScan(unittest.TestCase):
             self.assertEqual(after_crlf_body, body_crlf)
             self.assertTrue(raw_bytes.endswith(body_crlf.encode("utf-8")))
             doc2, _ = SS.load_spec_doc(path_crlf)
-            self.assertEqual(doc2["repos"], ["api"])
+            self.assertEqual(doc2["repo"], "o/api")
             self.assertEqual(doc2["custom_owner"], "team-core")
             self.assertEqual(doc2["tracker"]["id"], "I_kwDOTestNode2")
             self.assertEqual(doc2["tracker"]["identifier"], "#43")
