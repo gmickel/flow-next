@@ -21,7 +21,7 @@ Stages are `spec`, `build`, `review`, `pr`, and `land`; use `-` for `spec` or `s
 - `ADVANCED`: the spec has merged (`merged=<sha>`), or its PR entered a merge queue.
 - `NO_WORK`: nothing eligible to run.
 - `DEFERRED_TO_LAND`: the PR is open, waiting on merge consent or the caller.
-- `BLOCKED`: a transient failure stopped the run; nothing changed.
+- `BLOCKED`: a transient failure or an expired wait stopped the run; running the same invocation again is safe.
 - `ASKED`: posted closing questions on an issue that missed the bar and moved it out of ready.
 - `NEEDS_HUMAN`: stopped for a person on any other decision or failure after posting and un-readying the item.
 - `GOAL_MET`: all criteria of a goal spec are met.
