@@ -17,7 +17,7 @@ For "what would you do", name the route and reason without editing. With no inpu
 
 ## Playbooks
 
-- **Unattended:** `unattended` (`--auto` spec, one step per invocation for a scheduler, or `--auto` with no item and no tracker linked), `issue-start` (`--auto` with `--from-issue`, or no item when tracker linked).
+- **Unattended:** `unattended` (`--auto` spec, or `--auto` with no item and no tracker linked), `issue-start` (`--auto` with `--from-issue`, or no item when tracker linked).
 - **Kind:** `defect` (bug/failure), `cleanup` (behaviour-preserving refactor), `measure` (slowness, one-off metric, prompt/skill/instruction edit), `hill-climb` (iterating a metric to target), `question` (read-only how/why or profile/trace/crash diagnosis), `prototype` (observable design fork), `repeated-mistake` (recurring agent mistake).
 - **Delivery:** `orchestrate` (another model/harness when asked), `review` (work, branch, diff, or merge safety), `pr` (open/update PR), `feedback` (PR comments), `land` (merge, or through merge).
 - **Proof and setup:** `prove-live` (live proof for observable behaviour or reproduced defects), `prime` (ready a repo), `doctor` (setup check), `tracker` (link/check issue), `port` (convert Flow-Next Classic repo).
