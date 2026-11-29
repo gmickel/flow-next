@@ -18,9 +18,9 @@ End with exactly one fixed line parsed by outside tools:
 
 Stages are `spec`, `build`, `review`, `pr`, and `land`; use `-` for `spec` or `stage` when none applies. Include `pr=<number>` in `reason` once a PR exists, and `merged=<sha>` after a merge.
 
-- `ADVANCED`: moved the work forward with nothing waiting on a person and no PR offered for merge—the PR is open but not yet ready (checks still running), or the spec has merged (`merged=<sha>`).
+- `ADVANCED`: the spec has merged (`merged=<sha>`), or its PR entered a merge queue.
 - `NO_WORK`: nothing eligible to run.
-- `DEFERRED_TO_LAND`: the PR is ready to merge, waiting on merge consent or the caller.
+- `DEFERRED_TO_LAND`: the PR is open, waiting on merge consent or the caller.
 - `BLOCKED`: a transient failure stopped the run; nothing changed.
 - `ASKED`: posted closing questions on an issue that missed the bar and moved it out of ready.
 - `NEEDS_HUMAN`: stopped for a person on any other decision or failure after posting and un-readying the item.
