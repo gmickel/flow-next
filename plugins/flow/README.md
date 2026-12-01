@@ -49,7 +49,8 @@ Plain words work on every host. Where a host loads stage aliases:
 | Claude Code, Factory Droid, Grok Build | `/flow:go`, `/flow:spec`, `/flow:review`, `/flow:pr`, `/flow:feedback`, `/flow:land`, `/flow:prime`, `/flow:doctor` |
 | Cursor | `/flow-go`, `/flow-land`, … (`/flow:` also accepted) |
 | Codex | `$flow` or plain words |
-| OpenCode, Muse Code, Antigravity CLI | Plain words via `flow` |
+| OpenCode, Muse Code | Plain words via `flow` |
+| Antigravity CLI | `/flow:flow <request>`, or plain words |
 | pi | `/skill:flow`, or plain words |
 
 ## Host notes
