@@ -6,13 +6,13 @@
   },
   "metadata": {
     "description": "Spec-driven agentic SDLC for Claude Code and Factory Droid. Ships Flow-Next One (flow) and Flow-Next Classic (flow-next).",
-    "version": "9.20.1"
+    "version": "9.20.2"
   },
   "plugins": [
     {
       "name": "flow-next",
       "description": "Flow-Next Classic. Zero-dependency, spec-driven agentic SDLC: durable specs, context-fit plans, re-anchored workers, adversarial cross-model review, and receipts. Includes 21 subagents, 26 commands, 29 skills.",
-      "version": "9.20.1",
+      "version": "9.20.2",
       "author": {
         "name": "Gordon Mickel",
         "email": "gordon@mickel.tech",
@@ -31,7 +31,7 @@
     {
       "name": "flow",
       "description": "Flow-Next One: spec-driven agentic development with one router, cross-model review, and git-native state.",
-      "version": "0.2.4",
+      "version": "0.2.5",
       "author": {
         "name": "Gordon Mickel",
         "email": "gordon@mickel.tech",
