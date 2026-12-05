@@ -11,7 +11,7 @@
     {
       "name": "flow-next",
       "source": "./plugins/flow-next",
-      "description": "Flow-Next Classic: zero-dependency, spec-driven agentic SDLC: durable specs, context-fit plans, re-anchored workers, adversarial cross-model review, and receipts."
+      "description": "Flow-Next Classic. Zero-dependency, spec-driven agentic SDLC: durable specs, context-fit plans, re-anchored workers, adversarial cross-model review, and receipts."
     }
   ]
 }
