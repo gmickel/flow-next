@@ -1,7 +1,7 @@
 {
   "name": "flow-next",
   "version": "9.20.1",
-  "description": "Zero-dependency, spec-driven agentic SDLC: durable specs, context-fit plans, re-anchored workers, adversarial cross-model review, and receipts. Includes 21 subagents, 26 commands, 29 skills.",
+  "description": "Flow-Next Classic: zero-dependency, spec-driven agentic SDLC: durable specs, context-fit plans, re-anchored workers, adversarial cross-model review, and receipts. Includes 21 subagents, 26 commands, 29 skills.",
   "author": {
     "name": "Gordon Mickel",
     "email": "gordon@mickel.tech",

@@ -5,13 +5,13 @@
     "url": "https://github.com/gmickel"
   },
   "metadata": {
-    "description": "Spec-driven agentic SDLC for Claude Code and Factory Droid. Ships flow-next: zero-dep, durable specs, unattended flow --auto runs.",
+    "description": "Spec-driven agentic SDLC for Claude Code and Factory Droid. Ships Flow-Next One (flow) and Flow-Next Classic (flow-next).",
     "version": "9.20.1"
   },
   "plugins": [
     {
       "name": "flow-next",
-      "description": "Zero-dependency, spec-driven agentic SDLC: durable specs, context-fit plans, re-anchored workers, adversarial cross-model review, and receipts. Includes 21 subagents, 26 commands, 29 skills.",
+      "description": "Flow-Next Classic: zero-dependency, spec-driven agentic SDLC: durable specs, context-fit plans, re-anchored workers, adversarial cross-model review, and receipts. Includes 21 subagents, 26 commands, 29 skills.",
       "version": "9.20.1",
       "author": {
         "name": "Gordon Mickel",
@@ -30,7 +30,7 @@
     },
     {
       "name": "flow",
-      "description": "Flow-Next One (preview): spec-driven agentic development with one router, cross-model review, and git-native state.",
+      "description": "Flow-Next One: spec-driven agentic development with one router, cross-model review, and git-native state.",
       "version": "0.2.4",
       "author": {
         "name": "Gordon Mickel",
@@ -41,8 +41,7 @@
       "tags": [
         "claude-code",
         "plugin",
-        "workflow",
-        "preview"
+        "workflow"
       ],
       "source": "./plugins/flow"
     }
