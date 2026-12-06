@@ -1640,6 +1640,31 @@ class NotRequiredTerminalLabel(unittest.TestCase):
             self.assertEqual(added, [{"labels": ["status:done"]}])
 
 
+class SpecWhoseWorkIsInAnotherRepository(unittest.TestCase):
+    def test_done_is_reached_from_the_pull_request_in_the_repository_the_spec_names(self) -> None:
+        with tempfile.TemporaryDirectory() as tmp:
+            flow = Path(tmp) / ".flow"
+            path = _write_flow(flow, gh_cfg(), tracker={"id": GH_NODE, "identifier": "#42", "url": "u"})
+            path.write_text(path.read_text(encoding="utf-8").replace(
+                "id: fn-1-demo\n", "id: fn-1-demo\nrepo: o/api\n"), encoding="utf-8")
+            ex = fake_execute({
+                "status-parent-read": ok(_gh_parent(state="open", labels=["status:in_review"])),
+                "merge-evidence": ok([{"state": "MERGED", "number": 7}]),
+                "status-set": ok({"node_id": GH_NODE, "number": 42, "state": "closed",
+                                  "state_reason": "completed"}),
+                "status-label-rm": empty_ok(),
+                "status-label-add": ok([{"name": "status:done"}]),
+                "status-label-readback": ok([{"name": "status:done"}]),
+            })
+            out = S.status(flow, "fn-1-demo", to="done", branch="fn-1-demo", execute=ex)
+            self.assertNotIsInstance(out, TrackerError, out)
+            self.assertEqual(out["kind"], "applied")
+            probes = [list(c.url_or_argv) for c in ex.calls if c.op.startswith("merge-evidence")]
+            self.assertEqual([argv[:3] for argv in probes], [["gh", "pr", "list"], ["gh", "pr", "view"]])
+            for argv in probes:
+                self.assertEqual(argv[argv.index("--repo") + 1], "o/api")
+
+
 class AliasedStateIdReads(unittest.TestCase):
     """PR #246 wave-14 P2: non-injective slot->id maps (sanctioned aliasing
     via --select) must read deterministically. The reverse map picks the
