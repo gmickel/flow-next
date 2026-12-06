@@ -20,6 +20,12 @@ Use one of the two per repository. With both active in the same repository, requ
 - **Other hosts** have no per-repository switch: install one or the other.
 - Add the repo line above. In a repository that carries it, development requests go to this plugin.
 
+## Specs in one repository, code in another
+
+A spec can live in one repository and name the repository its work is in with one frontmatter line, `repo: <owner/name>`. Started in the repository that holds the spec, Flow builds in the other one, follows that repository's instruction files, and opens the pull request there. The spec stays where it lives: its finished copy waits on a pushed branch there and is merged once the work's pull request has merged, by the same run or the next one.
+
+Flow looks for the other repository where your instruction file says it is, then in a directory beside the one it started in. An attended run asks when it finds neither; an unattended run does not start that spec and says so. The session must be able to write in the other directory, which some sandboxes do not allow by default.
+
 ## Install
 
 - **Claude Code:** `/plugin marketplace add gmickel/flow-next`, then `/plugin install flow@flow-next`. To enable it for one repository only, run `claude plugin install flow@flow-next --scope local` in that repository.

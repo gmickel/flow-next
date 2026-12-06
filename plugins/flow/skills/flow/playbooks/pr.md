@@ -1,6 +1,6 @@
 # Pull Request
 
-Commit any spec on the same branch as the code before opening. When this PR completes a spec that sits in `.flow/specs/open/` or `.flow/specs/parked/`, move it to `.flow/specs/` with `git mv` in a commit of its own, and fix any reference to the old path inside the repository in that commit. Do this before opening the PR, never while landing—except for a working copy declared by the invocation, which is never committed or moved; name its spec id and home repository in the PR body instead. Write the PR body directly, and never overwrite a body a person edited without asking.
+Commit any spec on the same branch as the code before opening. When this PR completes a spec that sits in `.flow/specs/open/` or `.flow/specs/parked/`, move it to `.flow/specs/` with `git mv` in a commit of its own, and fix any reference to the old path inside the repository in that commit. Do this before opening the PR, never while landing—except for a working copy declared by the invocation, which is never committed or moved; name its spec id and home repository in the PR body instead. A spec whose `repo` names another repository is committed and moved in its home repository instead, on its own branch, once this PR is open (`spec.md`). Write the PR body directly, and never overwrite a body a person edited without asking.
 
 ## Body layout
 
