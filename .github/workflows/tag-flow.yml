@@ -1,0 +1,48 @@
+name: Tag Flow Release
+
+# Tags a Flow-Next One version (flow-v<version>) on the first main commit that
+# carries it, and only after "Test Flow Plugin" passed on that commit's push.
+on:
+  workflow_run:
+    workflows: ["Test Flow Plugin"]
+    types: [completed]
+    branches: [main]
+
+concurrency:
+  group: flow-release-tag
+  cancel-in-progress: false
+
+jobs:
+  tag:
+    if: >-
+      github.event.workflow_run.conclusion == 'success' &&
+      github.event.workflow_run.event == 'push' &&
+      github.event.workflow_run.head_branch == 'main' &&
+      github.event.workflow_run.head_repository.full_name == github.repository
+    timeout-minutes: 5
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.workflow_run.head_sha }}
+
+      - name: Tag the version this commit carries, once
+        env:
+          SHA: ${{ github.event.workflow_run.head_sha }}
+        run: |
+          VERSION="$(jq -r .version plugins/flow/plugin.json)"
+          if ! printf '%s' "$VERSION" | grep -Eq '^[0-9]+\.[0-9]+\.[0-9]+$'; then
+            echo "::error::plugins/flow/plugin.json has no plain x.y.z version: $VERSION"
+            exit 1
+          fi
+          TAG="flow-v$VERSION"
+          if git ls-remote --exit-code --tags origin "refs/tags/$TAG" >/dev/null; then
+            echo "$TAG already exists; nothing to do."
+            exit 0
+          fi
+          git tag "$TAG" "$SHA"
+          git push origin "refs/tags/$TAG"
+          echo "Tagged $SHA as $TAG."
