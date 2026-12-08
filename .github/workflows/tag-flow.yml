@@ -1,16 +1,12 @@
 name: Tag Flow Release
 
-# Tags a Flow-Next One version (flow-v<version>) on the first main commit that
-# carries it, and only after "Test Flow Plugin" passed on that commit's push.
+# Tags a Flow-Next One version (flow-v<version>) on the main commit that sets
+# it, and only after "Test Flow Plugin" passed on that commit's push.
 on:
   workflow_run:
     workflows: ["Test Flow Plugin"]
     types: [completed]
     branches: [main]
-
-concurrency:
-  group: flow-release-tag
-  cancel-in-progress: false
 
 jobs:
   tag:
@@ -28,8 +24,9 @@ jobs:
       - uses: actions/checkout@v4
         with:
           ref: ${{ github.event.workflow_run.head_sha }}
+          fetch-depth: 2
 
-      - name: Tag the version this commit carries, once
+      - name: Tag the version this commit sets
         env:
           SHA: ${{ github.event.workflow_run.head_sha }}
         run: |
@@ -37,6 +34,11 @@ jobs:
           if ! printf '%s' "$VERSION" | grep -Eq '^[0-9]+\.[0-9]+\.[0-9]+$'; then
             echo "::error::plugins/flow/plugin.json has no plain x.y.z version: $VERSION"
             exit 1
+          fi
+          BEFORE="$(git show "$SHA^:plugins/flow/plugin.json" | jq -r .version)"
+          if [ "$BEFORE" = "$VERSION" ]; then
+            echo "$SHA does not change the version ($VERSION); nothing to do."
+            exit 0
           fi
           TAG="flow-v$VERSION"
           if git ls-remote --exit-code --tags origin "refs/tags/$TAG" >/dev/null; then

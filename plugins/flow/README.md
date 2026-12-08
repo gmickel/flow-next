@@ -41,7 +41,7 @@ From a checkout of this repository:
 
 ## Pinning a release
 
-Each version is tagged `flow-v<version>` (for example `flow-v0.3.0`) on the first commit on `main` that carries it, and only after this plugin's tests passed on that commit. Pin that tag where your host lets you pin a marketplace or a checkout to a ref. Tags named `flow-next-v…` are Flow-Next Classic releases and carry whatever version of this plugin was on that commit.
+Each version is tagged `flow-v<version>` (for example `flow-v0.3.0`) on the commit on `main` that sets it, and only after this plugin's tests passed on that commit. Pin that tag where your host lets you pin a marketplace or a checkout to a ref. Tags named `flow-next-v…` are Flow-Next Classic releases and carry whatever version of this plugin was on that commit.
 
 ## If Flow is not being picked up
 

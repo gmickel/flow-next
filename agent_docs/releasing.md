@@ -84,7 +84,7 @@ git tag flow-next-vX.Y.Z && git push origin flow-next-vX.Y.Z   # triggers the re
 
 ## Flow-Next One release
 
-One (`plugins/flow`) is versioned apart from Classic. Set the version in `plugins/flow/plugin.json`, its `.claude-plugin` and `.cursor-plugin` copies, and the `flow` entry of both marketplace files, and merge to `main`. `.github/workflows/tag-flow.yml` then tags `flow-v<version>` on the first `main` commit that carries the version, after `Test Flow Plugin` passed on that commit's push; a version that already has a tag is left alone. Never push a `flow-v*` tag by hand ahead of that run. There is no changelog section or release page for One yet.
+One (`plugins/flow`) is versioned apart from Classic. Set the version in `plugins/flow/plugin.json`, its `.claude-plugin` and `.cursor-plugin` copies, and the `flow` entry of both marketplace files, and merge to `main`. `.github/workflows/tag-flow.yml` then tags `flow-v<version>` on the `main` commit that sets the version, after `Test Flow Plugin` passed on that commit's push. A version whose tests failed on that commit gets no tag: fix it and release the next version. Never push a `flow-v*` tag by hand ahead of that run. There is no changelog section or release page for One yet.
 
 ## Changelog writing gate
 
