@@ -39,6 +39,10 @@ From a checkout of this repository:
 - **OpenCode, Antigravity CLI, pi:** `./plugins/flow/install/install.sh <opencode|antigravity|pi>`. On pi, for one repository only, link `plugins/flow/skills/flow` into that repository's `.agents/skills/` instead and start pi with project files trusted.
 - **Factory Droid:** add this repository as a marketplace and install `flow@flow-next` (not yet tried).
 
+## Pinning a release
+
+Each version is tagged `flow-v<version>` (for example `flow-v0.3.0`) on the commit on `main` that sets it, and only after this plugin's tests passed on that commit. Pin that tag where your host lets you pin a marketplace or a checkout to a ref. Tags named `flow-next-v…` are Flow-Next Classic releases and carry whatever version of this plugin was on that commit.
+
 ## If Flow is not being picked up
 
 - Add the sentence above to `CLAUDE.md` or `AGENTS.md`.
