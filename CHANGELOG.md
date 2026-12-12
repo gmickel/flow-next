@@ -4,6 +4,12 @@ All notable changes to the flow-next.
 
 Flow-Next changed shape with 5.0.0. One command, `/flow-next:flow`, reads whatever you have and picks the route, and `flow --auto` runs the same route unattended. If you are arriving from 4.x, start with [the 5.0.0 entry](#flow-next-500---2026-09-12) and [the flow skill](plugins/flow-next/skills/flow-next-flow/SKILL.md) before reading the items below.
 
+## [flow-next 9.20.3] - 2026-12-12
+
+### Fixed
+
+- **A fan-out implementation review whose findings all fail the evidence bar now hands the round to you instead of failing to finish.** When at least one draw returned `NEEDS_WORK` and the coordinator's merge kept none of those findings, finalize rejected its own merged document (`No findings.` with a `NEEDS_WORK` verdict) and exited without a receipt, so the round never reached the existing zero-survivor escalation. Finalize now writes the receipt, consumes the round once and records it as `NEEDS_HUMAN`, on both the merge-plan route and the legacy `--merged-file` route with `--needs-work-survivors 0`. A merged document with malformed findings or a malformed, nonzero or negative tally is still rejected before anything is recorded. Thanks to @jcarosi for the report and the fix (#656, #657).
+
 ## [flow-next 9.20.2] - 2026-12-05
 
 ### Changed
