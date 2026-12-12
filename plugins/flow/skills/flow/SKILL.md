@@ -17,7 +17,7 @@ For "what would you do", name the route and reason without editing. With no inpu
 
 ## Playbooks
 
-- **Unattended:** `unattended` (`--auto` spec, one step per invocation for a scheduler, or `--auto` with no item and no tracker linked), `issue-start` (`--auto` with `--from-issue`, or no item when tracker linked).
+- **Unattended:** `unattended` (`--auto` spec, or `--auto` with no item and no tracker linked), `issue-start` (`--auto` with `--from-issue`, or no item when tracker linked).
 - **Kind:** `defect` (bug/failure), `cleanup` (behaviour-preserving refactor), `measure` (slowness, one-off metric, prompt/skill/instruction edit), `hill-climb` (iterating a metric to target), `question` (read-only how/why or profile/trace/crash diagnosis), `prototype` (observable design fork), `repeated-mistake` (recurring agent mistake).
 - **Delivery:** `orchestrate` (another model/harness when asked), `review` (work, branch, diff, or merge safety), `pr` (open/update PR), `feedback` (PR comments), `land` (merge, or through merge).
 - **Proof and setup:** `prove-live` (live proof for observable behaviour or reproduced defects), `prime` (ready a repo), `doctor` (setup check), `tracker` (link/check issue), `port` (convert Flow-Next Classic repo).
@@ -25,7 +25,7 @@ For "what would you do", name the route and reason without editing. With no inpu
 ## Standing rules
 
 - **Conventions and role.** Read `CLAUDE.md` and `AGENTS.md` for team conventions (including how specs are reviewed) and model preferences. With no role stated, treat the person as a developer; a product owner's session stops at the spec.
-- **Where work happens.** Inspect branch, uncommitted changes, open PRs, and specs waiting in `.flow/specs/open/` first. Stay on a branch already doing this work; else start one named for the spec or issue per convention, from the default branch's latest remote state and not from an unrelated branch that happens to be checked out. Commit to the default branch only when convention says to, and omit changes you did not make.
+- **Where work happens.** Inspect branch, uncommitted changes, open PRs, and specs waiting in `.flow/specs/open/` first. Do not start a spec another branch has moved out of `open/` or whose `after` is not ready (`waiting`); a spec whose `repo` names another repository is built there and stays here (`spec`). Stay on a branch already doing this work; else start one named for the spec or issue per convention, from the default branch's latest remote state and not from an unrelated branch that happens to be checked out. Commit to the default branch only when convention says to, and omit changes you did not make.
 - **Building.** Read `building.md` beside this file before changing code, on every route.
 - **Questions.** Ask only when a wrong guess builds the wrong thing and nothing readable or runnable settles it. Group related questions in one prompt using a blocking tool if present, else a numbered list, and stop.
 - **Work inline.** Work in this session because handoffs lose detail and add cost. Delegate only for review, a wide read-only search with a short answer, or requested orchestration or parallel tracks (own branch and worktree each).

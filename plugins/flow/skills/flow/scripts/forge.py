@@ -999,13 +999,16 @@ def forge_merge(repo: Path, number: int, head: str, *, sleep: Any = None) -> dic
     return merge_fn(repo, origin, number, head_norm)
 
 
-def _forge_merge_read(branch: str) -> Any:
+def _forge_merge_read(branch: str, project: Optional[str] = None) -> Any:
     """The tracker's merge-evidence read (flowctl_tracker.status.policy.forge_merge_read).
-    NotImplemented on GitHub, which the tracker reads through gh itself."""
+    NotImplemented on GitHub, which the tracker reads through gh itself. `project` is the
+    one a spec's `repo` names, on the same host as the checkout's origin."""
     repo = get_repo_root()
     read, forge, origin = _forge_read(repo, "merge_rows")
     if forge == "github":
         return NotImplemented
+    if project:
+        origin = origin._replace(project=project)
     return read(repo, origin, branch) if read else None
 
 

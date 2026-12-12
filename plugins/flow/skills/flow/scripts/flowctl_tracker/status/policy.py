@@ -14,7 +14,7 @@ from __future__ import annotations
 
 import json
 from dataclasses import dataclass, field
-from typing import Any, Callable, Optional
+from typing import Any, Callable, Optional, Sequence
 
 from ..types import ErrorClass, Request, Response, TrackerError
 from ..lifecycle.helpers import Execute
@@ -120,10 +120,11 @@ def validate_conflict_tiebreak(config: dict) -> str | TrackerError:
 # merge evidence (gh pr list — probes the REPO, not the tracker type)
 # ---------------------------------------------------------------------------
 
-# flowctl installs its forge adapter's merge read here: branch -> (rows in gh's
+# flowctl installs its forge adapter's merge read here: (branch, project the
+# spec's `repo` names or None for the checkout's own) -> (rows in gh's
 # shape, {merged number: changed paths}), None when the read failed, or
 # NotImplemented on GitHub. Unset (this package used on its own), gh reads it.
-forge_merge_read: Optional[Callable[[str], Any]] = None
+forge_merge_read: Optional[Callable[[str, Optional[str]], Any]] = None
 
 
 def merge_evidence(config: dict, spec_data: dict, execute: Execute, *,
@@ -136,12 +137,16 @@ def merge_evidence(config: dict, spec_data: dict, execute: Execute, *,
     a row touching only `.flow/specs/` / `.flow/tasks/` is not evidence
     (#391), and a failed file probe is probe-error for the whole result.
     Another forge's merge requests read through `forge_merge_read`.
+    A spec whose `repo` names where its work is has its PR there, so the
+    probe reads that project instead of the checkout's own.
     """
     branch = branch if branch is not None else spec_data.get("branch_name")
     if not isinstance(branch, str) or not branch.strip():
         return "probe-error"
     branch = branch.strip()
-    forge_read = forge_merge_read(branch) if forge_merge_read else NotImplemented
+    project = spec_data.get("repo")
+    project = project.strip() if isinstance(project, str) and project.strip() else None
+    forge_read = forge_merge_read(branch, project) if forge_merge_read else NotImplemented
     if forge_read is not NotImplemented:
         if forge_read is None:
             return "probe-error"
@@ -152,7 +157,8 @@ def merge_evidence(config: dict, spec_data: dict, execute: Execute, *,
     # Run in the current Git checkout and let gh resolve THAT repository.
     # tracker.perTracker.repo may intentionally point at an out-of-tree issue
     # repository; PR merge evidence belongs to the code repository instead.
-    argv = ["gh", "pr", "list", "--head", branch, "--state", "all",
+    repo_args = ["--repo", project] if project else []
+    argv = ["gh", "pr", "list", "--head", branch, "--state", "all", *repo_args,
             "--json", "url,state,number,isDraft"]
     result = execute(Request(
         provider="github", op="merge-evidence", method="GET",
@@ -173,7 +179,7 @@ def merge_evidence(config: dict, spec_data: dict, execute: Execute, *,
         return "probe-error"
     if not isinstance(rows, list):
         return "probe-error"
-    spec_only = _spec_only_merged_numbers(rows, execute)
+    spec_only = _spec_only_merged_numbers(rows, execute, repo_args)
     if spec_only is None:
         return "probe-error"
     return _classify_pr_rows(rows, spec_only)
@@ -186,7 +192,8 @@ def merge_evidence(config: dict, spec_data: dict, execute: Execute, *,
 SPEC_TEXT_PREFIXES = (".flow/specs/", ".flow/tasks/", ".flow/artifacts/")
 
 
-def _spec_only_merged_numbers(rows: list, execute: Execute) -> Optional[frozenset]:
+def _spec_only_merged_numbers(rows: list, execute: Execute,
+                              repo_args: Sequence[str] = ()) -> Optional[frozenset]:
     """Probe each MERGED row's changed files; return the numbers whose files
     all sit under SPEC_TEXT_PREFIXES. None → a probe failed (caller maps to
     probe-error; a merged row is never counted without its file list)."""
@@ -199,7 +206,7 @@ def _spec_only_merged_numbers(rows: list, execute: Execute) -> Optional[frozense
         number = row.get("number")
         if not isinstance(number, int) or isinstance(number, bool):
             return None
-        argv = ["gh", "pr", "view", str(number), "--json", "files"]
+        argv = ["gh", "pr", "view", str(number), *repo_args, "--json", "files"]
         result = execute(Request(
             provider="github", op="merge-evidence-files", method="GET",
             url_or_argv=argv, idempotent=True,

@@ -337,6 +337,14 @@ class GitLabMergeEvidenceTests(ForgeTestCase):
                                       branch="fn317-spec-only")
         self.assertEqual(files, {19: [".flow/specs/fn-317-fixture.md"]})
 
+    def test_a_spec_whose_repo_is_elsewhere_is_read_from_that_project(self):
+        fake = FakeCli("http://localhost:8929/flownext/specs.git",
+                       glab=(fixture("mr-evidence-merged"), fixture("mr-evidence-merged-diffs")))
+        with patch.object(f, "get_repo_root", return_value=self.repo):
+            rows, files = self.run_with(fake, lambda: f._forge_merge_read("fn317-ready", "flownext/flownext"))
+        self.assertEqual([(r["number"], r["state"]) for r in rows], [(14, "MERGED")])
+        self.assertEqual(files, {14: ["fn317/ready.txt"]})
+
     def test_a_failed_file_read_fails_the_whole_read(self):
         missing = fixture("mr-evidence-missing-diffs")
         missing["argv"] = fixture("mr-evidence-merged-diffs")["argv"]

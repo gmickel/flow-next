@@ -29,4 +29,4 @@ Check every statement the instruction file makes about how the code behaves agai
 
 Leave a verified run-and-prove page, a short instruction file, the legacy zones, and a plain list of anything you could not make work (often sign-in) with what you tried and its output. Re-running prime re-runs the run-and-prove page.
 
-Across several repos, analyse and recommend without building anything. Report what fits—one repo holding map, priming, and specs; a context repo beside code; or per-repo priming with a sibling list—and how each fails; the team decides.
+Across several repositories, analyse and recommend without building anything. Recommend one repository first. When an estate cannot be one, recommend a main repository holding the specs and the map (which repository does what, who owns it, how to run it), with one line in each other repository's instruction file pointing to it; each spec there names where its work is with `repo`. Say how this recommendation would fail for this estate; the team decides.

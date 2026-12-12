@@ -1,194 +1,217 @@
+<a id="flow-next"></a>
+<a id="faster-than-your-agent-alone-and-better"></a>
+
+# [![Flow-Next. Stop babysitting your coding agents. From spec through build, tests, live QA and review to a pull request with proof.](assets/flow-next-launch.png)](https://flow-next.dev/)
+
 <div align="center">
 
-# Flow-Next
-
-[![GitHub stars](https://img.shields.io/github/stars/gmickel/flow-next?style=flat&logo=github&label=Stars&color=2f6f5f)](https://github.com/gmickel/flow-next/stargazers)
-[![CI](https://img.shields.io/github/actions/workflow/status/gmickel/flow-next/test-flow-next.yml?branch=main&label=CI%20%C2%B7%203%20OS)](https://github.com/gmickel/flow-next/actions/workflows/test-flow-next.yml)
-[![Latest release](https://img.shields.io/github/v/release/gmickel/flow-next?label=Release&color=green)](https://github.com/gmickel/flow-next/releases/latest)
-[![Mentioned in Awesome](https://awesome.re/mentioned-badge.svg)](https://github.com/ithiria894/awesome-claude-code-workflows)
-[![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
-
-### Faster than your agent alone. And better.
-
-**Agents generate. Flow-Next proves.**
+**[Install](#install)** &nbsp; · &nbsp; **[Try the router](https://flow-next.dev/#router)** &nbsp; · &nbsp; **[One docs](https://flow-next.dev/one/)** &nbsp; · &nbsp; **[Classic docs](https://flow-next.dev/introduction/)** &nbsp; · &nbsp; **[Discord](https://discord.gg/f3DYq8AAm5)**
 
 </div>
 
-Flow-Next is a workflow plugin for your coding agent. Hand it a bug, an idea, a ticket or a slow page, and it takes the work all the way to a pull request. It picks the route that kind of work needs, builds the change, gets it reviewed by another model family when the risk calls for it, and hands you something you can check instead of something you have to trust.
+Hand Flow-Next **anything**. It picks the right workflow. Come back to a pull request showing what your agent verified, what a second model caught and what still needs you.
 
-It's also fast now. On the same model, the working change comes back in about the time your agent takes on its own, often less, and a large feature in about half the time. The result is better than the plain agent's before any review runs, and review and live QA widen that gap.
+Flow-Next is a plugin for your coding agent. It can have Claude Code build a feature and Codex review it. To block the change, the reviewer has to show how it breaks. The builder fixes it and sends the change back for another look.
 
-| You say | What Flow-Next does |
-|---|---|
-| "This fails: `<pasted stack trace>`" | Turns the failure into a failing test, fixes the cause, and shows you the test going from red to green. |
-| "Add passwordless login" (or the conversation you just had about it) | Writes a spec with numbered acceptance criteria, builds it, has it reviewed, and opens a PR that maps every change to a criterion when you ask for one. |
-| "The /reports page takes four seconds, it should take under one" | Measures the real page before touching anything. The before-and-after numbers are the evidence. |
-| "Extract the pricing rules into their own module" | Pins the current behaviour with a characterization test first, so the refactor has to keep it. |
-| "Work ticket WOR-17" | Reads the issue with the access you already have and routes on what it says. |
-| "Why does the parser reject empty headers?" | Answers from git history and the project's decision memory, with citations. Writes nothing. |
-| `/flow-next:flow --auto` | The same thing with nobody watching. It never stops to ask, keeps fixing until the reviewer signs off, and writes every call it made on your behalf into the PR. Add `--until=merge` and it also watches CI and review threads and merges the PR when your checks allow it. |
-| `/flow-next:flow --auto --from-issue WOR-17 --until=merge` | Builds an issue someone moved into your ready state, with no spec written first: captures the spec from the issue's own words, reviews it against the issue, reviews every task and merges. An issue that isn't clear enough gets its questions on the issue and leaves the ready state until someone answers and moves it back. |
-
-Every stage prints `ran`, `skipped(<reason>)` or `failed(<reason>)`, so you can see what happened and what didn't. The model that wrote a diff never reviews it. Specs, decisions, task state and receipts live under `.flow/` in your repository and stay readable if you stop using Flow-Next. `flow --explain <anything>` shows the route it would take, and why, without running it.
-
-It runs on Claude Code, OpenAI Codex, Factory Droid, Cursor, xAI Grok Build, OpenCode, Meta Muse Code and Google Antigravity CLI.
-
-> 📖 **[Documentation: flow-next.dev](https://flow-next.dev)** · 💬 **[Discord](https://discord.gg/f3DYq8AAm5)**
-
----
-
-## How much faster, and how much better
-
-I measured this over more than 170 full end-to-end runs against plain Claude Code on the same model, each case run several times. Hidden tests the agent never sees check every result, and a blind judge scores the handoff. Speed is time to the working change, before any review or QA.
-
-| Task | Speed on the work | Quality | What the quality stages did |
-|---|---|---|---|
-| Large feature | **up to 1.9x** faster | **+25%** | Plain Claude Code shipped a data-integrity bug in every run. Flow-Next's reviewers caught it every time, before the pull request. |
-| Held-out large feature (Rust) | **1.2x** faster | **+48%** | Four real bugs fixed, including a race condition. Flow-Next passed every hidden test; plain Claude Code failed one run in three. |
-| Hard bug | **about 2x** faster | **+9%** | Found the real cause and fixed it there, instead of loosening the flaky test. |
-| Simple bug | **1.2x** faster | **+10%** | No review needed. The gain comes from how it works: a failing test first, a fix at the cause, then a check that it works for the user. |
-| Small feature | **1.1-1.3x** faster | **+8%** | The reviewer caught a setup check the new option broke. Fixed before handoff. |
-
-Unattended, with `--until=merge`, a large feature went from spec to a merged pull request with nobody watching and no stops, in about half the time plain Claude Code took to build it. The [evidence page](https://flow-next.dev/project/evidence/) has the method and the rest of the numbers.
-
----
-
-## Why this exists
-
-Writing the code got cheap. Everything around it didn't: pinning down what was actually asked, keeping the build aligned with it, checking the result, and explaining the diff to whoever reviews it. That work is where agent-written code quietly goes wrong, and it's the part I wanted to make repeatable.
-
-So the spec lives in `.flow/specs/<id>.md` instead of a chat that scrolls away. The build reads it before it touches code. When the risk calls for it, a model from another family checks the change, because a model reviewing its own work shares its own blind spots. And the PR shows which criterion each change satisfies and what proves it. It can't promise that the codebase stays easy to maintain. That still takes people who care about it.
-
----
+> **[Why I built Flow-Next One →](https://flow-next.dev/blog/why-i-built-flow-next-one/)**<br>
+> "I generally have around 30 agents working at any one time. If I have to sit there and watch one of them work for two hours, what on earth am I going to do with the other 29?"<br>
+> [Gordon Mickel](https://x.com/gmickel)
 
 ## Install
 
-<!-- CANONICAL INSTALL BLOCK - change here first.
-     Instanced at:
-       - plugins/flow-next/docs/platforms.md (platform matrix row + the Factory Droid install fence)
-       - https://flow-next.dev/install (site; maintainer-only, per the contributing guide)
-     agent_docs/local-dev.md is NOT an instance - it installs the local marketplace (`./`) for
-     contributors and intentionally diverges. Keep the user-facing copies as real copies: an
-     install command a reader has to click through to is a worse install command. -->
+Use one plugin per repository. We recommend **[Flow-Next One](https://flow-next.dev/one/)** (`flow`). Most new features will land here. A sentence in your repository instructions can change how One handles review, QA or orchestration.
 
-<table>
-<tr>
-<td><strong>Claude Code</strong></td>
-<td><strong>OpenAI Codex</strong></td>
-<td><strong>Factory Droid</strong></td>
-</tr>
-<tr>
-<td>
+**Claude Code** · Run each line separately in a session.
+
+```text
+/plugin marketplace add gmickel/flow-next
+/plugin install flow@flow-next
+```
+
+**OpenAI Codex** · Run both commands in a terminal.
 
 ```bash
-/plugin marketplace add \
-  https://github.com/gmickel/flow-next
+codex plugin marketplace add gmickel/flow-next
+codex plugin add flow@flow-next-marketplace
+```
+
+To make One the default, add this line to `CLAUDE.md` or `AGENTS.md` in your project.
+
+```text
+Use the Flow skill for development work in this repository.
+```
+
+[All installation options and setup checks](https://flow-next.dev/one/install/) · Cursor, xAI Grok Build, OpenCode, Meta Muse Code, Google Antigravity CLI, pi and Factory Droid
+
+> **Already using [Flow-Next Classic](https://flow-next.dev/introduction/)?** Teams have built entire software factories on Classic (`flow-next`). We'll continue to maintain and improve it. If your automation depends on `flowctl` or review receipts, read the [migration guide](https://flow-next.dev/one/coming-from-classic/) before switching.
+
+<details>
+<summary>Install Flow-Next Classic</summary>
+
+<!-- CANONICAL INSTALL BLOCK for Classic. Mirror the commands in plugins/flow-next/docs/platforms.md and https://flow-next.dev/install/. -->
+
+**Claude Code** · Run each line separately.
+
+```text
+/plugin marketplace add https://github.com/gmickel/flow-next
 /plugin install flow-next
 /reload-plugins
 /flow-next:setup
 ```
 
-</td>
-<td>
+**OpenAI Codex** · Run in a terminal, once per Codex home. Set `CODEX_HOME` for an alternate home.
 
 ```bash
 git clone https://github.com/gmickel/flow-next.git
 cd flow-next
 ./scripts/install-codex.sh flow-next
-# For another Codex home (any path you like):
-# CODEX_HOME="$HOME/.codex-work" ./scripts/install-codex.sh
-# Run once per home.
-# then, in your project's Codex conversation: $flow-next-setup
 ```
 
-</td>
-<td>
+Run `$flow-next-setup` in the project's Codex conversation.
+
+**Factory Droid** · Add the marketplace, then install `flow-next` from `/plugins`.
 
 ```bash
-droid plugin marketplace add \
-  https://github.com/gmickel/flow-next
-# /plugins → install flow-next
+droid plugin marketplace add https://github.com/gmickel/flow-next
 ```
 
-</td>
-</tr>
-</table>
+[Classic installation for every host](https://flow-next.dev/install/) · [Your first 30 minutes](https://flow-next.dev/first-30-minutes/) · [Platform reference](plugins/flow-next/docs/platforms.md)
 
-Use installation commands in your terminal or the host's plugin interface as shown above. Workflow invocations belong in the agent conversation. Codex uses `$flow-next-<name>`; OpenCode uses `/flow-next-<name>`; the other hosts accept `/flow-next:<name>` (Cursor also accepts the hyphen form).
-
-**Cursor, Grok Build, OpenCode, Muse Code, or Antigravity CLI?** [Install](https://flow-next.dev/install/) has the current steps per host, including the Cursor team-marketplace import and Claude Code managed settings for an organisation; Antigravity CLI's steps are in [platforms.md](plugins/flow-next/docs/platforms.md#antigravity-cli). Codex installs are per home; set `CODEX_HOME` when you use more than one.
+</details>
 
 ## Start one change
 
-1. Install for your host with the block above, then run `/flow-next:setup` in a project (Codex: `$flow-next-setup`). Setup writes the agent instruction snippet and asks once which reviewer you want.
-2. Tell it what you have: `/flow-next:flow <anything>`. A pasted error, an idea, a spec id, a branch or a ticket all work. Flow picks the smallest route that does the job, runs it, and stops at the next decision that's yours. For an idea too big to write down in one go, the optional `/flow-next:chart` stage comes first.
-3. Read what it hands back. The stage lines say what ran and what was skipped and why. Say "open the PR" when you want one; its body maps each change to the acceptance criterion it satisfies.
+With One, plain language works in every supported agent, including Claude Code. If you prefer a [shortcut](https://flow-next.dev/one/commands-by-host/), use `/flow:go` in Claude Code or `$flow` in Codex.
 
-[Your first 30 minutes](https://flow-next.dev/first-30-minutes/) walks through the same three steps on a two-file Python example, review setup and all. You need your agent, Python 3.11+ and the project's own tools; review and PR steps also use `jq` and `gh` (`glab` for GitLab merge requests).
+```text
+Add a CSV export to the invoice list. Include every invoice that
+matches the current filters, across all pages. Leave the list unchanged.
+```
 
-## If you're an agent
+Say the invoice list shows one row per page. You filter it for overdue invoices. A and B are overdue and C has been paid. The download test passes. Every invoice in the file is overdue.
 
-If you are an agent or bot operating Flow-Next on someone's project, this repository's `AGENTS.md` and `CLAUDE.md` are not for you; they are rules for changing Flow-Next itself. What you need:
+**Which invoices are missing?**
 
-- Install for your host, then run `/flow-next:setup` once in the project.
-- Hand everything to `/flow-next:flow <what the person gave you>`, verbatim. Don't call plan, work or review yourself unless the person names one; Flow picks the route. `--explain` previews the route without running anything.
-- Attended, relay `Flow stopped at` and `Next` to your person. Decisions about what to build or whether to merge are theirs.
-- Unattended, use `--auto`; plain `flow` refuses under an autonomy marker. The last line is always `PILOT_VERDICT=<ADVANCED|NO_WORK|DEFERRED_TO_LAND|BLOCKED|NEEDS_HUMAN>`, and `NEEDS_HUMAN` means stop and show the reason.
-- Only specs the person marked ready run unattended, and a merge needs their consent in this session or `--until=merge`.
+| First build | After review |
+| --- | --- |
+| The file contains A. The export query still limits the result to one page. | The reviewer spots the page limit. The agent adds a failing test, fixes the export query and downloads the file again. A and B appear exactly once, C is absent and the list still has two pages. |
 
-[For agents](https://flow-next.dev/for-agents/) has the full contract: every verdict and what to do with it, the run forms, and the safety rules.
+The pull request tells you what changed, where to begin reading the diff and what decisions remain yours to make. If the agent couldn't sign in to check the download, you'll see that too.
 
-## Land a pull request
+[Try the before and after →](https://flow-next.dev/#example) &nbsp; · &nbsp; [Follow the change from spec to PR →](https://flow-next.dev/one/how-it-works/)
 
-`/flow-next:land <PR>` works one named PR to the finish: it resolves review feedback and CI failures, then squash merges it once you've authorized the merge. make-pr commits the finished spec and task statuses before it opens the PR, so the merge carries them to your base branch. Land checks every spec on the PR's branch and merges only when all of them are closed.
+## Why this exists
 
-Land takes one PR at a time. To land several, pick the open PRs whose branch carries a closed spec, and run land on each one with your merge authorization. It never sweeps the repository for PRs on its own.
+**[Quality](https://flow-next.dev/one/reviews/).** Renaming the Export button and changing who can download every invoice might each take one line. One can send the label fix straight back on a branch. The permissions change gets three reviewers in parallel.
 
-If you want a stricter bar before merging, set it in your instruction file, in branch protection, or with `land.mergeVerdictCommand`. The [troubleshooting guide](plugins/flow-next/docs/troubleshooting.md) covers landing and manual rebases, and the [upgrade notes](plugins/flow-next/docs/flowctl.md#landing-upgrade) cover major versions.
+**[Cognitive overload](https://flow-next.dev/one/pull-requests-and-landing/).** Reading an entire session to make one decision defeats the point of delegating. One groups open questions, puts assumptions first in a visual summary of the spec and points you to the risky changes in the PR.
 
-## Where to read more
+**[Drift](https://flow-next.dev/one/specs/).** The spec records what you asked for and what must stay the same. Reviewers check both. One flags edits to the linked issue description and looks for docs that could mislead the next agent.
 
-The full documentation is at [flow-next.dev](https://flow-next.dev). This repository keeps this page and the reference files the skills read while they run, under [`plugins/flow-next/docs/`](plugins/flow-next/docs/README.md).
+**[Verification](https://flow-next.dev/one/proving-it-works/).** A screenshot of a button tells you very little. Your agent can drive the running app, inspect requests and logs, and check the result. The pull request pairs each requirement with evidence and flags anything the agent couldn't verify.
 
-- [Introduction](https://flow-next.dev/introduction/): what each stage does, and what Flow-Next refuses to claim.
-- [Choosing your route](https://flow-next.dev/choosing-your-route/): which stages a bug, a feature, a refactor or a performance request gets, and why the direct route is the default.
-- [Evidence & evals](https://flow-next.dev/project/evidence/): the benchmark against a plain agent, the research behind verification, and our own evals, including the ones that killed a feature.
-- [Going autonomous](https://flow-next.dev/autonomy/going-autonomous/): `flow --auto`, `--until=merge`, the Decisions list and when a run stops.
-- [For teams](https://flow-next.dev/guides/for-teams/): the spec as the handover between product, engineering and the agent, plus the tracker bridge to Linear, GitHub, GitLab and Jira, and starting from an approved Jira Product Discovery idea.
-- [Regulated environments](https://flow-next.dev/guides/regulated-environments/): opt-in committed development evidence (`evidence.persist`), spec approval by pull request (`spec.approval`) and the `flowctl trace` matrix, which feed your team's validation rather than replace it.
-- [Model routing](https://flow-next.dev/guides/model-routing/): send each job to the model or harness that fits it, from one block in your instruction file.
-- [Review backends](https://flow-next.dev/reference/review-backends/): Codex, Copilot, Cursor, Claude and host review, and why the reviewer must come from another family.
-- [Configuration](https://flow-next.dev/flowctl/configuration/): every `.flow/config.json` key, generated from the schema.
-- [Skills](https://flow-next.dev/skills/): every skill and how to call it, and the [CLI reference](https://flow-next.dev/flowctl/cli-reference/) for `flowctl`.
-- [Changelog](https://flow-next.dev/releases/changelog/): release highlights. [`CHANGELOG.md`](CHANGELOG.md) here is the full record.
-- [Discord](https://discord.gg/f3DYq8AAm5) for questions, and [`CONTRIBUTING.md`](CONTRIBUTING.md) for local development and the docs-only rule.
+## One command. Different routes.
+
+Flow-Next adjusts testing and review to the complexity and risk of the change. By default, One looks for a reviewer from another model family. A reviewer rechecks the fixes. You get the disagreements the agents can't settle.
+
+| You say | What One does |
+| --- | --- |
+| "Invoices crash for customers with no address." | Reproduces the crash, writes a failing test and checks the fix. |
+| "Just write the spec for passwordless login." | Flags assumptions, groups open questions and stops at the spec. |
+| "Extract the pricing rules into their own module." | Captures current behaviour in tests, moves the code and reruns the same tests unchanged. |
+| "Get checkout p95 under 200 ms." | Runs a hill climb. Keeps only correct changes that beat the best result outside normal variation. |
+| "Why does the importer retry twice?" | Cites code, Git history and finished specs. Marks inferences and edits nothing. |
+| "Move reports and scheduled exports to the new API in separate PRs." | Writes a [goal](https://flow-next.dev/one/goals/) and a spec for each change that can ship independently. After the last merge, One checks the whole migration against the goal. |
+
+[Compare the two plugins by task →](https://flow-next.dev/workflows/)
+
+## Work as autonomously as you want
+
+Start with a change you know how to check. Read the spec, try the result and compare it with the evidence in the pull request. Once you trust the checks to catch a bad change, let the agent go further between decisions.
+
+Give One a [tracker issue](https://flow-next.dev/one/tracker-sync/) overnight. In Claude Code, replace `ENG-142` with your issue key.
+
+```text
+/flow:go --auto --from-issue ENG-142
+```
+
+If the brief leaves a decision open, One posts the question on the issue and stops. Otherwise it can build the change and leave a pull request for the morning. Naming an issue authorises work even if it isn't marked ready. For a [recurring queue](https://flow-next.dev/one/running-unattended/#connect-a-scheduler), leave out `--from-issue ENG-142`.
+
+[The ladder of autonomy](https://flow-next.dev/one/best-practices/) · [Have one agent run several others](https://flow-next.dev/one/cookbook/#have-one-agent-run-several-harnesses) · [Keep specs in a separate repo](https://flow-next.dev/one/specs/#keep-the-spec-in-a-different-repository)
+
+### Land a pull request
+
+One can handle review comments, wait for CI and merge the exact commit that passed. It needs your permission in the current session or in the request that started the run.
+
+| In Claude Code | One | Classic |
+| --- | --- | --- |
+| Land a named PR | `/flow:land 214` | `/flow-next:land 214` |
+| Let an unattended run merge | Add `through merge` | Add `--until=merge` |
+
+[How One lands a PR](https://flow-next.dev/one/pull-requests-and-landing/#land-the-change) · [How Classic lands a PR](https://flow-next.dev/autonomy/land/)
+
+<a id="how-much-faster-and-how-much-better"></a>
+
+## What the benchmarks show
+
+**One vs Classic.** Earlier builds of both plugins passed every hidden test and earned similar scores on five cases. The [launch post](https://flow-next.dev/blog/why-i-built-flow-next-one/#did-it-work) covers what those runs cost and where the plugins made different decisions.
+
+**Classic vs plain Claude Code.** The comparison covered more than 170 runs on the same model across five cases. Speed measures time to a working change, before review and live QA. Hidden tests checked each result and a blind judge scored the handover.
+
+| Case | Speed on the work | Quality |
+| --- | ---: | ---: |
+| Large feature | Up to 1.9× faster | +25% |
+| Held-out large feature (Rust) | 1.2× faster | +48% |
+| Hard bug | About the same | +4% |
+| Simple bug | About the same | +9% |
+| Small feature | 1.1-1.3× faster | +8% |
+
+[Read the benchmarks and methodology →](https://flow-next.dev/project/evidence/)
 
 ## Where it already runs
 
-The engineering methodology built on Flow-Next is coached and run in engineering organisations around the world: CAD and construction software, proptech, education. That covers modern monorepos, estates of a hundred microservices and 30-year-old legacy stacks, on GitHub Enterprise, GitLab and Jira. Teams running it report a 3x speed-up on average across the whole R&D organisation, from discovery to merged code, at a higher quality of output: more than 1,000 developers across a private-equity portfolio. An hour-long discovery interview typically produces 8 to 11 specs ready to build, with numbered acceptance criteria, boundaries and task breakdowns, and the edge cases come up in the interview instead of mid-sprint. Receipts, evidence and review gates give you the approval checkpoints and the trail back from each change to its requirement.
+A small group of early users has tested One on more than 1,000 pull requests.
 
-The open-source side you can check for yourself: an outside contributor's correct `flowctl` patch in [PR #95](https://github.com/gmickel/flow-next/pull/95), a listing in [awesome-claude-code-workflows](https://github.com/ithiria894/awesome-claude-code-workflows) for plan-first workflows and receipt-based gating ([#96](https://github.com/gmickel/flow-next/issues/96)), and a [test matrix on three operating systems](https://github.com/gmickel/flow-next/actions) on every push, because people run it on all three.
+Teams use Flow-Next in CAD, construction software, property technology and education. Across a portfolio of more than 1,000 developers, teams using the methodology [reported a threefold speed-up](https://flow-next.dev/project/evidence/#field-record) from discovery to merged code. That's their estimate.
 
-> *"I am enjoying your version of all these cool new plugins. So far yours has worked the best."*
+<details>
+<summary>What developers say about Flow-Next</summary>
+
+> "I am enjoying your version of all these cool new plugins. So far yours has worked the best"
+>
 > [@patrickmichalina](https://github.com/gmickel/flow-next/issues/5#issuecomment-3734228766)
 
-> *"really enjoying this project, thanks for making it and making it public"*
+> "really enjoying this project, thanks for making it and making it public (also huge compliments on your website!)"
+>
 > [@possibilities](https://github.com/gmickel/flow-next/pull/95), external contributor
 
-> *"it’s been really useful in my workflow."*
+> "it's been really useful in my workflow."
+>
 > [@raydocs](https://github.com/gmickel/flow-next/issues/4)
+
+[Listed in awesome-claude-code-workflows](https://github.com/ithiria894/awesome-claude-code-workflows) · [Community discussion](https://github.com/gmickel/flow-next/issues/96)
+
+</details>
+
+## If you're an agent
+
+Follow the instructions in the project you're working on. This repository's `AGENTS.md` and `CLAUDE.md` are for developing the plugins themselves.
+
+- **One** · Pass the request to the [Flow skill](plugins/flow/skills/flow/SKILL.md). For unattended runs, read the [terminal line](https://flow-next.dev/one/the-terminal-line/) before choosing the next action.
+- **Classic** · Run `/flow-next:setup` once. Pass the request verbatim to `/flow-next:flow`. See [For agents](https://flow-next.dev/for-agents/) for host commands, consent and verdicts.
+
+## Where to read more
+
+| [Flow-Next One](https://flow-next.dev/one/) | [Flow-Next Classic](https://flow-next.dev/introduction/) |
+| --- | --- |
+| [Common flows](https://flow-next.dev/one/common-flows/) · [Cookbook](https://flow-next.dev/one/cookbook/) | [Choosing your route](https://flow-next.dev/choosing-your-route/) · [Skills](https://flow-next.dev/skills/) |
+| [Models and orchestration](https://flow-next.dev/one/models-and-orchestration/) | [Model routing](https://flow-next.dev/guides/model-routing/) · [Review backends](https://flow-next.dev/reference/review-backends/) |
+| [Running unattended](https://flow-next.dev/one/running-unattended/) · [Goals](https://flow-next.dev/one/goals/) | [Going autonomous](https://flow-next.dev/autonomy/going-autonomous/) · [For teams](https://flow-next.dev/guides/for-teams/) |
+| [Commands by host](https://flow-next.dev/one/commands-by-host/) · [FAQ](https://flow-next.dev/one/faq/) | [Configuration](https://flow-next.dev/flowctl/configuration/) · [CLI reference](https://flow-next.dev/flowctl/cli-reference/) · [Regulated environments](https://flow-next.dev/guides/regulated-environments/) |
+| [One 1.0.0](https://github.com/gmickel/flow-next/tree/flow-v1.0.0) · [Plugin](plugins/flow/README.md) | [Release highlights](https://flow-next.dev/releases/changelog/) · [Full changelog](CHANGELOG.md) · [Runtime docs](plugins/flow-next/docs/README.md) |
 
 ## License
 
-MIT. See [`LICENSE`](LICENSE).
+[MIT](LICENSE) · [Contributing](CONTRIBUTING.md) · [CI](https://github.com/gmickel/flow-next/actions) · [Sponsor this project](https://github.com/sponsors/gmickel)
 
-<div align="center">
-
-Made by [Gordon Mickel](https://mickel.tech) · [@gmickel](https://twitter.com/gmickel) · [gordon@mickel.tech](mailto:gordon@mickel.tech)
-
-[![Author](https://img.shields.io/badge/Author-Gordon_Mickel-orange)](https://mickel.tech)
-[![Twitter](https://img.shields.io/badge/@gmickel-black?logo=x)](https://twitter.com/gmickel)
-
-[![Sponsor](https://img.shields.io/badge/Sponsor_this_project-❤-ea4aaa?style=for-the-badge)](https://github.com/sponsors/gmickel)
-
-</div>
+Made by [Gordon Mickel](https://x.com/gmickel) · [mickel.tech](https://mickel.tech) · [gordon@mickel.tech](mailto:gordon@mickel.tech)
