@@ -8,7 +8,7 @@ Flow-Next changed shape with 5.0.0. One command, `/flow-next:flow`, reads whatev
 
 ### Fixed
 
-- **Landing can select specifications without traversing a repository-wide tree.** It reads the specification and task entries at the immutable pull request head and, when needed, base commit in one GraphQL request per snapshot. Unreadable or incomplete required evidence stops for a person.
+- **Landing selects specifications through one GraphQL request per immutable repository commit.** The selector reads spec text and task object IDs directly, preserving branch and task-change selection. Confirmed missing `.flow` data stays empty; GraphQL errors and binary, null, truncated, or inconsistent spec text stop `NEEDS_HUMAN`. Empty or malformed expected snapshots fail closed, and unchanged snapshots must return `PASS` with `unchanged: true`.
 
 ## [flow-next 9.20.3] - 2026-12-12
 

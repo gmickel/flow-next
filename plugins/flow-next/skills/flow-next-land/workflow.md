@@ -53,8 +53,8 @@ SELECTOR_VALID="$(jq -e '
 case "$SELECTOR_VERDICT:$SELECTOR_VALID" in
   PASS:false|BLOCKED:false) SELECTOR_VERDICT="NEEDS_HUMAN" ;;
 esac
-LAND_SNAPSHOT="$(jq -c '.snapshot // empty' <<<"$SELECTOR_RESULT" 2>/dev/null)"
-LAND_SELECTED="$(jq -c '.selected' <<<"$SELECTOR_RESULT" 2>/dev/null)"
+printf 'SELECTOR_VERDICT=%s\n' "$SELECTOR_VERDICT"
+printf '%s\n' "$SELECTOR_RESULT"
 ```
 
 `PASS` continues with the snapshot and selected records. `BLOCKED` stops with every
@@ -66,22 +66,40 @@ ref/repository, and normalized PR state must match the initial PR read; a mismat
 Use that full head SHA for checks and `FLOW_HEAD_SHA`, and selected IDs for `FLOW_SPEC_ID` /
 `FLOW_SPEC_IDS`.
 
-The selector reads the head from the PR's head repository, including forks. For each commit, it
-resolves and validates the root tree SHA, then reads that tree recursively; if truncated, it
-discards that result and reads complete `.flow` subtrees by object ID without a recursive
-parameter. It preserves branch-name priority, multiple matches, task path and OID comparison, and
-closed-spec rules. A required read failure is `NEEDS_HUMAN`; established absence of specs continues
-through the other gates. Selected records carry their head blob SHA.
+The selector reads the head from the PR's head repository, including forks. For each immutable
+repository and commit snapshot, one GraphQL request verifies the repository and commit identities,
+checks `.flow` presence in the commit's root tree, and reads `.flow/specs` and `.flow/tasks` by
+commit SHA. Spec entries include blob text; task entries supply their object IDs. A confirmed
+absence of `.flow`, `specs`, or `tasks` is empty evidence. GraphQL errors (including partial data),
+identity or tree mismatches, missing required fields, unexpected JSON spec types, and binary, null,
+truncated, or size-mismatched spec text stop `NEEDS_HUMAN`. It preserves branch-name priority,
+multiple matches, task path and OID comparison, lazy base reads, and closed-spec rules. Selected
+records carry their head blob SHA.
 After merge, if tracker sync is active, fetch each selected blob by that SHA from the same head
 repository and pass it to the tracker touchpoint. A failure there retains `MERGED`.
 
 Keep the selector's `snapshot` for this invocation. After a repair or catch-up, rerun the selector
-and all gates against its returned snapshot. Immediately before merge, rerun it with
-`--expected-snapshot "$LAND_SNAPSHOT"`. If it returns `RESOLVING`, do not merge or reuse prior
-gate results; resume land against the current PR. A moved ref never silently substitutes a
-different commit into the current selection. This expected-snapshot read checks the PR and any
-compared base ref without rereading trees or blobs. Require `PASS` with `unchanged: true` and keep
-the previous selected IDs and blob SHAs; any other result stops safely.
+and all gates against its returned snapshot. Shell variables do not survive between separate tool
+calls, so before every expected-snapshot revalidation, restate the exact prior snapshot JSON as a
+literal in that tool call, following the `OPTIONAL_PHASES_COUNT` pattern in the implementation
+review workflow:
+
+```bash
+# Restate these values in each tool call. Use (py -3) instead of (python3) on Windows.
+LAND_PYTHON=(python3)
+LAND_SELECTOR="<loaded flow-next-land skill directory>/select_specs.py"
+PR_URL="<exact PR URL>"
+LAND_SNAPSHOT='<exact snapshot JSON copied from the prior selector result>'
+"${LAND_PYTHON[@]}" "$LAND_SELECTOR" --url "$PR_URL" --expected-snapshot "$LAND_SNAPSHOT"
+```
+
+Use shell quoting that preserves the JSON as one argument. Apply this at the pre-merge check and
+at each later check immediately before a configured command or merge. If the selector returns
+`RESOLVING`, do not merge or reuse prior gate results; resume land against the current PR. A moved
+ref never silently substitutes a different commit into the current selection. This
+expected-snapshot read checks the PR and any compared base ref without rereading Git trees or
+spec blobs. Require `PASS` with `unchanged: true` and keep the previous selected IDs and blob SHAs;
+any other result stops safely.
 
 ## Resolve conflicts, threads, then CI
 
@@ -147,8 +165,9 @@ changing its checkout; the command must judge the supplied remote head.
 Any non-zero exit stops `NEEDS_HUMAN`: a missing, unexecutable, or timed-out
 command is a refusal too. Include exit/error evidence. Do not rerun it after
 a head race in this invocation; re-read and return `RESOLVING` for fresh gating.
-Immediately before the command, rerun the selector with
-`--expected-snapshot "$LAND_SNAPSHOT"`; anything other than `PASS` stops without running it.
+Immediately before the command, restate `LAND_PYTHON`, `LAND_SELECTOR`, `PR_URL`, and the exact
+snapshot JSON as literals in this tool call, then rerun the selector. Require `PASS` with
+`unchanged: true`; any other result stops without running the configured command.
 
 ## Merge one layer
 
@@ -161,9 +180,9 @@ If the authorized PR is draft and flow authorized the merge without a human's in
 authorization, stop `NEEDS_HUMAN` naming its open items: the draft marks a call the run left for a
 person. With a human's current authorization, mark it ready with `gh pr ready <PR> --repo <owner/repo>`
 and re-read checks and review state before proceeding. Refresh the full head SHA and all gates
-immediately before merge, including the selector with
-`--expected-snapshot "$LAND_SNAPSHOT"`. A changed or unreadable selector result stops without
-merging. A shortened SHA is invalid. Ordinary PRs use
+immediately before merge, including the selector revalidation with the exact snapshot JSON
+restated as a literal in this tool call. Require `PASS` with `unchanged: true`; any other result
+stops without merging. A shortened SHA is invalid. Ordinary PRs use
 `gh pr merge <PR> --repo <owner/repo> --squash --match-head-commit <full-head-sha>`, adding
 `--delete-branch` only after a successful fresh read proves no open PR targets the branch; `--repo`
 keeps local branches safe. After either merge call, re-read the exact PR: only `MERGED` with a merge
