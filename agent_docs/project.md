@@ -144,11 +144,8 @@ replace a maintainer's personal reminder system. Classic's `flowctl` and
 `.flow/` layout are product under test here; when exercising the CLI locally,
 use `plugins/flow-next/scripts/flowctl` if PATH lacks it.
 
-The root `SPEC.md` is this repository's spec template, because Flow uses a root
-`SPEC.md` over its bundled one. It is also Classic's repo-root template override,
-kept in step with Classic's bundled template by `test_repo_spec_scaffold.py`.
-Reference applicable G-IDs from [standing criteria](../.flow/criteria.md);
-never duplicate standing criteria as R-IDs.
+Reference applicable G-IDs from [standing criteria](../.flow/criteria.md) in
+specs; never duplicate standing criteria as R-IDs.
 
 A requested direct commit/push does not require opening a PR.
 
