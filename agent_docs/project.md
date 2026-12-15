@@ -2,8 +2,7 @@
 
 Read this policy when working in this repository. `AGENTS.md` and `CLAUDE.md`
 are separate host entry points; maintain shared rules here. Both roots link
-here explicitly. Their Flow-Next marker blocks are repo-customized; keep
-maintainer policy outside those blocks and preserve each file's ownership.
+here explicitly; preserve each file's ownership.
 
 This repository develops Flow-Next, a spec-driven agentic SDLC plugin with a
 pure-stdlib Python CLI. The canonical supported-host roster is in
@@ -23,7 +22,7 @@ backend dispatch and the triage-skip judge are licensed subprocess-judgment
 exceptions for independent review. Implementation offload is host-orchestrated:
 the child implements while the host retains git, scope, and verdict authority.
 Read [orchestration.md](../plugins/flow-next/docs/orchestration.md) and
-`flowctl usage --orchestration` before changing or using model steering or bridge routes.
+`flowctl usage --orchestration` before changing Classic's model steering or bridge routes.
 
 Pass resolvable artifact paths and commit ranges instead of embedding evidence
 bodies in prompts. Preserve the no-embed dispatch contract; prompt payload
@@ -71,7 +70,7 @@ fitters and truncators are not a remedy. Genuine transport limits stay explicit.
 Python is 3.11+ and pure stdlib for flowctl. `jq` and `gh` support the review and
 PR plumbing. Component-specific tooling belongs in its component guide.
 
-Use focused suites in task Quick commands. Run the full suite once at the final
+Use focused suites while working. Run the full suite once at the final
 handoff gate, including for root docs, `agent_docs/**`, and plugin docs changes:
 
 ```bash
@@ -139,34 +138,23 @@ Conditional generated-artifact checks:
 
 ## Repository work and delivery
 
-Flow-Next owns repository implementation specs/tasks. This does not replace a
-maintainer's personal reminder system. Use `flowctl` for Flow state, not
-TodoWrite or markdown TODO lists. When task-state orientation is needed, run
-`flowctl brief` once, then inspect the relevant spec/task. For unfamiliar syntax
-use `flowctl <command> --help`; `flowctl usage` supplies broader examples.
-For local CLI work use `plugins/flow-next/scripts/flowctl` if PATH lacks it.
+Flow-Next One's Flow skill runs this repository's own development: specs under
+`.flow/specs/`, review, PRs and landing follow its playbooks. This does not
+replace a maintainer's personal reminder system. Classic's `flowctl` and
+`.flow/` layout are product under test here; when exercising the CLI locally,
+use `plugins/flow-next/scripts/flowctl` if PATH lacks it.
 
-Use the canonical [spec template](../plugins/flow-next/templates/spec.md), with
-`SPEC.md` then `spec.md` taking precedence when present. Plan accepts understood
-feature requests or existing Flow items; capture synthesizes conversation
-requirements. Use the established skill contract for the selected operation.
-Reference applicable G-IDs; never duplicate standing criteria as R-IDs.
+The root `SPEC.md` is this repository's spec template, because Flow uses a root
+`SPEC.md` over its bundled one. It is also Classic's repo-root template override,
+kept in step with Classic's bundled template by `test_repo_spec_scaffold.py`.
+Reference applicable G-IDs from [standing criteria](../.flow/criteria.md);
+never duplicate standing criteria as R-IDs.
 
-`flowctl done` writes a receipt into the tracked task file after implementation
-commits. Stage and commit its reported `modified_paths`; verify status and
-preserve other work. Bulk creation uses `flowctl task create --spec <id>
---from-json tasks.json --json` when needed.
-
-When a PR is requested for a Flow spec, use make-pr. For a chore without a spec,
-write a concise summary, changes, validation, and version note. Use resolve-pr
-for requested review-feedback resolution. Only the opt-in land skill has a
-standing skill-level merge license, bounded by its gates; otherwise merging
-needs the user's explicit instruction. A requested direct commit/push does not
-require opening a PR.
+A requested direct commit/push does not require opening a PR.
 
 A required-checks ruleset on the default branch keeps a repository-admin
-bypass, so maintainer bookkeeping commits (Flow spec and state changes) can
-land directly while pull requests still run CI. Check it with
+bypass, so maintainer spec commits (`chore(flow): <id> spec ...`, a spec landing
+ahead of its work) can land directly while pull requests still run CI. Check it with
 `gh api repos/<owner>/<repo>/rulesets/<id> --jq '.bypass_actors'`; an empty
 list blocks the admin too.
 
