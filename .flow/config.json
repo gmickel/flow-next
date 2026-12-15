@@ -1,54 +1,9 @@
 {
-  "$schema": "https://flow-next.dev/schema/flow-config.schema.json",
-  "chart": {
-    "claimStaleAfter": 24,
-    "maxDecisions": 12
-  },
-  "land": {
-    "mergeVerdictCommand": "",
-    "patienceMinutes": 30
-  },
   "memory": {
     "enabled": true
   },
-  "pilot": {
-    "autonomy": "ready",
-    "gateClasses": []
-  },
-  "pipeline": {
-    "qa": "off"
-  },
-  "planSync": {
-    "crossSpec": true,
-    "enabled": false
-  },
-  "review": {
-    "backend": "codex:gpt-6.2-sol:medium",
-    "maxIterations": 8
-  },
-  "scouts": {
-    "github": false
-  },
   "tracker": {
-    "charts": "off",
     "conflictTiebreak": "flow-wins",
-    "enabled": false,
-    "perEvent": {
-      "capture": "reconcile",
-      "completionReview": "reconcile",
-      "interview": "reconcile",
-      "land": {
-        "merged": "off"
-      },
-      "makePr": "comment",
-      "plan": "reconcile",
-      "qa": "off",
-      "resolvePr": "comment",
-      "work": {
-        "done": "comment",
-        "firstClaim": "push"
-      }
-    },
     "perTracker": {
       "apiVersion": null,
       "authScheme": null,
@@ -63,7 +18,6 @@
       "statusMap": {},
       "teamId": "7c086b79-e7fc-4eee-8d2d-b2dd60eee166"
     },
-    "provenance": "discovery ceremony 2026-06-03; confirmed by Gordon (@gmickel); signals: Linear MCP present; team Flow Next (FLOW) / project Development",
     "readyState": "Todo",
     "resolved": {
       "destination": {
@@ -101,9 +55,6 @@
         "destination.stateIds": "2026-07-30T16:44:33.165495Z"
       }
     },
-    "specIds": "tracker",
-    "staleAfterHours": 24,
-    "type": null,
-    "version": 1
+    "type": null
   }
 }

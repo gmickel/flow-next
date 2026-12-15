@@ -1,3 +1,11 @@
+---
+id: fn-83-work-loop-speed-conservative-plan-sync
+title: Worker anchor bundle + cross-spec plan-sync fix (skip-gate proven non-viable, shelved)
+tracker:
+  id: "3a0f86bf-3fc4-4e93-ac88-7f20ca848baa"
+  identifier: "FLOW-29"
+  url: "https://linear.app/gmickel/issue/FLOW-29"
+---
 # fn-83 Worker anchor bundle + cross-spec plan-sync fix (plan-sync skip-gate proven non-viable, shelved)
 
 ## Overview

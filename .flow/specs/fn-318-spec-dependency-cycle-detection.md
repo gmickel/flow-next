@@ -1,3 +1,7 @@
+---
+id: fn-318-spec-dependency-cycle-detection
+title: Spec dependency cycle detection
+---
 # Spec dependency cycle detection
 
 ## Goal & Context

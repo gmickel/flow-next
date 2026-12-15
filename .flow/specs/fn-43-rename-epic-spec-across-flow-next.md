@@ -1,3 +1,7 @@
+---
+id: fn-43-rename-epic-spec-across-flow-next
+title: Rename epic --> spec across flow-next; release as 1.0.0 with full backward compat
+---
 # Rename epic --> spec across flow-next; release as 1.0.0 with full backward compat
 
 ## Goal & Context

@@ -1,3 +1,7 @@
+---
+id: fn-321-bitbucket-cloud-forge-adapter-and-make
+title: Bitbucket Cloud forge adapter and make-pr over Bitbucket pull requests
+---
 # Bitbucket Cloud forge adapter and make-pr over Bitbucket pull requests
 
 > **Captured 2026-11-13** from GitHub issue #602 (filed by @benjamin-benz-42, who offered to implement and to test against a real Bitbucket Cloud + Jira setup). The maintainer builds it, following the GitLab path (fn-73, fn-316, fn-317); the issue author tests and contributes. First of three Bitbucket specs: this one (adapter, make-pr, and `flow --auto` up to an open PR), then resolve-pr over Bitbucket PR comments, then land and merge evidence.

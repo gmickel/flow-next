@@ -1,3 +1,7 @@
+---
+id: fn-210-comment-as-alibi-finding-class-in-code
+title: Comment-as-alibi finding class in code review prompts
+---
 # Comment-as-alibi finding class in code review prompts
 
 ## Goal & Context

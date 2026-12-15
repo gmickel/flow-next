@@ -1,3 +1,11 @@
+---
+id: fn-95-surface-setup-version-mismatch-once-per
+title: "Surface setup-version mismatch: once-per-version blocking ack in interactive skills, loud verdict line in autonomous skills"
+tracker:
+  id: "3c3adbbf-fc68-4647-b43e-6320d2c8421b"
+  identifier: "FLOW-43"
+  url: "https://linear.app/gmickel/issue/FLOW-43"
+---
 # fn-95 Surface setup-version mismatch: once-per-version blocking ack in interactive skills, loud verdict line in autonomous skills
 
 ## Goal & Context

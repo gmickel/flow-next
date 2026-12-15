@@ -1,3 +1,7 @@
+---
+id: fn-187-codex-reviews-persona-override-project
+title: "Codex reviews: persona override, project-doc suppression, plan-prompt role anchor, honest no-verdict class (#331)"
+---
 # Codex reviews: persona override, project-doc suppression, plan-prompt role anchor, honest no-verdict class (#331)
 
 ## Goal & Context

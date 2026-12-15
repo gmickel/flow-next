@@ -1,3 +1,7 @@
+---
+id: fn-256-test-suite-and-ci-wall-clock-audit-wave
+title: Test suite and CI wall-clock (audit wave 2)
+---
 # Test suite and CI wall-clock (audit wave 2)
 
 ## Goal & Context

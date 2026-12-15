@@ -1,3 +1,8 @@
+---
+id: fn-195-orchestration-by-intent-named-tiers-per
+title: "Orchestration by intent: named tiers, per-harness reach, zero shipped model slugs"
+after: [flow-98-remove-packaged-codex-delegation]
+---
 # fn-195-orchestration-by-intent-named-tiers-per Orchestration by intent: named tiers, per-harness reach, zero shipped model slugs
 
 ## Goal & Context

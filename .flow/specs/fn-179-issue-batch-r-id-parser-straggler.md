@@ -1,3 +1,7 @@
+---
+id: fn-179-issue-batch-r-id-parser-straggler
+title: "Issue batch: R-ID parser straggler, criteria parser drops, setup detection, resolve --select, claim reclaim"
+---
 # Overview
 
 Six small, fully-evidenced defects from the sn-furali 2026-08-08 report batch (#300, #303, #305, #306, #308, #316). Every one has a minimal repro verified against 3.16.3 and re-verified against current main this session. Minimal-path fixes only; each issue's own suggested fix is the accepted design unless noted.

@@ -1,3 +1,7 @@
+---
+id: fn-16-ugn
+title: Manual plan-sync trigger
+---
 # fn-16-ugn Manual Plan-Sync Trigger
 
 ## Overview

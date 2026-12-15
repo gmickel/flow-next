@@ -1,3 +1,8 @@
+---
+id: fn-249-make-pr-aid-artifact-flowctl-fills-the
+title: "make-pr aid artifact: flowctl fills the diff metadata"
+after: [fn-250-land-redesign-one-named-pr-spec-closed]
+---
 # make-pr aid artifact: flowctl fills the diff metadata
 
 ## Goal & Context

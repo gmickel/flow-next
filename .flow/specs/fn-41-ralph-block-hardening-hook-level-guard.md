@@ -1,3 +1,7 @@
+---
+id: fn-41-ralph-block-hardening-hook-level-guard
+title: "Ralph-block hardening: hook-level guard for user-only skills"
+---
 # Ralph-block hardening: hook-level guard for user-only skills
 
 ## Goal & Context

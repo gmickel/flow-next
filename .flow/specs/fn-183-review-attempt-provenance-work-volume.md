@@ -1,3 +1,8 @@
+---
+id: fn-183-review-attempt-provenance-work-volume
+title: "Review attempt provenance: work volume, head_sha origin, base_sha"
+after: [fn-178-stage-receipts-ran-skipped-failed]
+---
 # Overview
 
 Issue #312 (sn-furali, follow-on to #279/#283): a `review_attempts[]` row records what was reviewed but not how the verdict was produced. The reporter measured resumed `--receipt` sessions returning `VERDICT=SHIP` in ~1.1-1.6 KB outputs with ZERO tool calls, asserting "measured" facts that happened to be true - answered from the previous round's context while claiming fresh measurement. The unchanged-artifact guard (3.16.x) blocks the cheap identical repeat but not a slightly-changed artifact, a forced dispatch, or the fail-open hash path. Verdict-text inspection cannot detect it; only work-volume can.

@@ -1,3 +1,7 @@
+---
+id: fn-219-pilot-stage-chaining-and-land-patience
+title: Pilot stage chaining and land patience-after-review, opt-in idle removal
+---
 # Pilot stage chaining and land patience-after-review, opt-in idle removal
 
 ## Goal & Context

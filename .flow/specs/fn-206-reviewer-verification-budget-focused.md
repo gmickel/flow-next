@@ -1,3 +1,7 @@
+---
+id: fn-206-reviewer-verification-budget-focused
+title: "Reviewer verification budget: focused suites only, full gate at quiesce"
+---
 # Reviewer verification budget - focused suites only, the full gate belongs to quiesce
 
 ## Goal & Context

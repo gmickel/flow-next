@@ -1,3 +1,7 @@
+---
+id: fn-283-review-failures-name-their-cause-a
+title: Review failures name their cause, a rewritten spec loses its plan SHIP, land reports a queued merge
+---
 # Review failures name their cause, a rewritten spec loses its plan SHIP, land reports a queued merge
 
 ## Goal & Context

@@ -1,3 +1,11 @@
+---
+id: fn-124-flatten-plugin-command-shims-fix
+title: "Flatten plugin command shims: fix tripled command names in Claude Code menu"
+tracker:
+  id: "2ddb1fc6-3b84-454b-880f-c81cbecd6dcc"
+  identifier: "FLOW-57"
+  url: "https://linear.app/gmickel/issue/FLOW-57"
+---
 # Flatten plugin command shims: fix tripled command names in Claude Code menu
 
 ## Overview

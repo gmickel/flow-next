@@ -1,3 +1,8 @@
+---
+id: fn-56-repo-documentation-improvements
+title: "Repo documentation improvements: accuracy, discoverability, contributor onboarding"
+after: [fn-54-eval-driven-prompt-optimization-for]
+---
 # fn-56 Repo documentation improvements: accuracy, discoverability, contributor onboarding
 
 > **Status note (2026-06-06):** Spec authored by a `/flow-next:plan` run on **Cursor** (proof the multi-agent planner works there). On review, the two phantom-reference bugs were verified real and **fixed standalone** (docs-only chore PR): **R2** (`flow-next-export-context` de-advertised its non-existent `/flow-next:export-context` slash command → now phrase-triggered) and **R3** (`docs/glossary.md` no longer references the non-existent `flow-next-glossary` skill → points at `flowctl glossary`). Two draft slips were corrected: the symlink direction (`CLAUDE.md` is the symlink → `AGENTS.md`, not the reverse) and R1's count (`flow-next-setup` is already visible → 4 invisible skills, not 5). **R1 / R4 / R5 / R6 / R7 remain open + deferred** (skills catalog, where-to-look parity, CONTRIBUTING/SECURITY + issue templates, stale-cohort pass, link-check CI gate) — coordinate with fn-54 per the Boundaries note before working them.

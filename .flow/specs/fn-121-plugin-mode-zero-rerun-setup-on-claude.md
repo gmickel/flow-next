@@ -1,3 +1,12 @@
+---
+id: fn-121-plugin-mode-zero-rerun-setup-on-claude
+title: "Plugin mode: zero-rerun setup on Claude Code (bin/flowctl, flowctl usage, slim snippet)"
+tracker:
+  id: "ee6eb505-589f-4f1f-baee-a7e5b079b977"
+  identifier: "FLOW-54"
+  url: "https://linear.app/gmickel/issue/FLOW-54"
+after: [fn-114-ralph-opt-in-extraction-guard-fixes-no]
+---
 # fn-121-plugin-mode-zero-rerun-setup-on-claude Plugin mode: zero-rerun setup on Claude Code (bin/flowctl, flowctl usage, slim snippet)
 
 ## Overview

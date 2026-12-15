@@ -1,3 +1,7 @@
+---
+id: fn-18-kwn
+title: "RP CLI: Auto-open RepoPrompt window for reviews"
+---
 # fn-18-kwn RP CLI: Auto-open RepoPrompt window for reviews
 
 ## Overview

@@ -1,3 +1,8 @@
+---
+id: fn-132-opus-5-conductor-dogfood-post-hoc-trace
+title: "Opus 5 conductor dogfood: post-hoc trace analysis of the fn-122 run"
+after: [fn-122-harden-verdict-graduate-recurring]
+---
 # Opus 5 conductor dogfood: post-hoc trace analysis of the fn-122 run
 
 ## Context

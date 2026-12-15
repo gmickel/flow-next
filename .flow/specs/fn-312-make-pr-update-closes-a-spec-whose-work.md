@@ -1,3 +1,7 @@
+---
+id: fn-312-make-pr-update-closes-a-spec-whose-work
+title: make-pr --update closes a spec whose work finished
+---
 # make-pr --update closes a spec whose work finished
 
 ## Goal & Context

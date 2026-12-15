@@ -1,3 +1,7 @@
+---
+id: fn-156-codex-installer-honor-codex-home-for
+title: "Codex installer: honor CODEX_HOME for alternate homes"
+---
 # Codex installer: honor CODEX_HOME for alternate homes
 
 ## Overview

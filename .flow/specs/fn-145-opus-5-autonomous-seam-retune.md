@@ -1,3 +1,11 @@
+---
+id: fn-145-opus-5-autonomous-seam-retune
+title: Opus 5 autonomous seam retune
+tracker:
+  id: "FLOW-68"
+  identifier: "FLOW-68"
+  url: "https://linear.app/gmickel/issue/FLOW-68"
+---
 ## Conversation Evidence
 
 > user: "hard task but we noticed the same halting behavior in opus 5, figure out how this all applies to flow-next and if we could do a couple of simple tweaks that would improve behaviour without negatively affecting other models"

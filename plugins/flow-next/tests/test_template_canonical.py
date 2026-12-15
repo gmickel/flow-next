@@ -3,6 +3,8 @@
 Asserts:
   - `plugins/flow-next/templates/spec.md` carries the canonical H2 sections
     in order (flowctl validate and brief parse these headings).
+  - Its frontmatter `auxiliary_sections` lists Conversation Evidence, which
+    capture writes only when listed.
   - The Codex mirror, when present, ships its own `codex/templates/spec.md`
     byte-for-byte identical to the canonical source (R20).
 """
@@ -59,6 +61,17 @@ class TestTemplateStructure(unittest.TestCase):
             positions,
             sorted(positions),
             f"canonical sections out of order: {positions}",
+        )
+
+    def test_frontmatter_lists_conversation_evidence(self) -> None:
+        """Capture writes `## Conversation Evidence` only when the template's
+        `auxiliary_sections` lists it."""
+        end = self.lines.index("---", 1)
+        self.assertTrue(
+            any(
+                line.strip().startswith("- Conversation Evidence")
+                for line in self.lines[1:end]
+            )
         )
 
 

@@ -1,3 +1,11 @@
+---
+id: fn-152-make-pr-opt-in-stack-linking-via-github
+title: "Dependent-spec chains: branch from the parent, link GitHub stacks"
+tracker:
+  id: "d5595ec6-84c3-474b-8660-ed7758efc349"
+  identifier: "FLOW-85"
+  url: "https://linear.app/gmickel/issue/FLOW-85"
+---
 ## Goal & Context
 
 A spec that depends on another spec waits today until the parent's pull request has merged. `flow --auto` skips it with `deps unsatisfied`, backlog mode writes a `blocked` row naming the parent, and a direct `/flow-next:work` on it silently builds off the default branch with no dependency check at all. On a dependency-heavy backlog this merge wait is the serialization point: every layer costs one human merge before the next layer can start, and the build loop idles between them.

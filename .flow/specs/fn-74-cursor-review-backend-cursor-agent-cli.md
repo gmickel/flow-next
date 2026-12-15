@@ -1,3 +1,11 @@
+---
+id: fn-74-cursor-review-backend-cursor-agent-cli
+title: Cursor review backend (cursor-agent CLI — gpt-5.5/codex/opus)
+tracker:
+  id: "cbe47014-0a43-4d8b-b07d-7914a936f235"
+  identifier: "FLOW-22"
+  url: "https://linear.app/gmickel/issue/FLOW-22"
+---
 # fn-74 Cursor review backend (cursor-agent CLI — gpt-5.5/codex/opus)
 
 ## Goal & Context

@@ -1,3 +1,7 @@
+---
+id: fn-342-9180-audit-fixes-command-review-cleanup
+title: "9.18.0 audit fixes: command review cleanup and Antigravity recipe"
+---
 # 9.18.0 audit fixes: command review cleanup, criteria probe and Antigravity recipe
 
 ## Goal & Context

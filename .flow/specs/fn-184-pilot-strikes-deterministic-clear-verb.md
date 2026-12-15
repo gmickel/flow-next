@@ -1,3 +1,7 @@
+---
+id: fn-184-pilot-strikes-deterministic-clear-verb
+title: "Pilot strikes: deterministic clear verb + fn-87 docs truth-sweep"
+---
 # Overview
 
 Issue #325 (sn-furali): the documentation and the pilot skill give opposite answers about whether a Linear board move clears a `/flow-next:pilot` two-strike strikeout - and the reporter's three-phase measurement shows the skill's own escape clause has nothing to key on. The docs sentence ("re-readying the spec, which pilot reads as a human re-bless and clears strikes") describes pre-fn-87 behavior; fn-87 R7 (2026-07-04, a060afb6) deliberately made a `count >= 2` strike survive a projection-set ready because a board echo re-grants readiness with no human involvement (reporter phase A confirms). But the skill's stated recovery - "an explicit re-ready made after the failure is understood (not a projection echo)" - is unimplementable: a deliberate out-and-back board move is byte-identical to an echo in every durable artifact (phase C; flowctl stores no readiness provenance). Under armed `tracker.readyState`, a struck spec reads ready everywhere a human looks while staying permanently invisible to pilot; the only escape is hand-editing an undocumented ledger under `.git/`.

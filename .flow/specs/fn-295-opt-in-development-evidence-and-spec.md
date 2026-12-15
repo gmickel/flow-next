@@ -1,3 +1,7 @@
+---
+id: fn-295-opt-in-development-evidence-and-spec
+title: Opt-in development evidence and spec approval for regulated teams
+---
 # Opt-in development evidence and spec approval for regulated teams
 
 ## Goal & Context

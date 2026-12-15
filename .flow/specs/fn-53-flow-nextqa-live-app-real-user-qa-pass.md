@@ -1,3 +1,12 @@
+---
+id: fn-53-flow-nextqa-live-app-real-user-qa-pass
+title: "/flow-next:qa — live-app real-user QA pass derived from the spec"
+tracker:
+  id: "FLOW-4"
+  identifier: "FLOW-4"
+  url: "https://linear.app/gmickel/issue/FLOW-4"
+after: [fn-51-flow-next-drive-surface-aware-ui]
+---
 ## Conversation Evidence
 
 > user: "2nd would be the actual QA stuff. interesting for me here, which browser driving tool does ray recommend in his skill, i think he uses the build-in codex one too, not just agent-browser like we have here. then the other interesting part is that we would derive the test cases from the spec right?"

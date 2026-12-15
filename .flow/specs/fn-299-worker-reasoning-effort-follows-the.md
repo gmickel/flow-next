@@ -1,3 +1,7 @@
+---
+id: fn-299-worker-reasoning-effort-follows-the
+title: Worker reasoning effort follows the dispatch tier
+---
 # Worker reasoning effort follows the dispatch tier
 
 ## Goal & Context

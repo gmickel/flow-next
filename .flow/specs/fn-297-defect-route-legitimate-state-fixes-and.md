@@ -1,3 +1,7 @@
+---
+id: fn-297-defect-route-legitimate-state-fixes-and
+title: "Defect route: legitimate-state fixes and the reported surface"
+---
 # Defect route: legitimate-state fixes and the reported surface
 
 ## Goal & Context

@@ -1,3 +1,7 @@
+---
+id: fn-203-rolling-frontier-scheduling-with-shared
+title: Rolling frontier scheduling with shared notes surface
+---
 ## Goal & Context
 
 The 2026-08 wall-clock research pass (maintainer notes, Pass 2) located the remaining schedulable idle in the work pipeline in two places: the per-task review tail sits serial on the critical path, and the wave path is serial post-join - after a wave of workers returns, reviews run one at a time and the next wave dispatches only after every review, done, and plan-sync completes. A wave-granular overlap prototype (review(N) concurrent with implement(N+1), prose-only) measured an 11.2% work-phase wall saving at n=1 on a 3-task fixture - below the pre-registered 15% ship gate, but with confounds running against it and the minimum possible overlap surface: the saving accrues per task boundary, and a 3-task spec exposes only two.

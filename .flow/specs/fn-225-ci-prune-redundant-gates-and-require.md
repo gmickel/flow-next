@@ -1,3 +1,7 @@
+---
+id: fn-225-ci-prune-redundant-gates-and-require
+title: "ci: prune redundant gates and require tested release revisions"
+---
 # Prune CI events while preserving platform and release evidence
 
 ## Goal & Context

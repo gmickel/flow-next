@@ -1,3 +1,7 @@
+---
+id: fn-335-a-pull-agrees-with-a-card-in-the
+title: A pull agrees with a card in the configured ready state
+---
 # A pull agrees with a card in the configured ready state
 
 ## Goal & Context

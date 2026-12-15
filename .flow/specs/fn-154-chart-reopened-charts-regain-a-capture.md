@@ -1,3 +1,7 @@
+---
+id: fn-154-chart-reopened-charts-regain-a-capture
+title: "chart: reopened charts regain a capture door (briefing re-finalize after reopen)"
+---
 # chart: reopened charts regain a capture door (briefing re-finalize after reopen)
 
 ## Overview

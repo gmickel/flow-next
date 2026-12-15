@@ -1,3 +1,11 @@
+---
+id: fn-168-review-convergence-lost-ratchet-prompt
+title: "Review convergence lost: ratchet prompt never states the prior-finding line grammar"
+tracker:
+  id: "409f3faf-8e6e-46f9-9975-edcf746a59e5"
+  identifier: "FLOW-95"
+  url: "https://linear.app/gmickel/issue/FLOW-95"
+---
 # Review convergence lost: ratchet prompt never states the prior-finding line grammar
 
 > **Shape note (re-planned 2026-08-05):** the title names the entry point; the fix is broader. Stall

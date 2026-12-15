@@ -1,3 +1,7 @@
+---
+id: fn-7
+title: "TUI: Search overlay"
+---
 # fn-7 TUI: Search overlay
 
 ## Overview

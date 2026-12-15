@@ -1,3 +1,11 @@
+---
+id: fn-165-error-case-enumeration-as-plan
+title: Error-case enumeration as plan discipline
+tracker:
+  id: "a30c651b-1c6d-4cf2-ad6a-c9a412ff0912"
+  identifier: "FLOW-93"
+  url: "https://linear.app/gmickel/issue/FLOW-93"
+---
 # Error-case enumeration as plan discipline
 
 ## Goal & Context

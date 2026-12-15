@@ -1,3 +1,7 @@
+---
+id: fn-288-a-business-path-bas-and-pos-can-walk
+title: A business path BAs and POs can walk without engineering
+---
 # A business path BAs and POs can walk without engineering
 
 ## Goal & Context

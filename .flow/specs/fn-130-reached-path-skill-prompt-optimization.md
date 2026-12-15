@@ -1,3 +1,11 @@
+---
+id: fn-130-reached-path-skill-prompt-optimization
+title: Reached-path skill prompt optimization
+tracker:
+  id: "177b75aa-623e-40dd-a662-abdec0415723"
+  identifier: "FLOW-61"
+  url: "https://linear.app/gmickel/issue/FLOW-61"
+---
 # fn-130 Reached-path skill prompt optimization
 
 ## Goal & Context

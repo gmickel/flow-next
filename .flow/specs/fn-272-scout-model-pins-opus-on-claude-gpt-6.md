@@ -1,3 +1,8 @@
+---
+id: fn-272-scout-model-pins-opus-on-claude-gpt-6
+title: "Scout model pins: Opus on Claude, gpt-6 on Codex"
+after: [fn-265-hill-climb-route-the-measured, fn-266-answer-questions-by-experiment-in]
+---
 # Scout model pins: Opus on Claude, gpt-6 on Codex
 
 ## Conversation Evidence

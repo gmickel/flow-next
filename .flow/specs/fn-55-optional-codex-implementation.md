@@ -1,3 +1,11 @@
+---
+id: fn-55-optional-codex-implementation
+title: "Optional Codex implementation-delegation mode for /flow-next:work (gpt-5.5)"
+tracker:
+  id: "FLOW-6"
+  identifier: "FLOW-6"
+  url: "https://linear.app/gmickel/issue/FLOW-6"
+---
 # Optional Codex implementation-delegation mode for /flow-next:work (gpt-5.5)
 
 ## Conversation Evidence

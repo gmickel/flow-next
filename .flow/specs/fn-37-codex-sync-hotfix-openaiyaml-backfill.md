@@ -1,3 +1,7 @@
+---
+id: fn-37-codex-sync-hotfix-openaiyaml-backfill
+title: "Codex sync hotfix: openai.yaml backfill + cross-platform AskUserQuestion in prime/setup + CLAUDE.md adding-skill checklist — 0.37.1"
+---
 # Codex sync hotfix — 0.37.1
 
 ## Overview

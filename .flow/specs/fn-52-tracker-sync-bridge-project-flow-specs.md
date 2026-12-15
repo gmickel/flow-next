@@ -1,3 +1,11 @@
+---
+id: fn-52-tracker-sync-bridge-project-flow-specs
+title: "Tracker sync bridge: project .flow specs to Linear then GitHub, reconciled status/comments"
+tracker:
+  id: "FLOW-3"
+  identifier: "FLOW-3"
+  url: "https://linear.app/gmickel/issue/FLOW-3"
+---
 ## Conversation Evidence
 
 > user: "a the linear/jira/github sync stuff right? i already do linear manually in the workunits/sapient project ... some open questions here are would we also sync the tasks after the plan step, do we sync on spec complettion, make-pr, resolve-pr etc, ie. updating the mirror with comments etc"

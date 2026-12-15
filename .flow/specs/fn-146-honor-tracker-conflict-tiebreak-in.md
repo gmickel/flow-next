@@ -1,3 +1,7 @@
+---
+id: fn-146-honor-tracker-conflict-tiebreak-in
+title: Honor tracker conflict tiebreak in deterministic status policy
+---
 # Honor tracker conflict tiebreak in deterministic status policy
 
 ## Goal & Context

@@ -1,3 +1,7 @@
+---
+id: fn-303-goal-mode-children-land-on-an
+title: "Goal mode: children land on an integration branch"
+---
 # Goal mode: children land on an integration branch
 
 ## Goal & Context

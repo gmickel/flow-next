@@ -1,3 +1,12 @@
+---
+id: fn-85-prose-optimization-pass-tiers-bc
+title: "Prose optimization pass, Tiers B+C: scenario-guarded conductor trims + time-boxed small-skill sweep"
+tracker:
+  id: "1bfccfac-a1b9-422b-a79a-94469479b5ca"
+  identifier: "FLOW-37"
+  url: "https://linear.app/gmickel/issue/FLOW-37"
+after: [fn-83-work-loop-speed-conservative-plan-sync, fn-92-opinionated-prime-mode-project-type]
+---
 # fn-85 Prose optimization pass, Tiers B+C: scenario-guarded conductor trims + time-boxed small-skill sweep
 
 ## Goal & Context

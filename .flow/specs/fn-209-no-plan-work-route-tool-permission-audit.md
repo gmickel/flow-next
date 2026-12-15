@@ -1,3 +1,8 @@
+---
+id: fn-209-no-plan-work-route-tool-permission-audit
+title: No-plan work route + tool-permission audit
+after: [fn-208-hardening-pass-worker-review-and]
+---
 # No-plan work route + tool-permission audit
 
 ## Goal & Context

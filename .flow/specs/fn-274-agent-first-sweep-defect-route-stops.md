@@ -1,3 +1,7 @@
+---
+id: fn-274-agent-first-sweep-defect-route-stops
+title: "Agent-first sweep: defect route stops and feature-map plumbing"
+---
 # Agent-first sweep: defect route stops and feature-map plumbing
 
 ## Goal & Context

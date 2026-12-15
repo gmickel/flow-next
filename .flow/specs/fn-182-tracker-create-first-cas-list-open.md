@@ -1,3 +1,7 @@
+---
+id: fn-182-tracker-create-first-cas-list-open
+title: "Tracker: create-first CAS, list-open capability error, per-spec Linear Project, abandon docs"
+---
 # Overview
 
 Three tracker-bridge gaps plus one documentation seam, from issues #310, #311, #315, #309 (sn-furali 2026-08-08 batch): the create-first mint claim is an atomic write rather than compare-and-set so a promotion race leaves two specs for one candidate; `wire list-open` returns a silent confidently-wrong empty when `tracker.readyState` is unset (confirmed live against a populated board); the Linear provider cannot place an issue in a Project; and the abandon path for a never-promoted candidate is undocumented.

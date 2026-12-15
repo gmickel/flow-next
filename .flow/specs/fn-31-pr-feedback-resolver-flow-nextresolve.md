@@ -1,3 +1,7 @@
+---
+id: fn-31-pr-feedback-resolver-flow-nextresolve
+title: "PR feedback resolver: /flow-next:resolve-pr for GitHub PR review thread resolution"
+---
 # PR feedback resolver: /flow-next:resolve-pr for GitHub PR review thread resolution
 
 ## Overview

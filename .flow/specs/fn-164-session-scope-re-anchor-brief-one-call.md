@@ -1,3 +1,11 @@
+---
+id: fn-164-session-scope-re-anchor-brief-one-call
+title: "Session-scope re-anchor brief: one call, token-bounded"
+tracker:
+  id: "9e0c61f4-8906-46f6-b897-a859171277e6"
+  identifier: "FLOW-92"
+  url: "https://linear.app/gmickel/issue/FLOW-92"
+---
 # Session-scope re-anchor brief: one call, token-bounded
 
 ## Goal & Context

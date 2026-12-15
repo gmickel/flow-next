@@ -40,8 +40,8 @@ Repos set up before fn-197 carry those snapshots. They are inert: nothing reads 
 ## This repository's developer entry points
 
 Root `AGENTS.md` and `CLAUDE.md` are independent ordinary files. Both require
-`agent_docs/project.md`, which owns shared development policy. Their marker
-blocks are customized project content; treat each `(path, FLOW-NEXT)` identity
-independently and preserve customized-state handling. Repo-specific gate,
-receipt, and release rules belong outside the replaceable snippet. This local
-arrangement does not change the templates shipped to other repositories.
+`agent_docs/project.md`, which owns shared development policy. This repository's
+own development runs on Flow-Next One, so neither file carries a Classic
+`FLOW-NEXT` or model-routing marker block, and Classic setup should not be run
+on them. This local arrangement does not change the templates shipped to other
+repositories.

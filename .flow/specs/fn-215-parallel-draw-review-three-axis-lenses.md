@@ -1,3 +1,7 @@
+---
+id: fn-215-parallel-draw-review-three-axis-lenses
+title: "Parallel-draw review: three axis lenses, merge, fix once"
+---
 # Parallel-draw review: fan out three axis lenses, merge, fix once
 
 ## Conversation Evidence

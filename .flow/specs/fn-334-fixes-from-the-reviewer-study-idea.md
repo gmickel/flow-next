@@ -1,3 +1,7 @@
+---
+id: fn-334-fixes-from-the-reviewer-study-idea
+title: "Fixes from the reviewer study: idea intake, parent at creation, redaction"
+---
 # Fixes from the reviewer study: idea intake, parent at creation, redaction
 
 ## Goal & Context

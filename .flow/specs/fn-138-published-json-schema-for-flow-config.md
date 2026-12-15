@@ -1,3 +1,12 @@
+---
+id: fn-138-published-json-schema-for-flow-config
+title: Published JSON Schema for flow config
+tracker:
+  id: "17d71170-3dd6-40db-b301-b08ee602622f"
+  identifier: "FLOW-87"
+  url: "https://linear.app/gmickel/issue/FLOW-87"
+after: [fn-139-tracker-determinism-a-transport]
+---
 # Published JSON Schema for .flow/config.json
 
 ## Goal & Context

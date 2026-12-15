@@ -1,3 +1,11 @@
+---
+id: fn-117-messaging-and-docs-overhaul
+title: "Messaging and docs overhaul: verification-first positioning across GitHub, flow-next.dev, guide, mickel.tech, vault"
+tracker:
+  id: "2088007e-36ae-42d2-8198-8b5eed74dc31"
+  identifier: "FLOW-51"
+  url: "https://linear.app/gmickel/issue/FLOW-51"
+---
 # fn-117 Messaging and docs overhaul: verification-first positioning across GitHub, flow-next.dev, guide, mickel.tech, vault
 
 > Authored 2026-07-19 from a 6-audit research pass (flow-next.dev site audit, GitHub docs audit, competitive/positioning web research, mickel.tech + AI x SDLC audit, dynamic-usage recipe inventory, vault messaging-assets audit). Maintainer-priority: highest of the week - directly drives adoption and the maintainer's coaching work. NOT planned into tasks yet; maintainer critique of this plan comes first.

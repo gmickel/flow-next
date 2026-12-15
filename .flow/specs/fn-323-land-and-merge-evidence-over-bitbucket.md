@@ -1,3 +1,8 @@
+---
+id: fn-323-land-and-merge-evidence-over-bitbucket
+title: land and merge evidence over Bitbucket pull requests
+after: [fn-322-resolve-pr-over-bitbucket-pull-request]
+---
 # land and merge evidence over Bitbucket pull requests
 
 > **Captured 2026-11-13** from GitHub issue #602 (filed by @benjamin-benz-42, who tests and contributes). Third of three Bitbucket specs: the Bitbucket Cloud forge adapter and make-pr, resolve-pr over Bitbucket PR comments, then this one. Completes the idea → merged-PR loop on Bitbucket Cloud, as fn-317 did on GitLab.

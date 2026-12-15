@@ -1,3 +1,7 @@
+---
+id: fn-126-grok-build-host-fidelity-positive
+title: "Grok Build host fidelity: positive detection + slash-command treatment"
+---
 ## Goal & Context
 
 Grok Build (xAI's `grok` CLI) is a verified-compat host that reads the canonical Claude plugin format directly. Dogfood (2026-07-22, grok-dogfood-330) found it **undetected** by the `/flow-next:setup` platform cascade: it falls through the `else -> codex` catch-all, so setup wrote the docs snippet to `AGENTS.md` with **`$flow-next-setup`** (Codex `$` command syntax) even though Grok drives with **`/flow-next-setup`** (slash) and reads the canonical Claude files, not the Codex mirror. Setup otherwise ran fine (copy mode, flowctl via `.flow/bin`, model-routing scaffold written, AskUserQuestion rendered).

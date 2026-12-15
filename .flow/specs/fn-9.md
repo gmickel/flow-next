@@ -1,3 +1,7 @@
+---
+id: fn-9
+title: flow-next-tui MVP
+---
 # flow-next-tui MVP
 
 Terminal UI for flow-next Ralph mode. Real-time visibility into autonomous agent runs.

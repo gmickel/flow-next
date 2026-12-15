@@ -1,3 +1,11 @@
+---
+id: fn-171-setup-block-addressable-block-ids-per
+title: "setup-block: addressable block ids, per-block state, read-only check verdict"
+tracker:
+  id: "7e31c22e-511e-4816-9847-a840426fb72d"
+  identifier: "FLOW-97"
+  url: "https://linear.app/gmickel/issue/FLOW-97"
+---
 # setup-block: addressable block ids, multi-block state, read-only check verdict
 
 ## Goal & Context

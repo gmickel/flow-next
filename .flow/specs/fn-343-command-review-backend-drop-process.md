@@ -1,3 +1,7 @@
+---
+id: fn-343-command-review-backend-drop-process
+title: "Command review backend: drop process-tree management"
+---
 # Command review backend: drop process-tree management, wrapper owns its child
 
 ## Goal & Context

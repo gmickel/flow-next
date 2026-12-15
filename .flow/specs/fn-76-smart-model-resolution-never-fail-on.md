@@ -1,3 +1,11 @@
+---
+id: fn-76-smart-model-resolution-never-fail-on
+title: Smart model resolution — never fail on the default, introspect availability, fail soft
+tracker:
+  id: "28b40925-74cf-41a8-913b-88820c06b7de"
+  identifier: "FLOW-36"
+  url: "https://linear.app/gmickel/issue/FLOW-36"
+---
 # fn-76 Smart model resolution — strongest available, never fail
 
 ## Goal & Context

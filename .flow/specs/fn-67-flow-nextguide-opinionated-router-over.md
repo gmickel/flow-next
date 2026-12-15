@@ -1,3 +1,12 @@
+---
+id: fn-67-flow-nextguide-opinionated-router-over
+title: "/flow-next:guide — opinionated router over flow-next's skill flows"
+tracker:
+  id: "FLOW-16"
+  identifier: "FLOW-16"
+  url: "https://linear.app/gmickel/issue/FLOW-16"
+after: [fn-69-tracker-sync-gitlab-adapter-glab-cli, fn-70-tracker-sync-jira-adapter-rest-api]
+---
 # fn-67 /flow-next:guide — opinionated router over flow-next's skill flows
 
 ## Goal & Context

@@ -1,3 +1,7 @@
+---
+id: fn-213-land-clean-review-pattern-learns-codex
+title: Land clean-review pattern learns Codex summary-table format
+---
 # Land clean-review pattern learns Codex's summary-table format
 
 ## Problem

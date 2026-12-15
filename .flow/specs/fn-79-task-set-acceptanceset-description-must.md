@@ -1,3 +1,11 @@
+---
+id: fn-79-task-set-acceptanceset-description-must
+title: task set-acceptance/set-description must replace the whole section — H2-in-input layering fix
+tracker:
+  id: "e5ce49f1-038a-4fc8-afab-6042835cab49"
+  identifier: "FLOW-25"
+  url: "https://linear.app/gmickel/issue/FLOW-25"
+---
 # fn-79 task set-acceptance/set-description must replace the whole section — H2-in-input layering fix
 
 ## Goal & Context

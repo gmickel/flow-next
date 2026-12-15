@@ -1,3 +1,7 @@
+---
+id: fn-40-flow-nextdiagnose-disciplined-six-phase
+title: "/flow-next:diagnose — disciplined six-phase debugging skill"
+---
 # /flow-next:diagnose — disciplined six-phase debugging skill
 
 ## Conversation Evidence

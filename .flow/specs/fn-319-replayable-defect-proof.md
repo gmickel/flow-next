@@ -1,3 +1,7 @@
+---
+id: fn-319-replayable-defect-proof
+title: Replayable defect proof
+---
 # Replayable defect proof
 
 ## Goal & Context

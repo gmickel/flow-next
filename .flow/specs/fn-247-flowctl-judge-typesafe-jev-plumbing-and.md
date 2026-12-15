@@ -1,3 +1,7 @@
+---
+id: fn-247-flowctl-judge-typesafe-jev-plumbing-and
+title: "flowctl judge: TypeSafe Jev plumbing and the six judged sites"
+---
 # flowctl judge: TypeSafe Jev plumbing and the six judged sites
 
 ## Goal & Context

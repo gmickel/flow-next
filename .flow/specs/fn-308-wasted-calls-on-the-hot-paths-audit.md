@@ -1,3 +1,7 @@
+---
+id: fn-308-wasted-calls-on-the-hot-paths-audit
+title: Wasted calls on the hot paths (audit 2026-10 wave 2)
+---
 # Wasted calls on the hot paths (audit 2026-10 wave 2)
 
 ## Goal & Context

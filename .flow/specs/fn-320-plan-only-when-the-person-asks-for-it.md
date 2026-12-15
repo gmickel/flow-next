@@ -1,3 +1,7 @@
+---
+id: fn-320-plan-only-when-the-person-asks-for-it
+title: Plan only when the person asks for it
+---
 # Plan only when the person asks for it
 
 ## Goal & Context

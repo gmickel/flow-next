@@ -1,3 +1,8 @@
+---
+id: fn-157-worker-dispatch-visibility-wrapper
+title: "Worker dispatch visibility: wrapper subagents + streaming discipline"
+after: [fn-203-rolling-frontier-scheduling-with-shared]
+---
 # Worker dispatch visibility: wrapper subagents + streaming discipline
 
 **Status: STUB.** Captured from a live pilot run on 2026-08-01/02 (flow-swarm, fn-150). Needs interview + task breakdown before work.

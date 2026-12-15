@@ -1,3 +1,12 @@
+---
+id: fn-60-ship-loop-skill-autonomous-pr
+title: "Ship-loop skill: autonomous PR resolve/merge/release (land)"
+tracker:
+  id: "ad6f5351-f7b3-49e8-858a-3d54db14d90d"
+  identifier: "FLOW-9"
+  url: "https://linear.app/gmickel/issue/FLOW-9"
+after: [fn-59-build-loop-skill-autonomous-spec-to-pr]
+---
 ## Conversation Evidence
 
 > user: "add a second loop that does the resolving, waiting for comments, fixing bla bla and eventually merging and releasing?"

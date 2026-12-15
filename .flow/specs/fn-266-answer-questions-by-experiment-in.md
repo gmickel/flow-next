@@ -1,3 +1,7 @@
+---
+id: fn-266-answer-questions-by-experiment-in
+title: Answer questions by experiment in refine and prototypes
+---
 # Answer questions by experiment in refine and prototypes
 
 ## Goal & Context

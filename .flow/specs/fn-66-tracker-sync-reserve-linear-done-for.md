@@ -1,3 +1,12 @@
+---
+id: fn-66-tracker-sync-reserve-linear-done-for
+title: "tracker-sync: reserve Linear Done for merged PRs; In Review after make-pr"
+tracker:
+  id: "FLOW-15"
+  identifier: "FLOW-15"
+  url: "https://linear.app/gmickel/issue/FLOW-15"
+after: [fn-57-tracker-sync-lifecycle-hooks-forcing, fn-59-build-loop-skill-autonomous-spec-to-pr, fn-60-ship-loop-skill-autonomous-pr]
+---
 # fn-66 tracker-sync: reserve Linear Done for merged PRs; In Review after make-pr
 
 > **Origin:** Linear issue [FLOW-15](https://linear.app/gmickel/issue/FLOW-15) (team Flow Next, project Development, `Bug`, High), filed 2026-06-17 after a SapienXT incident. Grabbed via `/flow-next:tracker-sync`; this spec is the canonical source of truth and FLOW-15 is its co-editable mirror.

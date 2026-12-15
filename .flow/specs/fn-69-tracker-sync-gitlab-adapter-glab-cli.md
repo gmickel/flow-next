@@ -1,3 +1,11 @@
+---
+id: fn-69-tracker-sync-gitlab-adapter-glab-cli
+title: tracker-sync GitLab adapter (glab CLI + token transport)
+tracker:
+  id: "FLOW-18"
+  identifier: "FLOW-18"
+  url: "https://linear.app/gmickel/issue/FLOW-18"
+---
 # fn-69 tracker-sync GitLab adapter — `glab` CLI + token transport
 
 ## Goal & Context

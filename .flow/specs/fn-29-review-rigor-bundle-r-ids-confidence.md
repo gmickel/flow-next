@@ -1,3 +1,7 @@
+---
+id: fn-29-review-rigor-bundle-r-ids-confidence
+title: "Review rigor bundle: R-IDs, confidence anchors, pre-existing separation, protected artifacts, trivial-diff skip"
+---
 # Review rigor bundle: R-IDs, confidence anchors, pre-existing separation, protected artifacts, trivial-diff skip
 
 ## Overview

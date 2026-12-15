@@ -1,3 +1,11 @@
+---
+id: fn-99-setup-block-diet-evidence-schema-inline
+title: "Setup-block diet: evidence schema inline, minimal tracking block, usage.md trim"
+tracker:
+  id: "726c4a21-b22d-475d-8147-508d96462710"
+  identifier: "FLOW-45"
+  url: "https://linear.app/gmickel/issue/FLOW-45"
+---
 # fn-99 Setup-block diet: evidence schema inline, minimal tracking block, usage.md trim
 
 ## Goal & Context

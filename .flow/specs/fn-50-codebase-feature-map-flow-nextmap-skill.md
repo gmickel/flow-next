@@ -1,3 +1,11 @@
+---
+id: fn-50-codebase-feature-map-flow-nextmap-skill
+title: "Codebase feature map: /flow-next:map skill + scout enrichment + prime nudge"
+tracker:
+  id: "FLOW-1"
+  identifier: "FLOW-1"
+  url: "https://linear.app/gmickel/issue/FLOW-1"
+---
 # Codebase feature map: /flow-next:map skill + scout enrichment + prime nudge
 
 ## Conversation Evidence

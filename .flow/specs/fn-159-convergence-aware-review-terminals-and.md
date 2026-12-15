@@ -1,3 +1,11 @@
+---
+id: fn-159-convergence-aware-review-terminals-and
+title: Convergence-aware review terminals and per-surface blocking calibration
+tracker:
+  id: "c3adf3d9-c2dc-45cd-9cac-5d21969aa454"
+  identifier: "FLOW-88"
+  url: "https://linear.app/gmickel/issue/FLOW-88"
+---
 # fn-159 Convergence-aware review terminals and per-surface blocking calibration
 
 ## Goal & Context

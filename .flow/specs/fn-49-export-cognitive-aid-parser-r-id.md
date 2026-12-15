@@ -1,3 +1,7 @@
+---
+id: fn-49-export-cognitive-aid-parser-r-id
+title: "Export-cognitive-aid parser: R-ID suffixes + null timestamps"
+---
 ## Overview
 
 Two scoped bug fixes inside `plugins/flow-next/scripts/flowctl.py`, both surfaced during fn-48's make-pr run (PR #146 carries the workaround prose):

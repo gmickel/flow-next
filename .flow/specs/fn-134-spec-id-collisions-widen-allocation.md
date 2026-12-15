@@ -1,3 +1,7 @@
+---
+id: fn-134-spec-id-collisions-widen-allocation
+title: "Spec-id collisions: widen allocation visibility, make tracker-keyed ids the team default"
+---
 # Spec-id collisions: widen allocation visibility, make tracker-keyed ids the team default
 
 ## Goal & Context

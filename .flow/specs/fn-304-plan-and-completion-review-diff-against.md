@@ -1,3 +1,7 @@
+---
+id: fn-304-plan-and-completion-review-diff-against
+title: "Plan and completion review diff against the spec's own base"
+---
 # Plan and completion review diff against the spec's own base
 
 ## Goal & Context

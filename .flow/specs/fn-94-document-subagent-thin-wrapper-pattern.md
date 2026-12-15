@@ -1,3 +1,11 @@
+---
+id: fn-94-document-subagent-thin-wrapper-pattern
+title: Document subagent thin-wrapper pattern for headless harness bridges (tracking + isolation)
+tracker:
+  id: "9c0f3cb5-02f8-47ab-9a63-58470bf0128c"
+  identifier: "FLOW-42"
+  url: "https://linear.app/gmickel/issue/FLOW-42"
+---
 # fn-94 Document subagent thin-wrapper pattern for headless harness bridges (tracking + isolation)
 
 > **Status: stub — low priority.** Deliberately queued after the current spec backlog (fn-89, fn-93 follow-ups, etc.). Refine via `/flow-next:interview` before planning.

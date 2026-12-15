@@ -1,3 +1,7 @@
+---
+id: fn-217-audit-executes-the-retrieval-fix-path
+title: Audit executes the retrieval-fix path for re-learned, non-mechanizable lessons
+---
 ## Goal & Context
 
 Teams running `/flow-next:audit` get a third answer for a lesson that keeps being re-learned: fix how it is found. Today the audit's recurrence pre-scan sends every re-learned entry toward Harden, and an entry that recurs but states a rule no machine can check falls through to Keep. The intake filters already say "a rule that existed but did not fire gets a retrieval fix, not a rewrite" and the conduct checklist repeats it, but no phase executes it, so an audit run can never report one. This change wires the existing rule into the classify step and the Update outcome: recurrence without mechanizability is a retrieval defect, repaired by tuning the entry's retrieval surface (title, tags, module, `applies_when`) and never its body. Read-side telemetry does not exist in flow-next; the signal is the same write-side inference the Harden recurrence scan already uses.

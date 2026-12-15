@@ -1,3 +1,8 @@
+---
+id: fn-142-maintainability-questions-at-design
+title: Maintainability questions at design time, and an honest claim
+after: [fn-159-convergence-aware-review-terminals-and]
+---
 # fn-142 Maintainability questions at design time, and an honest claim
 
 **Rewritten 2026-09-14.** The July draft predates the direct route, fn-174's overengineering discipline in plan review, and criteria G1/G3. This version keeps the two moves (ask structural questions before code exists; state what the pipeline does not prove) and cuts everything that could push a reviewer toward speculative abstraction. R-IDs keep their July numbers; withdrawn ones are marked, never renumbered. fn-159 has shipped, so the ordering constraint is satisfied.

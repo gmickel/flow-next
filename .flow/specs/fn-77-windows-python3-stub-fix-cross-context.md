@@ -1,3 +1,11 @@
+---
+id: fn-77-windows-python3-stub-fix-cross-context
+title: "Windows python3-stub fix: cross-context flowctl interpreter resolution"
+tracker:
+  id: "a7e61fac-e999-4852-8ae3-281890f14ef7"
+  identifier: "FLOW-23"
+  url: "https://linear.app/gmickel/issue/FLOW-23"
+---
 ## Conversation Evidence
 
 > user (turn 1): "what is up with this -- we have this on ALL windows computers, how can we help? research deeply" — attached screenshot of a flow-next session narrating: "python3 resolves to broken Windows stub. Call flowctl.py with real python directly." and "Showed spec with real python".

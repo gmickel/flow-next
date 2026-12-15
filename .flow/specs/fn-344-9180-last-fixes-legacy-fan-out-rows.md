@@ -1,3 +1,7 @@
+---
+id: fn-344-9180-last-fixes-legacy-fan-out-rows
+title: "9.18.0 last fixes: legacy fan-out rows, criteria section end"
+---
 # 9.18.0 last fixes: legacy fan-out rows, criteria section end, Antigravity setup text
 
 ## Goal & Context
