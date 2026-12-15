@@ -1,4 +1,7 @@
 {
+  "memory": {
+    "enabled": true
+  },
   "tracker": {
     "conflictTiebreak": "flow-wins",
     "perTracker": {
