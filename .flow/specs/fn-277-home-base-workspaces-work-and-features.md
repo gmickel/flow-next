@@ -1,3 +1,7 @@
+---
+id: fn-277-home-base-workspaces-work-and-features
+title: "Home-base workspaces: work and features status read the sibling repos that hold the code"
+---
 # Home-base workspaces: work and features status read the sibling repos that hold the code
 
 ## Conversation Evidence

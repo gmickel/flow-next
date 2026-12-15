@@ -1,3 +1,7 @@
+---
+id: fn-324-unready-a-tracker-issue-and-link-named
+title: Unready a tracker issue and link named issues in any id mode
+---
 # Unready a tracker issue and link named issues in any id mode
 
 ## Goal & Context

@@ -1,3 +1,8 @@
+---
+id: fn-306-goal-mode-integration-branch-always
+title: "Goal mode: integration branch always, rigor set by the goal"
+after: [fn-305-goal-runs-finish-without-a-review]
+---
 # Goal mode: integration branch always, rigor set by the goal
 
 ## Goal & Context

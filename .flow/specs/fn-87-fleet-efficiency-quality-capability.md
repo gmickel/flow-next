@@ -1,3 +1,11 @@
+---
+id: fn-87-fleet-efficiency-quality-capability
+title: Fleet efficiency + quality (capability-review backlog)
+tracker:
+  id: "dc79f64f-c413-4d5a-8d33-d131bc5173ce"
+  identifier: "FLOW-39"
+  url: "https://linear.app/gmickel/issue/FLOW-39"
+---
 # Fleet efficiency + quality (capability-review backlog)
 
 ## Goal & context

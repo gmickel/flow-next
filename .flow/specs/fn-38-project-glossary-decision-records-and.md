@@ -1,3 +1,7 @@
+---
+id: fn-38-project-glossary-decision-records-and
+title: Project glossary, decision records, and doc-aware interview
+---
 ## Overview
 
 Three new artifacts (`GLOSSARY.md` at repo root, `knowledge/decisions/` memory category, doc-aware mode in `/flow-next:interview`) plus extensions to `docs-gap-scout`, `/flow-next:audit`, `/flow-next:sync`, and a terminology guard. Foundational schema + flowctl plumbing land first; interview integration depends on both; downstream extensions (scout / audit / sync) consume the new artifacts; docs and the R17 guard close the epic.

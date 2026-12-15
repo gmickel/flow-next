@@ -1,3 +1,12 @@
+---
+id: fn-166-flowctl-module-split-importable
+title: "flowctl module split: importable launcher, package extraction on the flowctl_tracker pattern"
+tracker:
+  id: "f1a7dbe8-1e01-47bd-b179-907a5828b391"
+  identifier: "FLOW-94"
+  url: "https://linear.app/gmickel/issue/FLOW-94"
+after: [fn-120-windows-test-corpus-compatibility-sweep, fn-168-review-convergence-lost-ratchet-prompt]
+---
 # flowctl module split: importable launcher, package extraction on the flowctl_tracker pattern
 
 > **SUPERSEDED 2026-08-13 — split into two specs, closed without implementation.**

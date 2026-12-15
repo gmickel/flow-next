@@ -1,3 +1,8 @@
+---
+id: fn-33-flow-nextprospect-upstream-of-plan-idea
+title: "/flow-next:prospect — upstream-of-plan idea generation with ranked candidates"
+after: [fn-30-memory-schema-upgrade-categorized-yaml, fn-32-opt-in-review-flags-validate-deep]
+---
 # /flow-next:prospect — upstream-of-plan idea generation with ranked candidates
 
 ## Overview

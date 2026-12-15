@@ -1,3 +1,11 @@
+---
+id: fn-170-chart-notes-correction-path-notes
+title: "Chart notes correction path: notes_append in resolve sharpen, unknown-key rejection, briefing status fix"
+tracker:
+  id: "84d06592-6307-4f01-bf03-518bfb0afa64"
+  identifier: "FLOW-96"
+  url: "https://linear.app/gmickel/issue/FLOW-96"
+---
 # Chart notes: record corrections when discovery refutes a grounding fact
 
 ## Goal & Context

@@ -1,3 +1,11 @@
+---
+id: fn-89-tracker-sync-lifecycle-dispatches-off
+title: Tracker-sync lifecycle dispatches off the critical path (background subagents)
+tracker:
+  id: "69874056-8b50-4805-9725-3f9232e1a5aa"
+  identifier: "FLOW-32"
+  url: "https://linear.app/gmickel/issue/FLOW-32"
+---
 # fn-89-tracker-sync-lifecycle-dispatches-off Tracker-sync lifecycle dispatches off the critical path (background runner)
 
 > REWRITTEN IN FULL 2026-07-18 (maintainer-directed) after the same-day soundness review: from per-touchpoint choreography to doctrine + two invariants. R-IDs are preserved where the reviewed number's theme survives, marked superseded where v1 descopes them (numbering gaps are deliberate - never compact), and extended with R9+.

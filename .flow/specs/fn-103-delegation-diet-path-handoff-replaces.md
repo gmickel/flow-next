@@ -1,3 +1,11 @@
+---
+id: fn-103-delegation-diet-path-handoff-replaces
+title: "Delegation diet: path-handoff replaces the composed brief; delegate:codex shrinks to rails"
+tracker:
+  id: "ee5b9f24-88da-44d2-a8ad-c5a0197209cb"
+  identifier: "FLOW-48"
+  url: "https://linear.app/gmickel/issue/FLOW-48"
+---
 # Delegation diet: replace the composed brief with path-handoff; shrink delegate:codex to rails
 
 ## Goal & Context

@@ -1,3 +1,7 @@
+---
+id: fn-224-refactorpython-remove-dead-paths-and
+title: "refactor(python): remove dead paths and fix exposed regressions"
+---
 # Python simplification and regression fixes
 
 ## Goal & Context

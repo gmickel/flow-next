@@ -1,3 +1,7 @@
+---
+id: fn-172-eval-coverage-replacing-deleted-prose
+title: Eval coverage replacing deleted prose-quality test pins
+---
 # Eval coverage for skill behaviors that lost prose-pin tests (STUB)
 
 ## Goal & Context

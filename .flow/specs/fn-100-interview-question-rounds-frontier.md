@@ -1,3 +1,11 @@
+---
+id: fn-100-interview-question-rounds-frontier
+title: "Interview question rounds: frontier batching for /flow-next:interview"
+tracker:
+  id: "164f4b87-7ef1-48b5-8c26-7ebd4e965b7a"
+  identifier: "FLOW-46"
+  url: "https://linear.app/gmickel/issue/FLOW-46"
+---
 # Interview question rounds: frontier batching for /flow-next:interview
 
 ## Goal & Context

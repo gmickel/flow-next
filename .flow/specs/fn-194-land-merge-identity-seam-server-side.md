@@ -1,3 +1,7 @@
+---
+id: fn-194-land-merge-identity-seam-server-side
+title: "land: merge-identity seam, server-side catch-up, tail persistence (#337, #342, #345)"
+---
 # land: merge-identity seam, server-side catch-up, tail persistence (#337, #342, #345)
 
 ## Goal & Context

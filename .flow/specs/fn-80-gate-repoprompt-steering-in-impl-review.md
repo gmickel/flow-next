@@ -1,3 +1,11 @@
+---
+id: fn-80-gate-repoprompt-steering-in-impl-review
+title: Gate RepoPrompt steering in impl-review & spec-completion-review on macOS-or-rp-cli (fn-78 fast-follow)
+tracker:
+  id: "0e83d793-b375-4568-920d-028f59274ed2"
+  identifier: "FLOW-26"
+  url: "https://linear.app/gmickel/issue/FLOW-26"
+---
 # fn-80 Gate RepoPrompt steering in impl-review & spec-completion-review on macOS-or-rp-cli (fn-78 fast-follow)
 
 ## Goal & Context

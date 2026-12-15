@@ -1,3 +1,7 @@
+---
+id: fn-23-zgk
+title: Readable epic IDs (slugified titles)
+---
 # Readable Epic IDs (Slugified Titles)
 
 ## Overview

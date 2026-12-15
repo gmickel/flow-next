@@ -1,3 +1,7 @@
+---
+id: fn-339-follow-ups-from-the-criteria-and
+title: Follow-ups from the criteria and command-backend work
+---
 # Follow-ups from the criteria and command-backend work
 
 ## Goal & Context

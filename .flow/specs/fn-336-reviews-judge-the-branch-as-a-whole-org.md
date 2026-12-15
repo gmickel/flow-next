@@ -1,3 +1,7 @@
+---
+id: fn-336-reviews-judge-the-branch-as-a-whole-org
+title: Reviews judge the branch as a whole; org criteria by reference
+---
 # Reviews judge the branch as a whole; org criteria by reference
 
 ## Goal & Context

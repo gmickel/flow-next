@@ -1,3 +1,12 @@
+---
+id: fn-73-glab-git-ops-make-prresolve-prland-over
+title: Forge adapters and make-pr over GitLab merge requests
+tracker:
+  id: "06122407-d1ef-43ad-8261-497c7df623e7"
+  identifier: "FLOW-35"
+  url: "https://linear.app/gmickel/issue/FLOW-35"
+after: [fn-139-tracker-determinism-a-transport]
+---
 # Forge adapters and make-pr over GitLab merge requests
 
 > **Refined 2026-11-02** for GitHub issue #462 (reporter @TechupBusiness, who offered to test a branch on a GitLab repo). fn-69 and fn-139 have landed, so the GitLab transport groundwork exists. The merge-request `glab` commands are unverified until the first task records them.

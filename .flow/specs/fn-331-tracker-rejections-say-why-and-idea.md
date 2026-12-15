@@ -1,3 +1,7 @@
+---
+id: fn-331-tracker-rejections-say-why-and-idea
+title: Tracker rejections say why, and idea text reads clean
+---
 # Tracker rejections say why, and idea text reads clean
 
 ## Goal & Context

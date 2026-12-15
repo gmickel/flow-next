@@ -1,3 +1,11 @@
+---
+id: fn-136-structured-review-artifact-schema-in
+title: Structured review-artifact schema in receipts
+tracker:
+  id: "d2c0ed99-1839-48f8-af46-31fd43330d14"
+  identifier: "FLOW-82"
+  url: "https://linear.app/gmickel/issue/FLOW-82"
+---
 # Structured review-artifact schema in receipts
 
 ## Goal & Context

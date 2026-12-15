@@ -1,3 +1,8 @@
+---
+id: fn-169-review-subsystem-agentic-first-pass
+title: "Review subsystem: agentic-first — pass identities, not payloads"
+after: [fn-168-review-convergence-lost-ratchet-prompt]
+---
 # Review subsystem: agentic-first — pass identities, not payloads
 
 ## Goal & Context

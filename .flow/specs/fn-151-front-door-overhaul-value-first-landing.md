@@ -1,3 +1,7 @@
+---
+id: fn-151-front-door-overhaul-value-first-landing
+title: "Front-door overhaul: value-first landing, README, and property alignment"
+---
 # fn-151-front-door-overhaul-value-first-landing Front-door overhaul: value-first landing, README, and property alignment
 
 ## Goal & Context

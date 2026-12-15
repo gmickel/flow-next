@@ -1,3 +1,7 @@
+---
+id: fn-8
+title: Explore OpenProse for Ralph orchestration
+---
 # fn-8 Explore OpenProse for Ralph orchestration
 
 ## Overview

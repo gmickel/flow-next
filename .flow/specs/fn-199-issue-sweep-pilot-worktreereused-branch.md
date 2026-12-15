@@ -1,3 +1,7 @@
+---
+id: fn-199-issue-sweep-pilot-worktreereused-branch
+title: "Issue sweep: pilot worktree/reused-branch rules + tracker wire list-states"
+---
 # Issue sweep: pilot worktree/reused-branch rules + tracker wire list-states
 
 ## Goal & Context

@@ -1,3 +1,8 @@
+---
+id: fn-317-land-and-merge-evidence-over-gitlab
+title: land and merge evidence over GitLab merge requests
+after: [fn-73-glab-git-ops-make-prresolve-prland-over, fn-316-resolve-pr-over-gitlab-merge-request]
+---
 # land and merge evidence over GitLab merge requests
 
 > **Split from fn-73 on 2026-11-04** (GitHub issue #462). Third of three GitLab specs: fn-73 (forge adapters and make-pr), resolve-pr over MR discussions, then this one. Completes the idea → merged-MR loop on GitLab.

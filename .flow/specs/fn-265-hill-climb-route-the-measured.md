@@ -1,3 +1,7 @@
+---
+id: fn-265-hill-climb-route-the-measured
+title: "Hill-climb route: the measured improvement loop"
+---
 # Hill-climb route: the measured improvement loop
 
 ## Goal & Context

@@ -1,3 +1,11 @@
+---
+id: fn-174-yagni-scope-discipline-in-plan-review
+title: YAGNI scope discipline in plan, review, template, and worker prose
+tracker:
+  id: "0a1e9cc9-41dc-466d-ba18-62dc97d7858a"
+  identifier: "FLOW-99"
+  url: "https://linear.app/gmickel/issue/FLOW-99"
+---
 # Overview
 
 Planning agents systematically overbuild: in the flow-efficiency replay campaign, two independent opus runs of the same real request (gno fn-107) each produced 6 tasks / 21-23KB specs / a 500-900-line trust-consent subsystem, where the human-steered shipped version needed 4 tasks / 6.7KB and eliminated the trust problem structurally. A third run with scope-minimality prose produced 4 tasks, explicitly declined the trust machinery in Boundaries, and delivered -43% output tokens / -57% cost with reviewed quality ABOVE the unmodified arm. This spec lands that prose.

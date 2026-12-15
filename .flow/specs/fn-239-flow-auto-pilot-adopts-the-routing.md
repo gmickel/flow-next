@@ -1,3 +1,8 @@
+---
+id: fn-239-flow-auto-pilot-adopts-the-routing
+title: "flow --auto: pilot adopts the routing reference and runs long-horizon over the same rails"
+after: [fn-238-flow-attended-conductor-shared-routing]
+---
 # flow --auto: pilot adopts the routing reference and runs long-horizon over the same rails
 
 <!-- Fleshed out on 2026-09-11 from the fn-238 stub, the shipped pilot skill (4.18.1), and the fn-238 branch state. Source tags: [user] is the maintainer's stated direction in the stub and the fn-238 conversation; [paraphrase] restates it; [inferred] is design the maintainer has not yet confirmed and should read first. A fresh agent needs nothing outside this file, the fn-238 spec, and the pilot skill as it ships today. -->

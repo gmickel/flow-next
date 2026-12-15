@@ -1,3 +1,7 @@
+---
+id: fn-310-review-diff-tracker-label-and-gitlab
+title: Review diff, tracker label and GitLab probe fixes
+---
 # Review diff, tracker label and GitLab probe fixes
 
 ## Goal & Context

@@ -1,3 +1,11 @@
+---
+id: fn-110-flowctl-round-trip-diet-batched-reads
+title: "flowctl round-trip diet: batched reads and writes for hot skills"
+tracker:
+  id: "8e3d3a0b-9e55-4183-b09b-37db2cd21425"
+  identifier: "FLOW-53"
+  url: "https://linear.app/gmickel/issue/FLOW-53"
+---
 # fn-110 flowctl round-trip diet: batched reads and writes for hot skills
 
 > Planned 2026-07-20 (autonomous pipeline run; review backend codex). Refined from the fn-101 audit census with a fresh 4-scout re-verification against 2.20.0 (fn-102/103/116 changed skills and gates; fn-117 rewrote docs). Two scope corrections from scouting are baked in below.

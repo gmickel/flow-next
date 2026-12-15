@@ -1,3 +1,7 @@
+---
+id: fn-211-feature-map-compounding-user-pov-drive
+title: "Feature map: compounding user-POV drive knowledge"
+---
 # Feature map: compounding user-POV drive knowledge
 
 ## Goal & Context

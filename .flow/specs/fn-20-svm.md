@@ -1,3 +1,7 @@
+---
+id: fn-20-svm
+title: Codex Multi-agents Parity
+---
 # fn-20-svm Codex Multi-agents Parity
 
 ## Status: BLOCKED

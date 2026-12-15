@@ -1,3 +1,7 @@
+---
+id: fn-315-re-review-a-ship-spec-when-files-it
+title: Re-review a SHIP spec when files it cites changed before work starts
+---
 # Re-review a SHIP spec when files it cites changed before work starts
 
 ## Goal & Context

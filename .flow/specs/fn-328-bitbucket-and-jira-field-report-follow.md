@@ -1,3 +1,7 @@
+---
+id: fn-328-bitbucket-and-jira-field-report-follow
+title: "Bitbucket and Jira field-report follow-ups (#602, #611)"
+---
 # Bitbucket and Jira field-report follow-ups (#602, #611)
 
 ## Goal & Context

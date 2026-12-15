@@ -1,3 +1,7 @@
+---
+id: fn-44-symmetric-interview
+title: "Symmetric interview: --scope=business|technical|both flag"
+---
 # Symmetric interview: --scope=business|technical|both flag for /flow-next:interview
 
 ## Goal & Context

@@ -1,3 +1,11 @@
+---
+id: fn-128-scope-capture-readiness-prompts-to-the
+title: Scope capture readiness prompts to the rewrite target
+tracker:
+  id: "d9ae011a-235f-4590-afbf-2e4b994ee247"
+  identifier: "FLOW-58"
+  url: "https://linear.app/gmickel/issue/FLOW-58"
+---
 # fn-128-scope-capture-readiness-prompts-to-the Scope capture readiness prompts to the rewrite target
 
 ## Overview

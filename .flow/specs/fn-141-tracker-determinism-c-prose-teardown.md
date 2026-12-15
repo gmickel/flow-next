@@ -1,3 +1,12 @@
+---
+id: fn-141-tracker-determinism-c-prose-teardown
+title: "Tracker determinism C: prose teardown, docs, baselines"
+tracker:
+  id: "4f238247-1684-483e-bd3d-75de2c7aaa0f"
+  identifier: "FLOW-79"
+  url: "https://linear.app/gmickel/issue/FLOW-79"
+after: [fn-140-tracker-determinism-b-verb-surface]
+---
 # Tracker determinism C: prose teardown, docs, baselines
 
 ## Goal & Context

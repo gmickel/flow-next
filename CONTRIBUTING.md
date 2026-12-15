@@ -5,8 +5,8 @@ Thanks for wanting to make flow-next better. This file is a router, not a manual
 ## Quick orientation
 
 - The repo **is** the flow-next plugin (`plugins/flow-next/`), plus the bundled `flowctl` Python CLI.
-- Strategic intent: [`STRATEGY.md`](STRATEGY.md). Vocabulary discipline (load-bearing terms + the synonyms to avoid): [`GLOSSARY.md`](GLOSSARY.md). Architecture rules (skill-vs-flowctl split, cross-platform patterns): [`CLAUDE.md`](CLAUDE.md).
-- This repo dogfoods itself — work is tracked as specs/tasks under `.flow/` via flow-next. You don't have to use it for a small PR, but reading [the teams guide](plugins/flow-next/docs/teams.md) explains the artefacts you'll see.
+- Strategic intent: [`agent_docs/classic/strategy.md`](agent_docs/classic/strategy.md). Vocabulary: [the glossary on flow-next.dev](https://flow-next.dev/reference/glossary/). Architecture rules (skill-vs-flowctl split, cross-platform patterns): [`CLAUDE.md`](CLAUDE.md).
+- This repo's own development runs on Flow-Next One (`plugins/flow/`): work is tracked as specs under `.flow/specs/`. You don't have to use it for a small PR.
 
 ## How to contribute
 
@@ -27,7 +27,7 @@ Thanks for wanting to make flow-next better. This file is a router, not a manual
 - **Version bumps:** pure docs / `agent_docs/` / README changes do **not** bump the plugin version. Changes to skills, agents, hooks, or flowctl do — keep all manifests in lockstep (see [`agent_docs/releasing.md`](agent_docs/releasing.md)).
 - **Commits:** [Conventional Commits](https://www.conventionalcommits.org/) (`feat|fix|refactor|docs|chore|test|…`).
 - **PR body:** follow [`.github/pull_request_template.md`](.github/pull_request_template.md) — what changed, why, how to test.
-- **Big change?** Open an issue first to align on direction — flow-next deliberately holds the line on command count and scope ([`STRATEGY.md`](STRATEGY.md) "Not working on" is real).
+- **Big change?** Open an issue first to align on direction — flow-next deliberately holds the line on command count and scope ([strategy](agent_docs/classic/strategy.md) "Not working on" is real).
 
 ## Community
 

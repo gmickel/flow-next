@@ -1,3 +1,7 @@
+---
+id: fn-296-four-new-attended-routes-and-a-visual
+title: Four new attended routes and a visual-parity pin
+---
 # Four new attended routes and a visual-parity pin
 
 ## Goal & Context

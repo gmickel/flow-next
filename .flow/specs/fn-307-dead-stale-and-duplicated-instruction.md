@@ -1,3 +1,7 @@
+---
+id: fn-307-dead-stale-and-duplicated-instruction
+title: Dead, stale and duplicated instruction text (audit 2026-10 wave 1)
+---
 # Dead, stale and duplicated instruction text (audit 2026-10 wave 1)
 
 ## Goal & Context

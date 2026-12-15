@@ -1,3 +1,8 @@
+---
+id: fn-325-unattended-start-from-a-tracker-issue
+title: "Unattended start from a tracker issue: flow --from-issue"
+after: [fn-324-unready-a-tracker-issue-and-link-named]
+---
 # Unattended start from a tracker issue: flow --from-issue
 
 ## Goal & Context

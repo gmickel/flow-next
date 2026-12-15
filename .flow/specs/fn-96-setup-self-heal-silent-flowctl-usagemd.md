@@ -1,3 +1,7 @@
+---
+id: fn-96-setup-self-heal-silent-flowctl-usagemd
+title: "Setup self-heal: silent flowctl + usage.md re-copy on version drift"
+---
 # fn-96 Setup self-heal: silent flowctl + usage.md re-copy on version drift
 
 ## Goal & Context

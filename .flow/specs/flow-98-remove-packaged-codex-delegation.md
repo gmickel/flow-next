@@ -1,3 +1,11 @@
+---
+id: flow-98-remove-packaged-codex-delegation
+title: Remove packaged codex delegation subsystem
+tracker:
+  id: "2eecb7ce-7ce2-43cc-93ad-9de13e27b5f9"
+  identifier: "FLOW-98"
+  url: "https://linear.app/gmickel/issue/FLOW-98"
+---
 ## Conversation Evidence
 
 > user (turn 6): "we will need to clean this up at some point it is convoluted, i can easily prompt it to do what i want but this makes no sense"

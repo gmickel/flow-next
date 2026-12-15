@@ -1,3 +1,7 @@
+---
+id: fn-36-flow-nextcapture-skill-interview-grill
+title: "/flow-next:capture skill + interview grill-me enhancements"
+---
 # /flow-next:capture skill + interview grill-me enhancements
 
 ## Overview

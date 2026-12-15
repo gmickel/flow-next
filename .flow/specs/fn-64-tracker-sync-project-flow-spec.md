@@ -1,3 +1,12 @@
+---
+id: fn-64-tracker-sync-project-flow-spec
+title: "tracker-sync: project Flow spec dependencies into Linear issue relations"
+tracker:
+  id: "FLOW-14"
+  identifier: "FLOW-14"
+  url: "https://linear.app/gmickel/issue/FLOW-14"
+after: [fn-52-tracker-sync-bridge-project-flow-specs, fn-57-tracker-sync-lifecycle-hooks-forcing, fn-58-spec-readiness-signal-ready-flag]
+---
 # fn-64 tracker-sync: project Flow spec dependencies into tracker issue relations (Linear + GitHub)
 
 > **Origin:** Linear issue [FLOW-14](https://linear.app/gmickel/issue/FLOW-14) (team Flow Next, project Development), authored 2026-06-16. Grabbed via `/flow-next:tracker-sync`; this spec is the canonical source of truth and FLOW-14 is its co-editable mirror. **Scope extended beyond the original issue:** dependency projection must cover **both** the Linear adapter AND the GitHub adapter, not Linear alone (Gordon, 2026-06-16).

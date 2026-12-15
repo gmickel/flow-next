@@ -1,3 +1,7 @@
+---
+id: fn-3
+title: "Async mode: CLI control for external agents"
+---
 # fn-3 Async Mode: CLI Control for External Agents
 
 ## Overview

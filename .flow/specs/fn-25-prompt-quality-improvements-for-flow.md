@@ -1,3 +1,7 @@
+---
+id: fn-25-prompt-quality-improvements-for-flow
+title: Prompt-quality improvements for flow-next agents
+---
 # Prompt-quality improvements for flow-next agents
 
 ## Overview

@@ -1,3 +1,12 @@
+---
+id: fn-160-setup-speed-batched-plumbing-refresh
+title: "Setup speed: batched plumbing, refresh fast path, per-platform workflow split"
+tracker:
+  id: "9fc87429-4973-4ca6-917d-ab1d3c6f28a0"
+  identifier: "FLOW-89"
+  url: "https://linear.app/gmickel/issue/FLOW-89"
+after: [fn-156-codex-installer-honor-codex-home-for, fn-171-setup-block-addressable-block-ids-per]
+---
 # fn-160-setup-speed-batched-plumbing-refresh Setup speed: batched plumbing, refresh fast path, per-platform workflow split
 
 ## Goal & Context

@@ -1,3 +1,7 @@
+---
+id: fn-285-linear-duplicate-status-reads-as
+title: Linear Duplicate status reads as cancelled
+---
 # Linear Duplicate status reads as cancelled
 
 ## Goal & Context

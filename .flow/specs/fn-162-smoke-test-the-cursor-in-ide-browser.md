@@ -1,3 +1,8 @@
+---
+id: fn-162-smoke-test-the-cursor-in-ide-browser
+title: Smoke-test the Cursor in-IDE browser rung for drive/QA
+after: [fn-173-adopt-cua-browser-use-in-driveqa-rung-2]
+---
 # Smoke-test the Cursor in-IDE browser rung for drive/QA
 
 > **STATUS: LIVE-PASS RECORDED (2026-08-13).** Rung 4 drives; it was documented wrong. R6 demotion is **not** the outcome. R3 (console + network from the driven surface) remains unresolved — a QA pass on this rung records an evidence gap, not PASS. Per-step table: [`.flow/artifacts/fn-162/live-pass.md`](../artifacts/fn-162/live-pass.md).

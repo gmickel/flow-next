@@ -1,3 +1,11 @@
+---
+id: fn-175-task-shape-tasks-are-the-delegation
+title: "Task shape: tasks are the delegation payload, never spec restatement"
+tracker:
+  id: "ae4da850-b985-4142-b7b7-1dafec02d78b"
+  identifier: "FLOW-101"
+  url: "https://linear.app/gmickel/issue/FLOW-101"
+---
 # Overview
 
 Tasks are written at 2.9-3.3x the fleet norm (replay agents: 6.9-7.7KB/task vs fleet p50 2.3KB, shipped 3.0KB), and the bloat is paraphrased spec context - verbatim duplication measured at ~0-1%. Root cause found in shipped prose: `skills/flow-next-plan/steps.md` tells planners that plan-time knowledge reaches executors through the task file, "no other channel" - false since fn-83, because `flowctl anchor` delivers the full parent spec verbatim alongside every task. Agents obeying that sentence copy spec context into tasks, where it is generated twice, delivered twice in every anchor, and drifts (creating exactly the work plan-sync exists to chase).

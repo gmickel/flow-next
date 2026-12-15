@@ -1,3 +1,8 @@
+---
+id: fn-314-intake-for-open-tracker-issues-that-no
+title: Intake for open tracker issues that no spec covers
+after: [fn-324-unready-a-tracker-issue-and-link-named]
+---
 # Intake for open tracker issues that no spec covers
 
 ## Goal & Context

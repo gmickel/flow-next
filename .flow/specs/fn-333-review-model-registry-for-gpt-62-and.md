@@ -1,3 +1,7 @@
+---
+id: fn-333-review-model-registry-for-gpt-62-and
+title: Review model registry for GPT-6.2 and Fable 5.2, Fable only when pinned
+---
 # Review model registry for GPT-6.2 and Fable 5.2, Fable only when pinned
 
 ## Goal & Context

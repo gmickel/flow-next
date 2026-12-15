@@ -1,3 +1,7 @@
+---
+id: fn-326-9110-pre-release-fixes-for-issue-start
+title: 9.11.0 pre-release fixes for issue start, intake and tracker linking
+---
 # 9.11.0 pre-release fixes for issue start, intake and tracker linking
 
 ## Goal & Context

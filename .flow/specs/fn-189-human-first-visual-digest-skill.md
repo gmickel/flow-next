@@ -1,3 +1,7 @@
+---
+id: fn-189-human-first-visual-digest-skill
+title: Human-first visual digest skill + structural sketches in make-pr
+---
 # Human-first visual digest skill + structural sketches in make-pr
 
 ## Goal & Context

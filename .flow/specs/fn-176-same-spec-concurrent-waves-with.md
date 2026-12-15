@@ -1,3 +1,7 @@
+---
+id: fn-176-same-spec-concurrent-waves-with
+title: Same-spec concurrent waves with reviewer overlap (prose-only)
+---
 # Overview
 
 85% of 684 measured subagent dispatches ran with zero overlapping sibling; `flow-next:worker` dispatches average 17 minutes. The wave machinery (worktree isolation, parallel-wave worker contract, conductor join) shipped long ago but its trigger is a vague judgment call ("prefer a concurrent wave when tasks are safely disjoint") that almost never fires. Reviewers additionally block ~19% of pipeline wall fully serially. This spec replaces the judgment call with an explicit fail-closed dispatch rule and folds in reviewer overlap - the two remaining large speed levers (est. 15-20% + 4-7%).

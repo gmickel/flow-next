@@ -1,3 +1,7 @@
+---
+id: fn-313-opt-in-spec-wins-issue-body-at-first
+title: Opt-in spec-wins issue body at first claim and make-pr
+---
 # Opt-in spec-wins issue body at first claim and make-pr
 
 ## Goal & Context

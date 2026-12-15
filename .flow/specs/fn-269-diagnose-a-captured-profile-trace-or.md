@@ -1,3 +1,7 @@
+---
+id: fn-269-diagnose-a-captured-profile-trace-or
+title: Diagnose a captured profile, trace or dump
+---
 # Diagnose a captured profile, trace or dump
 
 ## Goal & Context

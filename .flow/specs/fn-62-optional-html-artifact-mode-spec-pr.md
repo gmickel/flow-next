@@ -1,3 +1,11 @@
+---
+id: fn-62-optional-html-artifact-mode-spec-pr
+title: "Optional HTML artifact mode: spec & PR render lenses"
+tracker:
+  id: "22a83a3c-604c-4114-89a2-810821040844"
+  identifier: "FLOW-12"
+  url: "https://linear.app/gmickel/issue/FLOW-12"
+---
 # Optional HTML artifact mode: spec & PR render lenses
 
 > HTML render lens: [.flow/artifacts/fn-62-optional-html-artifact-mode-spec-pr/spec.html](../artifacts/fn-62-optional-html-artifact-mode-spec-pr/spec.html) — regenerable, markdown is the record; GitHub shows raw source, open locally in a browser to render. <!-- flow-next:artifact-link -->

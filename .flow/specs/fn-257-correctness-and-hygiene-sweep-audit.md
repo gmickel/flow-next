@@ -1,3 +1,8 @@
+---
+id: fn-257-correctness-and-hygiene-sweep-audit
+title: Correctness and hygiene sweep (audit wave 3)
+after: [fn-255-unattended-run-correctness-fixes-audit]
+---
 # Correctness and hygiene sweep (audit wave 3)
 
 ## Goal & Context

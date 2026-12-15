@@ -1,3 +1,7 @@
+---
+id: fn-13-pxj
+title: Ralph Async Control (pause/resume/stop + task reset)
+---
 # Ralph Async Control
 
 **Issue:** https://github.com/gmickel/gmickel-claude-marketplace/issues/14

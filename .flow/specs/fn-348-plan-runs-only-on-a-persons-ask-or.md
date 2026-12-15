@@ -1,3 +1,7 @@
+---
+id: fn-348-plan-runs-only-on-a-persons-ask-or
+title: "Plan runs only on a person's ask or flow's route: remove the text that sends agents there"
+---
 ## Goal & Context
 
 Since 9.8.0 a spec is planned into tasks only when a person asks for a plan or a task breakdown, or

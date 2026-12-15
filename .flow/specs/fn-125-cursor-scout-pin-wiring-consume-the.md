@@ -1,3 +1,7 @@
+---
+id: fn-125-cursor-scout-pin-wiring-consume-the
+title: "Cursor scout-pin wiring: consume the AGENTS.md read-only-scout pin at dispatch"
+---
 ## Goal & Context
 
 fn-123 (3.3.0) scaffolds an AGENTS.md model-routing block on Cursor with a **read-only scouts** pin (e.g. `composer-2.5-fast`) alongside the host-review pin. Dogfood (2026-07-22, cursor-dogfood-330, session model Terra): the **host-review pin is consumed** (a plan review + a work review both resolved cross-family to Opus 4.8 per the routing table), but the **scout pin is inert** - `/flow-next:plan` scouts (`repo-scout`, `context-scout`, etc.) all ran on the session model (Terra), not `composer-2.5-fast`.

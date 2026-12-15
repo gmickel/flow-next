@@ -1,3 +1,7 @@
+---
+id: fn-180-declared-vs-evidenced-r-id-coverage
+title: Declared vs evidenced R-ID coverage + orphaned evidence commit findings
+---
 # Overview
 
 Two integrity gaps in the make-pr/validate surface, from issues #301 and #302 (sn-furali 2026-08-08 batch): coverage conflates "planned" with "evidenced" so a plan-gate PR reports 0% and make-pr aborts with advice that cannot be followed; and evidence commit SHAs are never re-checked after history rewrites, so validate stays green while every recorded SHA is orphaned (measured 15/15 on one spec after a mandatory rebase).

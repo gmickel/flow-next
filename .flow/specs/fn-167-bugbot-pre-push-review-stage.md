@@ -1,3 +1,7 @@
+---
+id: fn-167-bugbot-pre-push-review-stage
+title: Bugbot pre-push review stage
+---
 # fn-167-bugbot-pre-push-review-stage Bugbot pre-push review stage
 
 ## Goal & Context

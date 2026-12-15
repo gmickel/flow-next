@@ -1,3 +1,7 @@
+---
+id: fn-65-land-accept-a-bot-reviewed-clean
+title: "land: accept a bot 'reviewed-clean' comment as the silence signal (not just formal reviews)"
+---
 # fn-65 land: accept a bot "reviewed-clean" comment as the silence signal (not just formal reviews)
 
 > **Origin:** found live while landing PR #176 (fn-64) on 2026-06-17. The `silence` gate read 0 automated reviews of the final head and would have stalled at `NEEDS_HUMAN`; the merge only happened because a human recognized Codex's clean-review *comment* and merged by judgment. Captured by Gordon.

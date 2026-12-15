@@ -1,3 +1,11 @@
+---
+id: fn-51-flow-next-drive-surface-aware-ui
+title: "flow-next-drive: surface-aware UI automation (rename browser skill + driver ladder)"
+tracker:
+  id: "FLOW-2"
+  identifier: "FLOW-2"
+  url: "https://linear.app/gmickel/issue/FLOW-2"
+---
 ## Conversation Evidence
 
 > user: "which browser driving tool does ray recommend in his skill, i think he uses the build-in codex one too, not just agent-browser like we have here."

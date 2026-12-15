@@ -1,3 +1,7 @@
+---
+id: fn-248-capture-the-resolved-spec-template
+title: "capture: the resolved spec template decides which sections are written"
+---
 # capture: the resolved spec template decides which sections are written
 
 ## Conversation Evidence

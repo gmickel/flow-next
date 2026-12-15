@@ -1,3 +1,7 @@
+---
+id: fn-198-review-journal-wedge-transport-failure
+title: "Review-journal wedge: transport-failure record leaves unfinalizable pending legs"
+---
 ## Goal & Context
 
 <!-- Goal & Context: 100% [user-observed incident, 2026-08-14 flow-98 run] -->

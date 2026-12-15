@@ -1,3 +1,7 @@
+---
+id: fn-181-state-provenance-status-source-review
+title: "State provenance: status_source, review-skill lifecycle rule, ready/anchor staleness advisory"
+---
 # Overview
 
 Two instances of one failure class from issues #304 and #307 (sn-furali 2026-08-08 batch): a flowctl read surface confidently answers from a source the caller has no reason to distrust - the committed task-status fallback when runtime state is absent, and per-worktree committed spec state that can be arbitrarily stale versus the shared task store. #304 has cost three review rounds across two review kinds, including a NEEDS_WORK at confidence 100 on a 3/3-done spec.

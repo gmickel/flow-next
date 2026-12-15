@@ -1,3 +1,11 @@
+---
+id: fn-102-work-loop-gate-diet-green-receipts-docs
+title: "Work-loop gate diet: green receipts + docs-only gate tiering + event-driven waits"
+tracker:
+  id: "31987d76-18b1-48aa-8889-ba8b9eaf4940"
+  identifier: "FLOW-47"
+  url: "https://linear.app/gmickel/issue/FLOW-47"
+---
 # Work-loop gate diet: green receipts + docs-only gate tiering + event-driven waits
 
 ## Goal & Context

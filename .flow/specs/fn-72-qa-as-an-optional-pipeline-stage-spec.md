@@ -1,3 +1,12 @@
+---
+id: fn-72-qa-as-an-optional-pipeline-stage-spec
+title: QA as an optional pipeline stage — lean, agentic, evidence-aware
+tracker:
+  id: "FLOW-21"
+  identifier: "FLOW-21"
+  url: "https://linear.app/gmickel/issue/FLOW-21"
+after: [fn-71-flow-next-drive-cua-rung-provider]
+---
 # fn-72 QA as an optional pipeline stage — lean, agentic, evidence-aware
 
 ## Goal & Context

@@ -1,3 +1,7 @@
+---
+id: fn-244-bridged-implementer-may-commit
+title: "Bridged implementer may commit checkpoints; timebox-free brief for long bridged tasks (#431)"
+---
 # Bridged implementer may commit checkpoints; timebox-free brief for long bridged tasks (#431)
 
 ## Conversation Evidence

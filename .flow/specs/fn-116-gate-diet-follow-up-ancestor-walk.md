@@ -1,3 +1,11 @@
+---
+id: fn-116-gate-diet-follow-up-ancestor-walk
+title: "Gate diet follow-up: ancestor-walk receipt honor + suite-output capture fix"
+tracker:
+  id: "8c18afcc-6f96-421a-98ff-8e593ab189bb"
+  identifier: "FLOW-50"
+  url: "https://linear.app/gmickel/issue/FLOW-50"
+---
 # Gate diet follow-up: ancestor-walk receipt honor + suite-output capture fix
 
 ## Goal & Context

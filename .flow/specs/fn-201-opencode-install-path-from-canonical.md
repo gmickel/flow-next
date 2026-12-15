@@ -1,3 +1,7 @@
+---
+id: fn-201-opencode-install-path-from-canonical
+title: OpenCode install path from canonical repo
+---
 
 OpenCode (anomalyco/opencode) now implements the Agent Skills standard natively: it discovers `SKILL.md` skills from its own dirs and Claude-compatible dirs, has markdown-defined subagents dispatched via a Task tool, and markdown slash commands. It still has NO Claude-plugin format support (no marketplace, no `.claude-plugin/plugin.json`, no plugin `skills/`/`agents/`/`commands/` trees) — its own "plugin" system is JS event hooks, unrelated.
 

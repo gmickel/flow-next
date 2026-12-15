@@ -1,3 +1,8 @@
+---
+id: fn-14-wv3
+title: "TUI: Ralph control integration"
+after: [fn-13-pxj]
+---
 # TUI: Ralph Control Integration
 
 ## Overview

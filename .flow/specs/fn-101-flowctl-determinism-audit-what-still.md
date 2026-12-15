@@ -1,3 +1,7 @@
+---
+id: fn-101-flowctl-determinism-audit-what-still
+title: "flowctl determinism audit: what still earns deterministic Python"
+---
 # fn-101 flowctl determinism audit - findings
 
 Audit executed 2026-07-19 (6-auditor fleet sweep, fn-87 shape, plus inline profiling). Worker-handover surfaces (`anchor`, work-skill worker phases) excluded - owned by a parallel workstream. fn-83's plan-sync skip-gate decision honored (not re-litigated). Open questions resolved as: fleet sweep (not single pass), docs drift folded in, test debt folded in.

@@ -1,3 +1,11 @@
+---
+id: fn-93-make-pr-reviewer-effort-reduction-risk
+title: "make-pr reviewer-effort reduction: risk-ranked review surfacing + reviewer guidance (get to the 20%)"
+tracker:
+  id: "1bdaa096-fd3b-4e72-b877-5be36eaa0ad0"
+  identifier: "FLOW-41"
+  url: "https://linear.app/gmickel/issue/FLOW-41"
+---
 # make-pr reviewer-effort reduction: risk-ranked review surfacing + reviewer guidance (get to the 20%)
 
 ## Goal & Context

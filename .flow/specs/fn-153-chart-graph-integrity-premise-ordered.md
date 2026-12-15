@@ -1,3 +1,7 @@
+---
+id: fn-153-chart-graph-integrity-premise-ordered
+title: "chart graph integrity: premise-ordered cascades and unambiguous map aliases"
+---
 # fn-153 chart graph integrity: premise-ordered cascades and unambiguous map aliases
 
 ## Overview

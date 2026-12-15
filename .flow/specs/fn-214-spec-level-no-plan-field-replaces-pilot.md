@@ -1,3 +1,7 @@
+---
+id: fn-214-spec-level-no-plan-field-replaces-pilot
+title: Spec-level no_plan field replaces pilot --no-plan flag
+---
 # Spec-level no_plan field replaces pilot --no-plan flag
 
 ## Conversation Evidence

@@ -1,3 +1,7 @@
+---
+id: fn-218-rolling-frontier-becomes-the-work
+title: "Rolling frontier becomes the work skill's default scheduler"
+---
 ## Goal & Context
 
 `/flow-next:work` schedules tasks on the rolling frontier by default. fn-203 measured a 52.1% work-phase wall saving for rolling admission with isolated worktrees at the decisive band (A1, study `rolling-frontier-2026-08`), `/flow-next:work-rolling` has run end-to-end in the field on Claude Code, Cursor and Grok Build since #365, and graduation was decided on 2026-09-04 (fn-203 task 7). This spec executes that decision: the rolling scheduler becomes canonical Phase 3, the wave loop remains as the structural fallback for the shapes where rolling has nothing to schedule, and the beta skill is deleted in the same change (fn-203's recorded outcome: exactly one topology remains).

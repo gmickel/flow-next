@@ -1,3 +1,7 @@
+---
+id: fn-47-repo-docs-decomposition-promote-root
+title: "Repo docs decomposition: promote root README + flat docs/ + workflow narrative"
+---
 # Repo docs decomposition: promote root README + flat docs/ + workflow narrative
 
 ## Overview

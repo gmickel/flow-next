@@ -1,3 +1,7 @@
+---
+id: fn-305-goal-runs-finish-without-a-review
+title: Goal runs finish without a review backend or child-PR waits
+---
 # Goal runs finish without a review backend or child-PR waits
 
 ## Goal & Context

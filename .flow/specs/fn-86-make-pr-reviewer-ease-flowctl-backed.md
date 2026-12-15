@@ -1,3 +1,11 @@
+---
+id: fn-86-make-pr-reviewer-ease-flowctl-backed
+title: "make-pr reviewer-ease: flowctl-backed traceability (removed-export refs + evidence.files)"
+tracker:
+  id: "95ed71c1-365d-46a9-9848-bf59d32fb5a3"
+  identifier: "FLOW-38"
+  url: "https://linear.app/gmickel/issue/FLOW-38"
+---
 # make-pr reviewer-ease: deterministic traceability slice (payload data for the review plan)
 
 ## Goal & Context

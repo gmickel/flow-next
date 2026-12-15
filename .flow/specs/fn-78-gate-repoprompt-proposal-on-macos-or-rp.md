@@ -1,3 +1,11 @@
+---
+id: fn-78-gate-repoprompt-proposal-on-macos-or-rp
+title: "Gate RepoPrompt proposal on macOS-or-rp-cli — plan & plan-review skip the rp path when it can't run"
+tracker:
+  id: "281c739d-8900-41e5-8287-8ea7edb4daf9"
+  identifier: "FLOW-24"
+  url: "https://linear.app/gmickel/issue/FLOW-24"
+---
 # fn-78 Gate RepoPrompt proposal on macOS-or-rp-cli — plan & plan-review skip the rp path when it can't run
 
 ## Goal & Context

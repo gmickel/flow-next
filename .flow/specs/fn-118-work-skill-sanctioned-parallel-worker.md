@@ -1,3 +1,11 @@
+---
+id: fn-118-work-skill-sanctioned-parallel-worker
+title: "work skill: sanctioned parallel worker dispatch for file-disjoint tasks"
+tracker:
+  id: "b49b6ebe-be82-4da6-b331-59add090d352"
+  identifier: "FLOW-52"
+  url: "https://linear.app/gmickel/issue/FLOW-52"
+---
 # fn-118 Prompt-guided parallel work from the task DAG
 
 ## Goal & Context
