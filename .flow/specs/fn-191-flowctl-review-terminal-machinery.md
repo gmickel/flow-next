@@ -82,3 +82,100 @@ Split out of an earlier combined spec 2026-08-13 so that the measured startup wi
 ## Parked unknowns
 
 - Whether the follow-on extractions are worth doing at all. It is decidable only after this one lands and we can see whether the parity class actually stops recurring in review — not before, and not by argument. What would resolve it: the next few review cycles touching this subsystem, plus whether plan-sync anchor churn measurably drops for work in the extracted region.
+
+## Remaining work
+
+Folded in verbatim from Classic's unfinished tasks (`.flow/tasks/fn-191-flowctl-review-terminal-machinery.<n>.md`) during the port to Flow-Next One; Classic's empty placeholder sections are left out and headings are demoted.
+
+### Task 1: Cross-boundary symbol inventory + extract the region into the package with injected context (satisfies R1, R2)
+
+#### Description
+Move the review-terminal region into its own package next to the tracker package, wired by explicit injection so the package never imports the host by name. The inventory of what the moved code reaches is DERIVED mechanically first - a hand-written helper list is how a missing symbol becomes a runtime failure in a rarely-taken branch.
+
+**Size:** M/L (if the inventory shows the region cannot move without dragging a pinned prompt constant, split rather than stretch)
+**Files:** NEW package dir beside `plugins/flow-next/scripts/flowctl_tracker/` (implementer names it, e.g. `plugins/flow-next/scripts/flowctl_review/`); `plugins/flow-next/scripts/flowctl.py` (region removed, facade re-exports + lazy load guard added)
+**Touches:** [plugins/flow-next/scripts/flowctl.py, plugins/flow-next/scripts/flowctl_review/**]
+
+##### Approach
+- **Boundary is the symbol list, re-derived at implementation time.** Reference derivation 2026-08-13 on main @ 9e111db4: region runs from `get_max_review_iterations` (~:9912) through the COMPLETE `build_convergence_ratchet_block` function (def ~:12420, body ends ~:12544) - about 2,633 lines. `build_rereview_preamble` (~:12545) STAYS. The prompt-template loaders and `build_review_prompt` STAY, so no pinned prompt constant moves and `test_prompt_text_pinned` needs no edit. These coordinates drifted 366 lines in nine days - grep the symbols, never trust the numbers.
+- **Mechanical inventory before the move:** run an AST or linter pass over the moved region to list every name it resolves outside itself. The obvious helpers (atomic JSON write, timestamp, flow-dir resolution, spec-json lookup, load-or-exit, epic normalization, the cross-process lock error) are a STARTING list only - the region also reaches receipt-recovery paths, receipt locking/preservation, findings validation, and criteria parsing. Record the derived list in the task summary.
+- **Wiring direction is one-way and injected.** Host loads the package behind the lazy `sys.path` guard + soft-fail message pattern the tracker package already uses. The package NEVER does `import flowctl`: under direct script invocation the host module is `__main__`, so a by-name import executes a SECOND instance with its own lock and cache singletons - silent split-brain, not an ImportError. Host passes itself (or a narrow context object of the inventoried callables) at wiring time.
+- **Facade re-exports:** the host keeps every extracted public symbol reachable under its original name so its own call sites stay verbatim and no unrelated diff appears.
+- **Three load identities are three test cases:** host imported through the entry, host run directly as a script, and the authenticated static-help in-memory exec. Do not collapse them.
+- Follow the tracker package's contract exactly - deterministic, stdlib-only, no per-command hashing inside the host source (`test_no_per_command_hashing` asserts the manifest literal never appears in flowctl.py).
+- Do NOT change behavior. If the move surfaces a latent bug, record it and leave it - a fix inside a 'zero behavior change' extraction is unreviewable.
+
+##### Investigation targets
+**Required** (read before coding):
+- `plugins/flow-next/scripts/flowctl_tracker/` - the pattern being copied: package layout, lazy load guard, soft-fail message shape, manifest
+- `plugins/flow-next/scripts/flowctl.py` at the tracker package's lazy `sys.path.insert` guard sites - the load pattern to mirror
+- `plugins/flow-next/tests/test_review_convergence_cap.py` and `test_review_convergence_journal.py` - the white-box invariants (locks, reservations, epochs, atomicity) that must pass unweakened against the new import path
+
+**Optional** (reference as needed):
+- `plugins/flow-next/scripts/flowctl_bootstrap.py` - the third load identity
+
+##### Key context
+- This region is where review GATING lives; a subtle bug here decides whether work ships. Prefer stopping and reporting over improvising.
+- The two convergence test files are the densest coverage in the repo - run them constantly during the move, not at the end.
+
+##### Acceptance
+- [ ] Region lives in the new package; symbol list recorded in the task summary as the boundary (re-derived, not copied from stale coordinates); named stay-behind symbols still in the host
+- [ ] Mechanical cross-boundary inventory recorded; every injected name traced to it
+- [ ] Package contains no `import` of the host module by name; host injects context; missing injected symbol surfaces at wiring time naming the symbol
+- [ ] Facade re-exports keep every extracted symbol reachable under its original name
+- [ ] Behavior verified under all three load identities (entry-imported, direct script, authenticated static path)
+- [ ] `test_prompt_text_pinned` green with unchanged hashes; no prompt constant moved
+- [ ] Focused suites green: `cd plugins/flow-next/tests && python3 -m unittest test_review_convergence_cap test_review_convergence_journal test_review_receipt_schema test_review_json_tallies test_flowctl_surface -q`
+
+### Task 2: Distribution integrity contract for the new package (satisfies R3; after task 1)
+
+#### Description
+Give the package the same distribution integrity contract the tracker package has: generated manifest, propagation through the existing mechanism to every channel and the committed dogfood copy, an integrity test, and both failure directions (stale install soft-fails; tampered manifest fails closed).
+
+**Size:** M
+**Files:** manifest generator (extend the existing one rather than adding a second); `scripts/gen_tracker_manifest.py` or its successor; `scripts/install-codex.sh`; `plugins/flow-next/skills/flow-next-setup/workflow.md`; ralph-init copies; `.flow/bin/` propagation; `plugins/flow-next/tests/` (new integrity test in the shape of `test_tracker_distribution`)
+**Touches:** [scripts/gen_tracker_manifest.py, scripts/install-codex.sh, plugins/flow-next/skills/flow-next-setup/workflow.md, plugins/flow-next/skills/flow-next-ralph-init/**, plugins/flow-next/tests/**, .flow/bin/**]
+
+##### Approach
+- Extend the EXISTING propagation and manifest mechanism - the installers already rsync a package dir; widen that path, never introduce a parallel one.
+- Both failure directions are acceptance criteria, so implement both: a `.flow/bin` copy missing the package after a partial upgrade produces an actionable soft-fail naming the package (mirror the tracker package's message shape, never a bare traceback); a tampered or absent manifest makes the installers fail closed.
+- Keep the manifest literal out of the host module's source (`test_no_per_command_hashing`); manifest checks live in the generator and installers only.
+- Propagation recipe per the project instruction file (cp the module, rsync the package dirs excluding `__pycache__`, regenerate the manifest, sync-codex twice). Verify a clean tree afterwards.
+- Windows matters here: the OS smoke matrix drives the real launcher and the installed layout, so a channel that forgets the package fails there rather than in the field.
+
+##### Investigation targets
+**Required** (read before coding):
+- `plugins/flow-next/tests/test_tracker_distribution.py` - the integrity-test shape to mirror, including its runtime smoke
+- `scripts/gen_tracker_manifest.py` - the generator to extend
+- `scripts/install-codex.sh` package-presence guard block - the fail-closed pattern already written for the tracker package
+
+##### Acceptance
+- [ ] Manifest generated by the extended existing generator; no second mechanism introduced
+- [ ] Package propagates to `.flow/bin/` and every install channel; integrity test asserts the distribution in the shape of the tracker package's
+- [ ] Stale install missing the package → soft-fail naming the package and remedy; tampered or absent manifest → installers fail closed (both covered by tests)
+- [ ] Manifest literal absent from the host module source (`test_no_per_command_hashing` green)
+- [ ] OS smoke matrix green in CI, Windows included
+
+### Task 3: Zero-behavior verification, docs, plan-sync, and the full gate (satisfies R4, R5; after task 2)
+
+#### Description
+Prove the extraction changed nothing observable, update the docs that describe module layout and propagation, run plan-sync for the anchor churn this change causes, and take the full gate. No version bump (batched release decision).
+
+**Size:** S/M
+**Files:** `plugins/flow-next/docs/flowctl.md` (layout + propagation recipe), `plugins/flow-next/docs/architecture.md` (review-bookkeeping pointer), `agent_docs/local-dev.md` (propagation + integrity recipe), root `CLAUDE.md` (final-gate propagation command), `CHANGELOG.md`
+**Touches:** [plugins/flow-next/docs/**, agent_docs/local-dev.md, CLAUDE.md, CHANGELOG.md]
+
+##### Approach
+- **Zero-behavior evidence, not assertion:** diff the CLI surface deliberately - a representative set of subcommands' `--help` output, JSON shapes, and exit codes captured before and after on the same inputs. Record what was compared. The white-box suites must pass against the new import path WITHOUT being weakened; if any needed an edit, say exactly which and why in the summary (an easier test after a move is a regression, per G2).
+- Docs: describe the new package in the layout tree, extend the propagation recipe, cross-link from the review-bookkeeping section. Remember the docs trees here are test-pinned and classified docs-only by the local gate classifier - run the full suite even though the tier says lint-only (the project instruction file states this).
+- **Anchor churn:** this change shifts coordinates in every artifact that referenced the moved region. Run plan-sync after landing, and name the affected open specs in the change entry so the next reader does not read rotted anchors as a defect.
+- CHANGELOG under `## Unreleased`, outcome-first: lead with what stops going wrong (a fix landing on one review path while its sibling stays wrong), then the mechanism. Explicitly state the bound - one subsystem, roughly a twentieth of the module, no startup claim, navigation payoff arrives with later extractions.
+- Full gate: `python3 scripts/run_tests_parallel.py` with the exit code captured directly, plus `uvx ruff@0.16.0 check .`.
+
+##### Acceptance
+- [ ] Before/after CLI surface comparison recorded (subcommand help output, JSON shapes, exit codes); no diffs
+- [ ] White-box lock/reservation/epoch/atomicity tests pass against the new import path with no weakening; any test edit justified explicitly in the summary
+- [ ] Docs updated: layout tree, propagation recipe, review-bookkeeping cross-link, local-dev recipe, root instruction-file gate command
+- [ ] plan-sync run after landing; affected open specs named in the change entry alongside the anchor-churn note
+- [ ] `## Unreleased` CHANGELOG entry, outcome-first, stating the one-subsystem bound and making no startup claim; no version bump
+- [ ] Full suite + ruff green with exit codes captured directly; OS smoke matrix green

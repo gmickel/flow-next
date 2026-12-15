@@ -104,3 +104,157 @@ This spec is the low-risk half of an earlier combined spec, split 2026-08-13 so 
 Two things the spike changed in this spec, and the reason it was worth running instead of a review: **the original ">=2x" acceptance gate was unachievable through the wrapper** (the fixed ~0.16s saving is diluted by the wrapper's own ~93ms floor and by whatever real work the command does), so R1 now contracts on the absolute saving; and **the suite would not have collected the win at all** without R7, because tests resolve flowctl through their own per-file constant rather than through the wrapper. A plan review reading the same design would have had no way to notice either.
 
 **Why the verdict-map cleanup rides along:** it edits the same file as the launcher constants, so pairing them avoids two serialized passes over one file; and its precondition (all three sites byte-identical) is satisfied today, which is not guaranteed to stay true.
+
+## Remaining work
+
+Folded in verbatim from Classic's unfinished tasks (`.flow/tasks/fn-190-flowctl-startup-importable-entry-for.<n>.md`) during the port to Flow-Next One; Classic's empty placeholder sections are left out and headings are demoted.
+
+### Task 1: One verdict→status site: route the two inline duplicates through the canonical helper (satisfies R5)
+
+#### Description
+Delete the two duplicated inline verdict→status dicts and route both call sites through the canonical helper that already exists. Deletion and rerouting only - no new abstraction, no signature change. Ordered FIRST because it edits the same module the launcher task edits, and serializing the two avoids a same-file conflict.
+
+**Size:** S
+**Files:** `plugins/flow-next/scripts/flowctl.py`; `.flow/bin/flowctl.py` (propagated copy)
+**Touches:** [plugins/flow-next/scripts/flowctl.py, .flow/bin/flowctl.py, plugins/flow-next/scripts/flowctl_tracker/MANIFEST.json, .flow/bin/flowctl_tracker/MANIFEST.json]
+
+##### Approach
+- Coordinates below were re-derived 2026-08-13 on main @ 9e111db4 and WILL drift - re-grep `_REVIEW_VERDICT_STATUS` and `"MAJOR_RETHINK": "needs_work"` before editing (expect exactly 3 hits for the latter).
+- FIRST, verify equivalence including unknown-verdict fallback semantics across all three sites: canonical `_REVIEW_VERDICT_STATUS` + `_review_status_from_verdict` (~:10485-10495), the inline dict inside `_record_review_attempt_locked` (def at ~:10858, dict at ~:11287), and the inline dict inside `_self_write_review_status` (def at ~:41829, dict at ~:41843). As of 2026-08-13 all three are byte-identical with the same `.get()`-returns-None fallback - confirm that still holds and record the check in the task summary. Any divergence: STOP and surface it (R5's error clause), do not unify.
+- Delete the two inline dicts, call the helper instead. Then grep exhaustively for remaining SHIP/NEEDS_WORK/MAJOR_RETHINK/NEEDS_HUMAN → status literals to prove none survive.
+- At the single site, add a short comment naming the two deliberate independents and why they are NOT consumers: the generated harness template's inverse status→VERDICT bash mapping (`skills/flow-next-ralph-init/templates/ralph.sh`, ~:1278) and its verdict-set validation enum (~:944) - a bash hook must not import CLI internals, and the direction is inverted.
+- Leave `_REVIEW_REPLAY_PRECEDENCE` alone: adjacent, not a mapping site, and its ordering comment is load-bearing.
+- Propagate per the project instruction file: `cp plugins/flow-next/scripts/flowctl.py .flow/bin/flowctl.py`, then `python3 scripts/gen_tracker_manifest.py` (the manifest hashes flowctl.py), then `./scripts/sync-codex.sh` twice.
+
+##### Investigation targets
+**Required** (read before coding):
+- `plugins/flow-next/scripts/flowctl.py` around `_REVIEW_VERDICT_STATUS` - canonical helper + docstring
+- the two inline-dict bodies inside `_record_review_attempt_locked` and `_self_write_review_status` - the fallback semantics to compare
+
+**Optional** (reference as needed):
+- `plugins/flow-next/skills/flow-next-ralph-init/templates/ralph.sh` - the inverse bash mapping (do NOT touch)
+
+##### Key context
+- Test production `cmd_*` paths, not parallel reconstructions of the mapping.
+- Zero behavior change; this is frozen-CLI-surface territory.
+
+##### Acceptance
+- [ ] Exactly one Python verdict→status mapping site remains; both inline duplicates deleted and routed through the helper (grep for the mapping literal returns 1 hit)
+- [ ] Equivalence check recorded in the task summary (all three dicts identical incl. fallback), or divergence surfaced and left unmerged
+- [ ] Comment at the single site names the harness inverse mapping and the hook enum as deliberate independents, with the reason
+- [ ] Focused suites green: `cd plugins/flow-next/tests && python3 -m unittest test_review_convergence_cap test_review_convergence_journal test_review_receipt_schema test_flowctl_surface -q`
+- [ ] Propagation done (cp flowctl.py, gen_tracker_manifest.py, sync-codex.sh x2) and the tree is clean afterwards
+
+### Task 2: Importable entry for the main CLI path + the whole launcher artifact graph (satisfies R1, R2, R3, R4; after task 1)
+
+#### Description
+Make the main CLI path import flowctl as a module so CPython's bytecode cache applies, keeping the CLI surface byte-identical and the authenticated static-help path untouched. The launcher is a drift-guarded artifact GRAPH plus embedded constants that `init` restamps - update every site in this one change or a consumer's next `init` silently reverts it.
+
+**Size:** M
+**Files:** NEW thin entry beside the module (implementer names it, e.g. `plugins/flow-next/scripts/flowctl_entry.py`); `plugins/flow-next/scripts/flowctl` and `flowctl.cmd`; `plugins/flow-next/bin/flowctl`; embedded `LAUNCHER_SH`/`LAUNCHER_CMD` constants in `plugins/flow-next/scripts/flowctl.py` (~:19847-19960, behind a DRIFT GUARD comment); `.flow/bin/flowctl`; `scripts/install-codex.sh` (copy block ~:250-260); `plugins/flow-next/skills/flow-next-setup/workflow.md` copy steps; ralph-init launcher copies; staged-layout smoke fixtures; `.gitignore`; `plugins/flow-next/docs/flowctl.md`
+**Touches:** [plugins/flow-next/scripts/**, plugins/flow-next/bin/flowctl, plugins/flow-next/skills/flow-next-setup/workflow.md, plugins/flow-next/skills/flow-next-ralph-init/**, plugins/flow-next/docs/flowctl.md, plugins/flow-next/tests/**, scripts/install-codex.sh, .flow/bin/**, .gitignore]
+
+##### Approach
+**A validated spike exists: worktree `/tmp/fn190-spike`, branch `spike/fn-190-importable-entry` (built on main @ 9e111db4, 2026-08-13).** It contains a working entry, the four bash launcher copies routed through it, a green full suite, and a 63-case parity sweep harness. Read it first: it is the reference implementation for the mechanism, and it is deliberately INCOMPLETE — missing the `.cmd` twin, install-codex/setup/ralph-init channels, smoke fixtures, `.gitignore`, and the docs rewrite. Do not merge it; reproduce it properly.
+
+Findings from that spike that are now requirements:
+- **The wrapper must FALL BACK, not fail:** prefer the entry when the file exists beside the source, else use the source script. A stale install then behaves exactly as today (no speedup, no error), and the orphan case is covered by the entry's own message. This is simpler and safer than making the wrapper detect a broken install.
+- **Editing the embedded launcher constants breaks the distribution manifest** (it hashes the module), so `test_startup_bootstrap`'s manifest-source-sha assertion fails until `python3 scripts/gen_tracker_manifest.py` runs. Propagation for THIS task is: copy the module AND the new entry into `.flow/bin/`, regenerate the manifest, then `./scripts/sync-codex.sh` twice.
+- **Parity is mechanically checkable across the whole surface** — enumerate subcommands from root `--help`, run each `--help` plus a set of error/runtime paths through both entries, diff stdout/stderr/exit code. The spike's sweep found zero diffs over 63 cases; reproduce it as a test rather than a one-off script.
+
+- Entry does exactly four things (spec's Architecture section is the contract): contain `sys.path` to its own directory ONLY, import the flowctl module, set `sys.argv[0]` to the sibling module path BEFORE dispatch, call `main()` and let `SystemExit` propagate. `main()` is at ~:48695 and the `__main__` guard at ~:51691 - re-grep.
+- **argv[0] is a frozen-surface trap:** argparse derives `prog` from `sys.argv[0]`, so a naive entry yields `usage: flowctl_entry.py ...` and an inline `python3 -c` yields `usage: -c ...`. The authenticated bootstrap already performs exactly this normalization (`flowctl_bootstrap.py` ~:174) - copy that behavior. Add tests asserting stdout/stderr/exit-code parity against direct module invocation for (a) a NON-root subcommand's `--help` and (b) a deliberate argparse error.
+- **Enumerate the artifact graph mechanically before editing:** `grep -rln 'FLOWCTL_ENTRY\|flowctl_bootstrap' .` plus the assertions inside `test_bin_launcher_parity.py` and `test_init_stamp_launchers.py` - those tests DEFINE the graph. The on-disk launchers must stay byte-identical to `LAUNCHER_SH`/`LAUNCHER_CMD`; LAUNCHER_CMD is stored LF and written CRLF.
+- **The new entry must ride every channel that carries flowctl.py today** (setup workflow, install-codex.sh, ralph-init, `.flow/bin/`). With the fallback above, a channel that forgets it degrades to today's speed rather than breaking - which is safe but SILENT, so the installed-layout smoke has to assert the entry actually shipped (measure or assert the resolved entry, not just a zero exit). The entry's own missing-source message covers only the orphan case (entry present, module absent).
+- Do NOT touch `flowctl_bootstrap.py`'s in-memory exec (~:110) or the launcher's static-help dispatch: bare `usage`/`--help` keep the authenticated path. That is also why the smoke must invoke a NON-static subcommand - `usage` would pass even if the entry never shipped.
+- fn-77 contract: launchers stay bash/.cmd and may gain lines; NEVER overwrite `.flow/bin/flowctl` with Python source. The interpreter probe (PYTHON_BIN → py -3 → python3 → python, 3.11+ functional check, Store-stub rejection) stays exactly as-is.
+- `.gitignore`: cover the new `__pycache__` locations, including one beside the COMMITTED `.flow/bin/` copy; verify `git status` is clean after a warm run (a dirty tree there would defeat the green-receipt cleanliness probe).
+- Rewrite (do not append to) the bytecode-rejection paragraph in `docs/flowctl.md` (~:125). Today it reads as if no CLI path may ever use a pyc; it must scope that to the manifest-AUTHENTICATED static-help path and state the main path's standard source-mtime/size invalidation trust model.
+- Measure R1 at BOTH boundaries on the pre-change tree and after, warm loop, median of >=6: direct module invocation and through the wrapper. Spike reference numbers (same machine class): direct 0.510s -> 0.247s (`memory add`), 0.217s -> 0.067s (`--help`); wrapper 0.434s -> 0.266s (`show --json`), 0.545s -> 0.385s (`status`).
+- **EARLY PROOF POINT (restated after the spike):** the gate is the ABSOLUTE saving, >=0.12s per call. Do NOT gate on a ratio - through the wrapper the ratio lands 1.4x-1.6x because the wrapper's own floor (shell spawn ~60ms + interpreter probe ~33ms) and the command's real work dilute a fixed saving. If the absolute saving comes in under 0.12s, STOP and report.
+
+##### Investigation targets
+**Required** (read before coding):
+- `plugins/flow-next/bin/flowctl` (49 lines) - the wrapper, its FLOWCTL_ENTRY selection, and the static-help dispatch
+- `plugins/flow-next/scripts/flowctl.py` at the LAUNCHER_SH/LAUNCHER_CMD drift-guard block - restamp source of truth
+- `plugins/flow-next/tests/test_bin_launcher_parity.py`, `test_init_stamp_launchers.py` - they define the graph the change must keep coherent
+- `plugins/flow-next/scripts/flowctl_bootstrap.py` - the deliberate no-cache exec and the argv[0] normalization to copy (do NOT change its design)
+- `plugins/flow-next/docs/flowctl.md` bytecode-rejection paragraph - the rewrite target
+
+**Optional** (reference as needed):
+- `scripts/install-codex.sh` copy block - one channel that must learn the entry
+- `plugins/flow-next/skills/flow-next-setup/workflow.md` copy steps - another channel
+
+##### Key context
+- `test_tracker_distribution`'s runtime smoke drives the real launcher including `.cmd` on Windows CI - the OS matrix is the honest gate for this task.
+- Read-only install dirs get no pyc and must keep working unaccelerated: that is correct behavior, not a warning surface.
+
+##### Acceptance
+- [ ] Warm per-invocation saving >=0.12s, measured at BOTH boundaries (direct + through the wrapper), method and numbers in the task summary and PR; ratios reported, not gated
+- [ ] Parity tests assert identical stdout/stderr/exit code vs direct module invocation for a non-root subcommand `--help` and an argparse error, program name included
+- [ ] Entry contains sys.path to its own directory only; `SystemExit` propagation unchanged
+- [ ] Full artifact graph updated in this change and enumerated in the summary: both scripts/ launchers, embedded LAUNCHER_SH/LAUNCHER_CMD, bin/flowctl, .flow/bin/flowctl, install-codex.sh, setup workflow, ralph-init copies, smoke fixtures
+- [ ] `init` restamping reproduces the shipped launchers (test_init_stamp_launchers green); `.flow/bin/flowctl` is still bash (fn-77)
+- [ ] Installed-layout smoke invokes a NON-static subcommand through the wrapper and succeeds; a stale install missing the entry falls back to the source script silently; an orphaned entry with no source beside it exits non-zero naming the expected path, never a traceback
+- [ ] Manifest regenerated after touching the embedded launcher constants (`gen_tracker_manifest.py`), entry copied into `.flow/bin/`, sync-codex run twice; `test_startup_bootstrap` green
+- [ ] Differential parity test covers the whole subcommand surface (every subcommand's `--help` plus error/runtime paths), asserting identical stdout/stderr/exit code between entry and direct invocation
+- [ ] `flowctl_bootstrap.py` and the static-help dispatch untouched; docs bytecode paragraph REWRITTEN to scope the rejection to the authenticated path
+- [ ] `.gitignore` covers the new `__pycache__` locations; `git status` clean after a warm run
+- [ ] Focused suites green: `cd plugins/flow-next/tests && python3 -m unittest test_bin_launcher_parity test_init_stamp_launchers test_startup_bootstrap test_tracker_distribution test_flowctl_surface -q`
+
+### Task 3: Measurement record, CHANGELOG entry, and the full gate (satisfies R6; after task 2, 4)
+
+#### Description
+Close the change out: the recorded measurement, the outcome-first CHANGELOG entry under `## Unreleased`, and the full gate including the OS smoke matrix. No version bump (batched release decision per the project instruction file).
+
+**Size:** S
+**Files:** `CHANGELOG.md`; `plugins/flow-next/docs/flowctl.md` (only if task .2 left a gap); task summaries
+**Touches:** [CHANGELOG.md]
+
+##### Approach
+- CHANGELOG entry under `## Unreleased`, in the register documented in `agent_docs/releasing.md`. Lead with the hygiene outcome - a hot path stops recompiling ~51.7k lines on every call - then the mechanism, then the numbers. **Do NOT claim faster runs, a faster gate, or faster anything the spike disproved:** measured, full-suite wall did not move and an agent run recovers tens of seconds against multi-hour wall. The honest sentence is that the cost stops being paid, not that anything a user waits on got quicker.
+- Include the deliberate non-gain: read-only install dirs stay at today's speed by design.
+- Verify prompt-pin hashes are unchanged (`test_prompt_text_pinned`) - nothing in this spec should move an embedded prompt constant, so an unchanged hash is the proof, not a formality.
+- Full gate: `python3 scripts/run_tests_parallel.py` (capture the exit code directly, never via a pipe) plus `uvx ruff@0.16.0 check .`. Confirm the tree is clean after a warm run so no `__pycache__` leaks into the commit.
+
+##### Acceptance
+- [ ] `## Unreleased` CHANGELOG entry present, outcome-first, with the startup numbers and the explicit no-end-to-end-claim bound; no version bump
+- [ ] `test_prompt_text_pinned` green with unchanged hashes
+- [ ] Full suite + ruff green, exit codes captured directly; OS smoke matrix green in CI
+- [ ] Working tree clean after a warm flowctl run (no untracked `__pycache__`)
+
+### Task 4: Route the unit suite's flowctl invocations through the entry (satisfies R7; after task 2) — cut before implementation (see its Done summary)
+
+#### Description
+Point the unit suite's flowctl invocations at the entry so the local gate actually collects the saving. Measured on the spike: a representative memory test went 1.586s -> 0.922s (-42%) purely by resolving flowctl through the entry. Without this task the wrapper is faster but the suite is not, because tests spawn the module directly through their own per-file constant.
+
+**Size:** S/M (mechanical, but wide: ~74 files define the constant)
+**Files:** `plugins/flow-next/tests/*.py` (the per-file `FLOWCTL_PY` constants); a shared helper if one is warranted
+**Touches:** [plugins/flow-next/tests/**]
+
+##### Approach
+- The constant appears in ~74 test files as `FLOWCTL_PY = HERE.parent.parent / "scripts" / "flowctl.py"` (re-grep for the exact spelling; some files differ). Prefer introducing ONE shared resolver the tests import over 74 independent edits - fewer places for the next change to miss - but do not restructure the test tree to get it.
+- **Deliberate exceptions, keep pointing at the source script and say so in a comment:** tests that assert on the bootstrap/static-help path, launcher parity, init restamping, or the manifest source hash. Those exist to cover the direct-invocation contract; routing them through the entry would test the wrong thing.
+- Measure before/after wall for the two spawn-heaviest files (~181 and ~168 flowctl spawns for 69 and 53 tests) and for the whole suite via the parallel entrypoint. Report the suite number honestly: wall is set by the slowest file at 14 jobs, so the total moves less than the per-file numbers suggest.
+- Do not weaken or reshape any assertion. This task changes how tests reach the CLI, never what they assert (G2).
+
+##### Investigation targets
+**Required** (read before coding):
+- `plugins/flow-next/tests/test_memory_core.py` - the constant's canonical spelling and how helpers consume it
+- `plugins/flow-next/tests/test_startup_bootstrap.py`, `test_bin_launcher_parity.py`, `test_init_stamp_launchers.py` - the deliberate exceptions
+
+##### Key context
+- A test that gets FASTER but also gets EASIER has been broken, not optimized - the assertion set must be identical before and after.
+
+#### Acceptance
+- [ ] Suite invocations resolve flowctl through the entry (shared resolver preferred over per-file edits); assertion set unchanged
+- [ ] Bootstrap / launcher-parity / init-restamp / manifest-hash tests still invoke the source script directly, each with a comment saying why
+- [ ] Before/after wall recorded for the two spawn-heaviest test files and for the full parallel suite; the suite number reported with the slowest-file bound stated
+- [ ] Full suite green (`python3 scripts/run_tests_parallel.py`, exit code captured directly) + `uvx ruff@0.16.0 check .`
+
+#### Done summary
+CUT before implementation, 2026-08-13 — measured to do nothing at the level it claimed.
+
+This task existed to make the unit suite collect the startup saving. A spike applied the correct transform (spawn sites only; the same per-file constant also feeds `spec_from_file_location` module loads, so a blind switch broke 1,534 tests): the two spawn-heaviest files dropped 35% (75.7s->48.0s, 74.3->48.2s, both green), but FULL-SUITE WALL DID NOT MOVE — 573.96s before, 598.59s after, against +-5% run-to-run variance on the same tree. Only 18 of 193 files matched the reroute, spawn sites are spelled many ways, and the wall-setting files (one is 354s for 29 tests) have 1-2 spawn shapes and are slow for reasons unrelated to flowctl startup.
+
+Not implemented. If focused-suite latency ever matters on its own, the transform is known-good and narrow: add a spawn-only constant beside the import constant and reroute `[sys.executable, str(FLOWCTL_PY)` argv construction only. The real suite lever is whatever costs the chart tests ~12s per test - a different investigation.
