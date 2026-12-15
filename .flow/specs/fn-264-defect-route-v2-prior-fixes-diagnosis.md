@@ -1,3 +1,8 @@
+---
+id: fn-264-defect-route-v2-prior-fixes-diagnosis
+title: "Defect route v2: prior fixes, diagnosis, bisect, base vs head"
+after: [fn-261-feature-map-aware-bug-intake-in-flow]
+---
 # Defect route v2: prior fixes, diagnosis, bisect, base vs head
 
 ## Goal & Context

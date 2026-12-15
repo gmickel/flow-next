@@ -1,3 +1,7 @@
+---
+id: fn-254-tracker-first-mint-links-the-spec-in
+title: Tracker-first mint links the spec in the same call
+---
 # Tracker-first mint links the spec in the same call
 
 ## Goal & Context

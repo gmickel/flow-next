@@ -1,3 +1,7 @@
+---
+id: fn-268-read-only-pr-status-in-attended-flow
+title: Read-only PR status in attended flow
+---
 # Read-only PR status in attended flow
 
 ## Goal & Context

@@ -1,3 +1,11 @@
+---
+id: fn-129-skill-only-invocation-architecture
+title: Skill-only invocation architecture
+tracker:
+  id: "fa078c66-23c6-4f81-aa1d-4699e0d03de4"
+  identifier: "FLOW-59"
+  url: "https://linear.app/gmickel/issue/FLOW-59"
+---
 ## Conversation Evidence
 
 > user (turn 1): "the command -> skill pattern came from when skills didn't get progressively loaded into context a while back."

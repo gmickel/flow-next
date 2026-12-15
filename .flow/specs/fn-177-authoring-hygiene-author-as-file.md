@@ -1,3 +1,11 @@
+---
+id: fn-177-authoring-hygiene-author-as-file
+title: "Authoring hygiene: author-as-file, exhaustive examples, tiered test runs"
+tracker:
+  id: "b59ed199-71b9-4fb3-b49c-00e31671e673"
+  identifier: "FLOW-100"
+  url: "https://linear.app/gmickel/issue/FLOW-100"
+---
 # Overview
 
 Three small prose disciplines from the flow-efficiency replay campaign that each earned a measured or defect-class-backed place, none of which claims speed: author-as-file (-13% cost in both A/B pairs), the examples-are-exhaustive contract clause (the defect class caught twice - SCB dbm-ck2 and fn-93's optional-field deviation), and tiered test runs (36 pytest invocations per checkpoint measured, 54% redundant full-suite re-runs at 3x targeted cost).

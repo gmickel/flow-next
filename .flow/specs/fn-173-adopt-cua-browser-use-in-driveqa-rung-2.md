@@ -1,3 +1,7 @@
+---
+id: fn-173-adopt-cua-browser-use-in-driveqa-rung-2
+title: Adopt cua browser-use in drive/qa (rung-2 upgrade, Electron exception, cua.md re-validation, isolated-profile default)
+---
 # Adopt cua browser-use in drive/qa: rung-2 upgrade, Electron exception, cua.md re-validation, isolated-profile default
 
 ## Goal & Context

@@ -1,3 +1,8 @@
+---
+id: fn-158-chart-sharpen-alias-namespace-make-edge
+title: "Chart sharpen alias namespace: make edge references decidable"
+after: [fn-153-chart-graph-integrity-premise-ordered, fn-170-chart-notes-correction-path-notes]
+---
 # Chart sharpen alias namespace: make edge references decidable
 
 ## Goal & Context

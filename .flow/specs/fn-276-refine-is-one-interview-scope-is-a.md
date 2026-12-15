@@ -1,3 +1,8 @@
+---
+id: fn-276-refine-is-one-interview-scope-is-a
+title: Refine is one interview; scope is a filter
+after: [fn-275-lighter-refine-ask-only-what-would]
+---
 # Refine is one interview; scope is a filter
 
 ## Goal & Context

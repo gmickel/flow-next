@@ -1,3 +1,7 @@
+---
+id: fn-193-deterministic-diagnostics-honest-lock
+title: "Deterministic diagnostics: honest lock unavailability, model on the attempt row (#340, #338)"
+---
 # Deterministic diagnostics: honest lock unavailability, model on the attempt row (#340, #338 half B)
 
 ## Goal & Context

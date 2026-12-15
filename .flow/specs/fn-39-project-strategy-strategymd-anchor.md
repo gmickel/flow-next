@@ -1,3 +1,8 @@
+---
+id: fn-39-project-strategy-strategymd-anchor
+title: "Project strategy: STRATEGY.md anchor + downstream grounding"
+after: [fn-38-project-glossary-decision-records-and]
+---
 # Project strategy: STRATEGY.md anchor + downstream grounding
 
 ## Overview

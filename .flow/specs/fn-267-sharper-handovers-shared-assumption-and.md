@@ -1,3 +1,7 @@
+---
+id: fn-267-sharper-handovers-shared-assumption-and
+title: "Sharper handovers: shared assumption and safety fact"
+---
 # Sharper handovers: shared assumption and safety fact
 
 ## Goal & Context

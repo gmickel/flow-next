@@ -1,3 +1,7 @@
+---
+id: fn-6
+title: "TUI: Multi-run support"
+---
 # fn-6 TUI: Multi-run support
 
 ## Overview

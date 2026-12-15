@@ -1,3 +1,8 @@
+---
+id: fn-240-deferred-gordons-model-and-harness
+title: "Deferred: Gordon's model and harness recommendations"
+after: [fn-239-flow-auto-pilot-adopts-the-routing]
+---
 # Deferred: Gordon's model and harness recommendations
 
 ## Goal & Context

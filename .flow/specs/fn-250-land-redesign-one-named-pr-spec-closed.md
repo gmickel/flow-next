@@ -1,3 +1,7 @@
+---
+id: fn-250-land-redesign-one-named-pr-spec-closed
+title: "Land redesign: one named PR, spec closed at the PR head"
+---
 # Land redesign: one named PR, spec closed at the PR head
 
 ## Goal & Context

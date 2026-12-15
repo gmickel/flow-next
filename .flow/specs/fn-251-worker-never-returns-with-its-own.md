@@ -1,3 +1,7 @@
+---
+id: fn-251-worker-never-returns-with-its-own
+title: Worker never returns with its own commands still running
+---
 # Worker never returns with its own commands still running
 
 ## Goal & Context

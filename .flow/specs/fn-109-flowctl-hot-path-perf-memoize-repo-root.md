@@ -1,3 +1,11 @@
+---
+id: fn-109-flowctl-hot-path-perf-memoize-repo-root
+title: "flowctl hot-path perf: memoize repo root and state dir"
+tracker:
+  id: "c61677c9-9c66-4397-9b4d-b84283936454"
+  identifier: "FLOW-49"
+  url: "https://linear.app/gmickel/issue/FLOW-49"
+---
 # fn-109 flowctl hot-path perf: memoize repo root and state dir
 
 > Planned 2026-07-19 from the fn-101 audit finding (profiled, verified linear). Autonomous pipeline run; review backend codex.

@@ -1,3 +1,8 @@
+---
+id: fn-259-flowctl-renders-what-agents-hand
+title: flowctl renders what agents hand-assemble (audit wave 5)
+after: [fn-255-unattended-run-correctness-fixes-audit, fn-258-smaller-default-outputs-and-bundles]
+---
 # flowctl renders what agents hand-assemble (audit wave 5)
 
 ## Goal & Context

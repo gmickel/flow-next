@@ -1,3 +1,8 @@
+---
+id: fn-32-opt-in-review-flags-validate-deep
+title: "Opt-in review flags: --validate, --deep, --interactive for impl-review"
+after: [fn-29-review-rigor-bundle-r-ids-confidence]
+---
 # Opt-in review flags: --validate, --deep, --interactive for impl-review
 
 ## Overview

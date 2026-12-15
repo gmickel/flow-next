@@ -1,3 +1,7 @@
+---
+id: fn-273-hill-climb-the-agent-sets-up-the
+title: "Hill climb: the agent sets up the experiment"
+---
 # Hill climb: the agent sets up the experiment
 
 ## Conversation Evidence

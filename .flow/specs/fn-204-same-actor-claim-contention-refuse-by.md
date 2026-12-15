@@ -1,3 +1,7 @@
+---
+id: fn-204-same-actor-claim-contention-refuse-by
+title: "Same-actor claim contention: refuse by default, resume by explicit reclaim"
+---
 # Same-actor claim contention: refuse by default, resume by explicit reclaim
 
 **Rewritten 2026-09-14.** The August draft proposed a per-run identity token carried on every claim. That is more identity machinery than the hole needs and the first step toward runner coordination this project does not want. This version closes the same hole with one behaviour flip on a verb that already exists.

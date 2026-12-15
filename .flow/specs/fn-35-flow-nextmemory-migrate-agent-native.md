@@ -1,3 +1,8 @@
+---
+id: fn-35-flow-nextmemory-migrate-agent-native
+title: "/flow-next:memory-migrate — agent-native legacy migration (replaces subprocess dispatch)"
+after: [fn-34-flow-nextaudit-agent-native-memory]
+---
 # /flow-next:memory-migrate — agent-native legacy migration
 
 ## Overview

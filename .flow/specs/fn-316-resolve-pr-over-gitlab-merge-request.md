@@ -1,3 +1,8 @@
+---
+id: fn-316-resolve-pr-over-gitlab-merge-request
+title: resolve-pr over GitLab merge request discussions
+after: [fn-73-glab-git-ops-make-prresolve-prland-over]
+---
 # resolve-pr over GitLab merge request discussions
 
 > **Split from fn-73 on 2026-11-04** (GitHub issue #462). Second of three GitLab specs: fn-73 (forge adapters and make-pr), this one, then land and merge evidence. Builds on fn-73's forge rule and per-skill forge references.

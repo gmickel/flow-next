@@ -1,3 +1,7 @@
+---
+id: fn-340-9170-audit-fixes-machine-local-review
+title: "9.17.0 audit fixes: machine-local review commands"
+---
 # 9.17.0 audit fixes: machine-local review commands and eight small findings
 
 ## Goal & Context

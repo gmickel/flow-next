@@ -1,3 +1,8 @@
+---
+id: fn-330-start-from-an-upstream-idea-jira
+title: Start from an upstream idea (Jira Product Discovery first)
+after: [fn-329-set-a-parent-issue-when-creating]
+---
 # Start from an upstream idea (Jira Product Discovery first)
 
 ## Goal & Context

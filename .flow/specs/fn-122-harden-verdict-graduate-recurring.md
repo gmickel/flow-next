@@ -1,3 +1,11 @@
+---
+id: fn-122-harden-verdict-graduate-recurring
+title: "Harden verdict: graduate recurring memory entries into enforced gates"
+tracker:
+  id: "7dd449a9-5922-42a9-891d-18e472b2f32b"
+  identifier: "FLOW-62"
+  url: "https://linear.app/gmickel/issue/FLOW-62"
+---
 # fn-122-harden-verdict-graduate-recurring Harden verdict: graduate recurring memory entries into enforced gates
 
 ## Goal & Context

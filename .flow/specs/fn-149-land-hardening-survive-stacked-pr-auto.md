@@ -1,3 +1,11 @@
+---
+id: fn-149-land-hardening-survive-stacked-pr-auto
+title: "Land chains and stacks: frontier merge, patch-id carry-over, retarget"
+tracker:
+  id: "e8b91403-53e3-4195-8564-1e0c60882e68"
+  identifier: "FLOW-83"
+  url: "https://linear.app/gmickel/issue/FLOW-83"
+---
 ## Goal & Context
 
 Land babysits build-loop PRs one merge frontier at a time: gates anchored to the head SHA and the last push, a merge guarded by `--match-head-commit`, branch deletion on merge, and a post-merge tail. Those assumptions break on a chain of dependent PRs, and the break is not graceful. Verified on 2026-08-27 in this repo: squash-merging the base PR with branch deletion closed the dependent PR permanently, and recovery took a hand rebase, a force-push, and a successor PR. Verified on 2026-07-31 and re-verified on 2026-09-13 against GitHub: the legacy merge endpoint refuses any PR that is in a GitHub stack, the stack merge endpoint merges every unmerged layer below the one requested, and after a bottom merge GitHub rewrites the heads of the layers above, which every SHA-anchored gate reads as either reviewer activity or a violated head match.

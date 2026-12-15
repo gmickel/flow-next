@@ -1,3 +1,7 @@
+---
+id: fn-221-claude-cli-review-backend-claude-p-as-a
+title: "claude CLI review backend: claude -p as a packaged cross-family reviewer"
+---
 ## Overview
 
 A team conducting flow-next from OpenAI Codex, Cursor, Grok Build, Factory Droid or OpenCode cannot get a Claude-family review verdict through the packaged review path. The registry offers `rp`, `codex`, `copilot`, `cursor`, `host` and `none`; `host` needs the harness to dispatch a Claude subagent, which Codex cannot, and Copilot's Claude models are the only packaged route. The `claude -p` bridge is documented in `flowctl usage` and `docs/orchestration.md` as an implementation-offload recipe and as "prompting a capability into existence" for a session-model reviewer, so a user can already get a Claude review by describing it. That route has no model ladder, no receipt of the model that ran, no round counter, and no fix-loop integration; it is a different surface every time someone types it.

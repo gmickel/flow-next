@@ -1,3 +1,7 @@
+---
+id: fn-192-state-contract-honesty-fresh-clone
+title: "State-contract honesty: fresh-clone validate, done-summary durability (#346, #347)"
+---
 # State-contract honesty: validate on fresh clones, done-summary durability (#346, #347)
 
 ## Goal & Context

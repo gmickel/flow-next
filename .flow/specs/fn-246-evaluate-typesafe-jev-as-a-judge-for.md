@@ -1,3 +1,7 @@
+---
+id: fn-246-evaluate-typesafe-jev-as-a-judge-for
+title: "Evaluate TypeSafe Jev as a judge for flow's pipeline-variation decisions"
+---
 # Evaluate TypeSafe Jev as a judge for flow's pipeline-variation decisions
 
 <!-- Conversation Evidence block omitted at the user's request. Tags below still follow the four-tag grammar; `[user]` lines quote the user inline. -->

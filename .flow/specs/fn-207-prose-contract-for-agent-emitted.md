@@ -1,3 +1,7 @@
+---
+id: fn-207-prose-contract-for-agent-emitted
+title: Prose contract for agent-emitted artifacts
+---
 # Prose contract for agent-emitted artifacts
 
 ## Goal & Context

@@ -1,3 +1,7 @@
+---
+id: fn-338-evaluate-pi-as-a-host
+title: Evaluate Pi as a host
+---
 # Evaluate Pi as a host
 
 ## Goal & Context

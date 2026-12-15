@@ -1,3 +1,7 @@
+---
+id: fn-329-set-a-parent-issue-when-creating
+title: Set a parent issue when creating tracker issues
+---
 # Set a parent issue when creating tracker issues
 
 ## Goal & Context

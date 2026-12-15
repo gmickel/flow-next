@@ -1,3 +1,7 @@
+---
+id: fn-123-cursor-first-class-experience-team
+title: "Cursor first-class experience: team-marketplace install + host-aware orchestration"
+---
 ## Conversation Evidence
 
 > user: "we recently did a bunch of work optimizing the plugin setup for claude code and fixing issues with the codex mirror ... what can we do to make the cursor experience better, as good as posible, we have a company joining soon that will use flow-next only in cursor and i want to make it great"

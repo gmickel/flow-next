@@ -1,3 +1,7 @@
+---
+id: fn-243-devin-cli-and-desktop-as-a-first-class
+title: Devin CLI and Desktop as a first-class host
+---
 # fn-243-devin-cli-and-desktop-as-a-first-class Devin CLI and Desktop as a first-class host
 
 ## Conversation Evidence

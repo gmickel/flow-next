@@ -1,3 +1,7 @@
+---
+id: fn-188-land-opt-in-repo-merge-verdict-command
+title: "land: opt-in repo merge-verdict command gate (#330)"
+---
 # land: opt-in repo merge-verdict command gate (#330)
 
 ## Goal & Context

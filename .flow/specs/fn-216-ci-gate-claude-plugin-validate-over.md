@@ -1,3 +1,7 @@
+---
+id: fn-216-ci-gate-claude-plugin-validate-over
+title: "CI gate: claude plugin validate over plugins/flow-next"
+---
 # CI gate: claude plugin validate over plugins/flow-next
 
 ## Conversation Evidence

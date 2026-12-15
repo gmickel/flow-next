@@ -1,3 +1,7 @@
+---
+id: fn-280-remove-repoprompt-support
+title: Remove RepoPrompt support
+---
 # Remove RepoPrompt support
 
 ## Goal & Context

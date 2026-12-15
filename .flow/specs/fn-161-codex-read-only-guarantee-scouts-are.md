@@ -1,3 +1,7 @@
+---
+id: fn-161-codex-read-only-guarantee-scouts-are
+title: "Codex read-only guarantee: scouts are declared read-only and are not"
+---
 # fn-161 CLOSED - absorbed into fn-98
 
 **Closed 2026-08-03 without separate implementation. Not withdrawn: the finding is real and the work is scheduled - it moved.**

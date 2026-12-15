@@ -1,3 +1,12 @@
+---
+id: fn-68-pilot-backlog-mode-full-auto-backlog
+title: "pilot backlog mode: full-auto backlog triage + dep-scheduling + async gap-surfacing"
+tracker:
+  id: "FLOW-17"
+  identifier: "FLOW-17"
+  url: "https://linear.app/gmickel/issue/FLOW-17"
+after: [fn-72-qa-as-an-optional-pipeline-stage-spec]
+---
 # fn-68 pilot backlog mode — full-auto backlog triage + dep-scheduling + async gap-surfacing
 
 ## Goal & Context

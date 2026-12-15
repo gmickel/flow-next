@@ -1,3 +1,11 @@
+---
+id: fn-137-global-acceptance-criteria-object
+title: Global acceptance criteria object
+tracker:
+  id: "50e6874d-5309-4c9b-8ba5-3407905024fb"
+  identifier: "FLOW-86"
+  url: "https://linear.app/gmickel/issue/FLOW-86"
+---
 # Global acceptance criteria object
 
 ## Goal & Context

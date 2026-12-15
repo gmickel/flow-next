@@ -1,3 +1,7 @@
+---
+id: fn-292-flow-next-drive-and-flow-next-qa-drive
+title: flow-next-drive and flow-next-qa drive mobile apps through agent-device
+---
 # flow-next-drive and flow-next-qa drive mobile apps through agent-device
 
 ## Goal & Context

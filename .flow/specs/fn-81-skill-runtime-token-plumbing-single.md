@@ -1,3 +1,11 @@
+---
+id: fn-81-skill-runtime-token-plumbing-single
+title: "Skill runtime token plumbing: single-emission writes, round-trip elimination, fix-loop guards"
+tracker:
+  id: "588e86be-739d-48a0-8117-bf63c22f7ccb"
+  identifier: "FLOW-27"
+  url: "https://linear.app/gmickel/issue/FLOW-27"
+---
 # fn-81 Skill runtime token plumbing: single-emission writes, round-trip elimination, fix-loop guards
 
 ## Overview

@@ -1,3 +1,7 @@
+---
+id: fn-144-deferred-canary-routing-as-a
+title: "DEFERRED: canary routing as a maintainability oracle"
+---
 # fn-144 DEFERRED: canary routing as a maintainability oracle
 
 > **STATUS: DEFERRED, do not plan or implement.** Parked by Gordon on 27 Jul 2026 as too complex to put in front of users right now. Captured so the design is not lost and not re-derived from scratch. Revisit only on an explicit decision; the trigger conditions are named in Boundaries.

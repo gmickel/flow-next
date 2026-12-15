@@ -1,3 +1,8 @@
+---
+id: fn-258-smaller-default-outputs-and-bundles
+title: Smaller default outputs and bundles (audit wave 4)
+after: [fn-255-unattended-run-correctness-fixes-audit]
+---
 # Smaller default outputs and bundles (audit wave 4)
 
 ## Goal & Context

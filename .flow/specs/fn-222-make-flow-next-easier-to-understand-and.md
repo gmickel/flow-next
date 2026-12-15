@@ -1,3 +1,7 @@
+---
+id: fn-222-make-flow-next-easier-to-understand-and
+title: Make Flow-Next easier to understand and adopt
+---
 # Make Flow-Next easier to understand and adopt
 
 ## Goal & Context

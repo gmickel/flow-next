@@ -1,3 +1,7 @@
+---
+id: fn-208-hardening-pass-worker-review-and
+title: "Hardening pass: worker, review, and autonomy prose"
+---
 # Hardening pass: worker, review, and autonomy prose
 
 ## Goal & Context

@@ -1,3 +1,7 @@
+---
+id: fn-220-spec-createskeleton-render
+title: spec create/skeleton render templates/spec.md (one template, override cascade, exporter synonyms)
+---
 # `flowctl spec create` / `spec skeleton` render the canonical `templates/spec.md` (one spec template, override cascade, exporter synonyms)
 
 ## Goal & Context

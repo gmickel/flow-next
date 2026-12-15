@@ -1,3 +1,8 @@
+---
+id: fn-196-deferred-collapse-the-review-backend-to
+title: "Deferred: collapse the review backend to one generic runner"
+after: [fn-195-orchestration-by-intent-named-tiers-per]
+---
 # fn-196-deferred-collapse-the-review-backend-to Deferred: collapse the review backend to one generic runner
 
 ## Goal & Context

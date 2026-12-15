@@ -1,3 +1,12 @@
+---
+id: fn-82-skill-prompt-diet-progressive
+title: "Skill prompt diet: progressive-disclosure gating, intra-skill dedupe, archaeology sweep"
+tracker:
+  id: "77fac9c5-5cab-4bf4-ba13-a8dd81e64202"
+  identifier: "FLOW-28"
+  url: "https://linear.app/gmickel/issue/FLOW-28"
+after: [fn-81-skill-runtime-token-plumbing-single]
+---
 # fn-82 Skill prompt diet: progressive-disclosure gating, intra-skill dedupe, archaeology sweep
 
 ## Overview

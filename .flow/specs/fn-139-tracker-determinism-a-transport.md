@@ -1,3 +1,7 @@
+---
+id: fn-139-tracker-determinism-a-transport
+title: "Tracker determinism A: transport foundation, distribution, resolved cache"
+---
 # Tracker determinism A: transport foundation, distribution, resolved cache
 
 ## Goal & Context

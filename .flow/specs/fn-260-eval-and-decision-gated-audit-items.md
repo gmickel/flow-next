@@ -1,3 +1,7 @@
+---
+id: fn-260-eval-and-decision-gated-audit-items
+title: Eval- and decision-gated audit items (audit wave 6)
+---
 # Eval- and decision-gated audit items (audit wave 6)
 
 ## Goal & Context

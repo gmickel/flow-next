@@ -1,3 +1,7 @@
+---
+id: fn-271-end-to-end-study-flow-next-vs-vanilla
+title: "End-to-end study: flow-next vs vanilla Claude Code across routes"
+---
 # End-to-end study: flow-next vs vanilla Claude Code across routes
 
 ## Goal & Context

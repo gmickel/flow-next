@@ -1,3 +1,7 @@
+---
+id: fn-34-flow-nextaudit-agent-native-memory
+title: "/flow-next:audit — agent-native memory staleness review"
+---
 # /flow-next:audit — agent-native memory staleness review
 
 ## Overview

@@ -1,3 +1,7 @@
+---
+id: fn-311-baseline-close-and-duplicate-scan-gaps
+title: Baseline, close and duplicate-scan gaps
+---
 # Baseline, close and duplicate-scan gaps
 
 ## Goal & Context

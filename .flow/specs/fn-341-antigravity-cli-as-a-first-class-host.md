@@ -1,3 +1,7 @@
+---
+id: fn-341-antigravity-cli-as-a-first-class-host
+title: Antigravity CLI as a first-class host and a driven target
+---
 # Antigravity CLI as a first-class host and a driven target
 
 ## Goal & Context

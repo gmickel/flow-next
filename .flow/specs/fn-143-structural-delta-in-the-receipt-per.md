@@ -1,3 +1,8 @@
+---
+id: fn-143-structural-delta-in-the-receipt-per
+title: "Structural delta in the receipt: per-module erosion and verbosity trend"
+after: [fn-142-maintainability-questions-at-design]
+---
 # fn-143 DEFERRED: Structural delta in the receipt: per-module erosion and verbosity trend
 
 **Status: deferred 2026-08-03.** Not a rejection - the reasoning holds and the design is sound. Deferred on cost, risk, and an unclosed decision:

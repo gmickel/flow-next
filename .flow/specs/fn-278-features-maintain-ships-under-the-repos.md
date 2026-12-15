@@ -1,3 +1,7 @@
+---
+id: fn-278-features-maintain-ships-under-the-repos
+title: "Features maintain ships under the repo's own naming rules and host, and keeps proven edits when shipping fails"
+---
 # Features maintain ships under the repo's own naming rules and host, and keeps proven edits when shipping fails
 
 ## Conversation Evidence

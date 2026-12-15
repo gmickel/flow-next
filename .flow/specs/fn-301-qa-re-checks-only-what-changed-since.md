@@ -1,3 +1,7 @@
+---
+id: fn-301-qa-re-checks-only-what-changed-since
+title: QA re-checks only what changed since its last pass
+---
 # QA re-checks only what changed since its last pass
 
 ## Goal & Context

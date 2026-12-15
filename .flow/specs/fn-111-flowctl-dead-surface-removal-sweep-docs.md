@@ -1,3 +1,7 @@
+---
+id: fn-111-flowctl-dead-surface-removal-sweep-docs
+title: flowctl dead-surface removal sweep + docs drift
+---
 # fn-111 flowctl dead-surface removal sweep + docs drift
 
 > STUB from the fn-101 audit (2026-07-19). ~2.7k LOC with zero fleet callers, plus 11 docs-drift items.

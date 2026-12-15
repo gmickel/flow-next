@@ -1,3 +1,12 @@
+---
+id: fn-54-eval-driven-prompt-optimization-for
+title: Eval-driven prompt optimization for flow-next skills & agents
+tracker:
+  id: "FLOW-5"
+  identifier: "FLOW-5"
+  url: "https://linear.app/gmickel/issue/FLOW-5"
+after: [fn-60-ship-loop-skill-autonomous-pr]
+---
 # Eval-driven prompt optimization for flow-next skills & agents
 
 ## Conversation Evidence

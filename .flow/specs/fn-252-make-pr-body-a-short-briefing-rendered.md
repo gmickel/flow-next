@@ -1,3 +1,8 @@
+---
+id: fn-252-make-pr-body-a-short-briefing-rendered
+title: "make-pr body: a short briefing rendered from the aid artifact"
+after: [fn-249-make-pr-aid-artifact-flowctl-fills-the, fn-250-land-redesign-one-named-pr-spec-closed]
+---
 # make-pr body: a short briefing rendered from the aid artifact
 
 ## Goal & Context

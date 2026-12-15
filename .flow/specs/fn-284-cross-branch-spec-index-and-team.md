@@ -1,3 +1,7 @@
+---
+id: fn-284-cross-branch-spec-index-and-team
+title: Cross-branch spec index and team branching docs
+---
 # Cross-branch spec index and team branching docs
 
 ## Goal & Context

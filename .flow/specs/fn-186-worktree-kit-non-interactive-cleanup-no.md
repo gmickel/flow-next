@@ -1,3 +1,7 @@
+---
+id: fn-186-worktree-kit-non-interactive-cleanup-no
+title: "Worktree kit: non-interactive cleanup, --no-track create, invocation docs (#333)"
+---
 # Worktree kit: non-interactive cleanup, --no-track create, invocation docs (#333)
 
 ## Goal & Context

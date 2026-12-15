@@ -1,3 +1,7 @@
+---
+id: fn-202-linear-auto-split-cross-check-validate
+title: "Linear auto-split cross-check: validate tracker-side issue cutting against direct capture"
+---
 # Linear auto-split cross-check: validate tracker-side issue cutting against direct capture
 
 ## Goal & Context

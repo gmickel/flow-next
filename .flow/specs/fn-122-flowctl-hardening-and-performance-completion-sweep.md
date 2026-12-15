@@ -1,3 +1,12 @@
+---
+id: fn-122-flowctl-hardening-and-performance-completion-sweep
+title: flowctl hardening and performance completion sweep
+tracker:
+  id: "02034e00-1caf-447e-a206-449fe6074806"
+  identifier: "FLOW-55"
+  url: "https://linear.app/gmickel/issue/FLOW-55"
+after: [fn-121-plugin-mode-zero-rerun-setup-on-claude]
+---
 # fn-122-flowctl-hardening-and-performance-completion-sweep flowctl hardening and performance completion sweep
 
 ## Goal & Context

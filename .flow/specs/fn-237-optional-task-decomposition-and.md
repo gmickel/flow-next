@@ -1,3 +1,7 @@
+---
+id: fn-237-optional-task-decomposition-and
+title: Optional task decomposition and consistent spec-owned work
+---
 # Optional task decomposition and consistent spec-owned work
 
 ## Goal & Context

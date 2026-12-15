@@ -1,3 +1,8 @@
+---
+id: fn-298-measured-numbers-you-can-trust-limiter
+title: "Measured numbers you can trust: limiter, errors, work done"
+after: [fn-296-four-new-attended-routes-and-a-visual]
+---
 # Measured numbers you can trust: limiter, errors, work done
 
 ## Goal & Context

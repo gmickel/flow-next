@@ -1,3 +1,12 @@
+---
+id: fn-92-opinionated-prime-mode-project-type
+title: "Opinionated prime mode: project-type & structure-aware readiness (monorepo vs multi-repo, size, mapping)"
+tracker:
+  id: "4b8afde6-eadb-49ef-a4dc-3e61ea9f480d"
+  identifier: "FLOW-40"
+  url: "https://linear.app/gmickel/issue/FLOW-40"
+after: [fn-95-surface-setup-version-mismatch-once-per]
+---
 # Opinionated prime mode: project-type & structure-aware readiness (monorepo vs multi-repo, size, mapping)
 
 > Full spec, ready for `/flow-next:plan`. Captured 2026-07-10 from external-team field feedback; research passes 2026-07-11 (9 research agents across two waves, 2025-2026 sources; wave 2: enforcement layers/hooks, agent observability + drivability, systematic rubric gap-diff vs 13 published rubrics, harness-config readiness). Interview intentionally skipped - the open design decisions are made in Decision Context and flagged for review there. Prime is the FIRST skill every user runs - the criteria set below is deliberately ambitious. Today `/flow-next:prime` largely checks file/config **existence**, so repos reach "Level 5" without the substance behind it, and there is no way to hand-verify hundreds of repos across 10-11 tech stacks. This spec makes prime **opinionated + structure-aware**: classify what kind of project this is (greenfield | single repo | monorepo | multi-repo constellation), probe size/legibility and operability with bounded deterministic evidence, judge substance not existence, and lead the report with a verdict + ranked next-actions instead of a level.

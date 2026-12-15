@@ -1,3 +1,11 @@
+---
+id: fn-84-prose-optimization-pass-tier-a-eval
+title: "Prose optimization pass, Tier A: eval-gated autoresearch loops on 8 artifact-producing skills"
+tracker:
+  id: "b537cecf-ff81-4a94-bae7-094a303e82b3"
+  identifier: "FLOW-30"
+  url: "https://linear.app/gmickel/issue/FLOW-30"
+---
 # fn-84 Prose optimization pass, Tier A: eval-gated autoresearch loops on 8 artifact-producing skills
 
 ## Goal & Context

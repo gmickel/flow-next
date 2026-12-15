@@ -1,3 +1,8 @@
+---
+id: fn-45-codex-plain-text-fallback-for
+title: Codex plain-text fallback for AskUserQuestion in sync mirror
+after: [fn-37-codex-sync-hotfix-openaiyaml-backfill]
+---
 # Codex plain-text fallback for AskUserQuestion in sync mirror
 
 ## Overview

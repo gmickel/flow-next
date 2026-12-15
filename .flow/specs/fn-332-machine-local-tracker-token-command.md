@@ -1,3 +1,7 @@
+---
+id: fn-332-machine-local-tracker-token-command
+title: Machine-local tracker token command
+---
 # Machine-local tracker token command
 
 ## Goal & Context

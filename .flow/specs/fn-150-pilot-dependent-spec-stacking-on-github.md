@@ -1,3 +1,11 @@
+---
+id: fn-150-pilot-dependent-spec-stacking-on-github
+title: "Superseded: folded into fn-152 (chain authoring) and fn-149 (chain landing)"
+tracker:
+  id: "b6807a08-09f8-4384-937c-5d682e98a5e5"
+  identifier: "FLOW-84"
+  url: "https://linear.app/gmickel/issue/FLOW-84"
+---
 ## Goal & Context
 
 Superseded on 2026-09-13. This spec described the `flow --auto` integration for stacked PRs as a third slice behind a config gate. The redesign removed the gate and folded the integration into the two remaining specs:

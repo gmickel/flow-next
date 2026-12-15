@@ -1,3 +1,12 @@
+---
+id: fn-58-spec-readiness-signal-ready-flag
+title: "Spec readiness signal: ready flag + tracker projection"
+tracker:
+  id: "be17230e-8a5b-4a82-a0a0-bacc1db2edff"
+  identifier: "FLOW-7"
+  url: "https://linear.app/gmickel/issue/FLOW-7"
+after: [fn-57-tracker-sync-lifecycle-hooks-forcing]
+---
 ## Conversation Evidence
 
 > user: "a new quite light weight skill that can be called by / loop in claude code or / goal in codex that checks what the next spec is that is marked as ready (do we have thats status) or the next spec that has a corresponding status in the tracker software configured in a project"

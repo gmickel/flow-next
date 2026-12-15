@@ -1,3 +1,8 @@
+---
+id: fn-302-goal-mode-flow-goal-builds-toward-a
+title: "Goal mode: flow --goal builds toward a goal spec's bar"
+after: [fn-297-defect-route-legitimate-state-fixes-and]
+---
 # Goal mode: flow --goal builds toward a goal spec's bar
 
 ## Goal & Context

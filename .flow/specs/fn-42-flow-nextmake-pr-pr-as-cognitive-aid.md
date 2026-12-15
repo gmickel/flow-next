@@ -1,3 +1,7 @@
+---
+id: fn-42-flow-nextmake-pr-pr-as-cognitive-aid
+title: "/flow-next:make-pr — PR-as-cognitive-aid skill with R-ID coverage, decisions, memory, mermaid"
+---
 # /flow-next:make-pr — PR-as-cognitive-aid skill
 
 ## Conversation Evidence

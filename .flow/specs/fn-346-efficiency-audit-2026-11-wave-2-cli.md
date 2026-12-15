@@ -1,3 +1,7 @@
+---
+id: fn-346-efficiency-audit-2026-11-wave-2-cli
+title: "Efficiency audit 2026-11 wave 2: CLI plumbing and multi-turn orchestration speedups"
+---
 # Efficiency audit 2026-11 wave 2: CLI plumbing and multi-turn orchestration speedups
 
 ## Goal & Context

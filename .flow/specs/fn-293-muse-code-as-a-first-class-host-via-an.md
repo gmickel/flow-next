@@ -1,3 +1,7 @@
+---
+id: fn-293-muse-code-as-a-first-class-host-via-an
+title: Muse Code as a first-class host via an installer
+---
 # Muse Code as a first-class host via an installer
 
 ## Goal & Context

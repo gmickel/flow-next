@@ -1,3 +1,7 @@
+---
+id: fn-127-scope-capture-compaction-guard-to
+title: Scope capture compaction guard to relevant evidence
+---
 # fn-127-scope-capture-compaction-guard-to Scope capture compaction guard to relevant evidence
 
 ## Overview

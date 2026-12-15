@@ -1,3 +1,11 @@
+---
+id: fn-57-tracker-sync-lifecycle-hooks-forcing
+title: "Tracker-sync lifecycle hooks: forcing + observable"
+tracker:
+  id: "a0ee57ff-5039-4f15-9aa7-c29d883e0cf7"
+  identifier: "FLOW-10"
+  url: "https://linear.app/gmickel/issue/FLOW-10"
+---
 ## Conversation Evidence
 
 > user: "you didn't link the pr properly, tracker sync didn't work somehow"

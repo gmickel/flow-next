@@ -1,3 +1,7 @@
+---
+id: fn-238-flow-attended-conductor-shared-routing
+title: "flow: attended conductor, shared routing reference, opinionated defaults"
+---
 # flow: attended conductor, shared routing reference, opinionated defaults
 
 <!-- Written from a maintainer design conversation on 2026-09-11. The conversation evidence block was omitted at the maintainer's instruction; source tags reflect that conversation. A fresh agent needs nothing from it: this file is the complete brief. -->

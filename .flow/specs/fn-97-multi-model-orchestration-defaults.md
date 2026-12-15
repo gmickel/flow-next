@@ -1,3 +1,11 @@
+---
+id: fn-97-multi-model-orchestration-defaults
+title: "Multi-model orchestration defaults: delegate model steering, setup scaffold, docs"
+tracker:
+  id: "60fa6ed5-afee-4aba-a9fd-4ee409bb46d3"
+  identifier: "FLOW-44"
+  url: "https://linear.app/gmickel/issue/FLOW-44"
+---
 # fn-97 Multi-model orchestration defaults: delegate model steering, setup scaffold, docs
 
 ## Goal & Context

@@ -1,3 +1,8 @@
+---
+id: fn-197-copy-less-installs-resolve-flowctl-from
+title: "Copy-less installs: resolve flowctl from the plugin install on every host; retire copy mode"
+after: [flow-98-remove-packaged-codex-delegation, fn-195-orchestration-by-intent-named-tiers-per]
+---
 # Copy-less installs: resolve flowctl from the plugin install on every host; retire copy mode
 
 ## Problem

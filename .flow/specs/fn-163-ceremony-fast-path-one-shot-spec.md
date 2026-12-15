@@ -1,3 +1,11 @@
+---
+id: fn-163-ceremony-fast-path-one-shot-spec
+title: "Ceremony fast path: one-shot spec authoring and batched task lifecycle"
+tracker:
+  id: "9b5d811d-627b-40dc-8303-b8f7099b83c5"
+  identifier: "FLOW-91"
+  url: "https://linear.app/gmickel/issue/FLOW-91"
+---
 # Ceremony fast path: one-shot spec authoring and batched task lifecycle
 
 ## Goal & Context

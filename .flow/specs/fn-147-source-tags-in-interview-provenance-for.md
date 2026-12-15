@@ -1,3 +1,7 @@
+---
+id: fn-147-source-tags-in-interview-provenance-for
+title: Source tags in interview - provenance for criteria the interview writes
+---
 ## Goal & Context
 <!-- scope: business -->
 

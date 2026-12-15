@@ -1,3 +1,7 @@
+---
+id: fn-133-prime-cx-group-context-rightsizing
+title: "Prime CX group: context-rightsizing checks for agent instruction files"
+---
 # Prime CX group: context-rightsizing checks for agent instruction files
 
 ## Goal & Context

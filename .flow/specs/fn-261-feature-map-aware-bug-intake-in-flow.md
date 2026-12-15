@@ -1,3 +1,8 @@
+---
+id: fn-261-feature-map-aware-bug-intake-in-flow
+title: "Feature-map-aware bug intake in /flow-next:flow"
+after: [fn-262-feature-map-stays-current-and-is-always]
+---
 # Feature-map-aware bug intake in /flow-next:flow
 
 ## Goal & Context

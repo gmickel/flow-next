@@ -1,3 +1,7 @@
+---
+id: fn-347-efficiency-audit-2026-11-wave-3-eval
+title: "Efficiency audit 2026-11 wave 3: eval-gated wall-clock and token levers"
+---
 # Efficiency audit 2026-11 wave 3: eval-gated wall-clock and token levers
 
 ## Goal & Context

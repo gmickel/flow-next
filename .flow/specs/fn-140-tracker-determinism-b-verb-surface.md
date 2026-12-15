@@ -1,3 +1,8 @@
+---
+id: fn-140-tracker-determinism-b-verb-surface
+title: "Tracker determinism B: verb surface, capabilities, body fidelity"
+after: [fn-139-tracker-determinism-a-transport]
+---
 # Tracker determinism B: verb surface, capabilities, body fidelity
 
 ## Goal & Context

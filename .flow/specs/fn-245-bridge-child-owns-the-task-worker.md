@@ -1,3 +1,7 @@
+---
+id: fn-245-bridge-child-owns-the-task-worker
+title: "Bridge child owns the task: worker bridge path, fan-out license restored, July codex caveats retired"
+---
 # Bridge child owns the task: worker bridge path, fan-out license restored, July codex caveats retired
 
 ## Conversation Evidence

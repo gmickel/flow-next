@@ -1,3 +1,7 @@
+---
+id: fn-270-resume-and-review-hygiene
+title: Resume and review hygiene
+---
 # Resume and review hygiene
 
 ## Goal & Context

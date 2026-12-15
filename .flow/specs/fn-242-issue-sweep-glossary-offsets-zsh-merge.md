@@ -1,3 +1,7 @@
+---
+id: fn-242-issue-sweep-glossary-offsets-zsh-merge
+title: "Issue sweep: glossary offsets, zsh merge, todo/backlog status"
+---
 # Issue sweep: glossary offsets, zsh merge, todo/backlog status
 
 ## Conversation Evidence

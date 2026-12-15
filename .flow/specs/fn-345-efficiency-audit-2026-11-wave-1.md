@@ -1,3 +1,7 @@
+---
+id: fn-345-efficiency-audit-2026-11-wave-1
+title: "Efficiency audit 2026-11 wave 1: mechanical fixes and zero-loss prose pruning"
+---
 # Efficiency audit 2026-11 wave 1: mechanical fixes and zero-loss prose pruning
 
 ## Goal & Context

@@ -1,3 +1,7 @@
+---
+id: fn-119-test-suite-speed-parallel-sharding-slow
+title: "test-suite speed: parallel sharding + slow-test diet"
+---
 # fn-119 test-suite speed: parallel sharding + slow-test diet
 
 > STUB (2026-07-20, maintainer pain: full suite ~15-20 min serial, and workers run it at least once per task even with gate receipts honoring baselines).

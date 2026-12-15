@@ -1,3 +1,11 @@
+---
+id: fn-63-hyperframes-motion-lenses-animated
+title: "HyperFrames motion for flow-next.dev: hero, pipeline, artifact clips"
+tracker:
+  id: "4e9fa550-5189-453d-a76d-f5c0eed2617f"
+  identifier: "FLOW-13"
+  url: "https://linear.app/gmickel/issue/FLOW-13"
+---
 # fn-63-hyperframes-motion-lenses-animated HyperFrames motion for flow-next.dev: hero, pipeline, artifact clips
 
 ## Conversation Evidence

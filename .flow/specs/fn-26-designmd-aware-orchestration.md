@@ -1,3 +1,7 @@
+---
+id: fn-26-designmd-aware-orchestration
+title: DESIGN.md-aware orchestration
+---
 # DESIGN.md-aware orchestration
 
 ## Overview

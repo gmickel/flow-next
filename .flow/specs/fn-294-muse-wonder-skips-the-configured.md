@@ -1,3 +1,7 @@
+---
+id: fn-294-muse-wonder-skips-the-configured
+title: Muse + Wonder skips the configured implementation review on risky defect fixes
+---
 # Muse + Wonder skips the configured implementation review on risky defect fixes
 
 Stub, for discussion before a fix. Found by the Muse arms pilot (agent-evals

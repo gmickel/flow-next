@@ -1,3 +1,11 @@
+---
+id: fn-61-ralph-v2-hardened-harness-driving
+title: "Ralph v2: hardened harness driving pilot/land ticks"
+tracker:
+  id: "30f2fa43-12c5-4994-aafd-27f7f46c2921"
+  identifier: "FLOW-11"
+  url: "https://linear.app/gmickel/issue/FLOW-11"
+---
 > **Status: DEFERRED (2026-07-10).** Kept on the backlog, not actively planned. pilot+land cover the default autonomy path; Ralph v2 (hardened bespoke-per-stage harness) is a future hardening track, revisited when there is demand for fully-planned-spec autonomous runs beyond what pilot/land already give. Linear issue moved to Backlog.
 
 ## Conversation Evidence

@@ -1,3 +1,7 @@
+---
+id: fn-185-memory-yaml-round-trip-mid-string-hash
+title: "Memory YAML round-trip: mid-string hash quoting + quote-aware flow-list split (#332)"
+---
 # Memory YAML round-trip: quote mid-string " #", quote-aware flow-list split (#332)
 
 ## Goal & Context

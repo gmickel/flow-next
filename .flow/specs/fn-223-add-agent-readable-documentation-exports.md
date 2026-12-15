@@ -1,3 +1,7 @@
+---
+id: fn-223-add-agent-readable-documentation-exports
+title: Add agent-readable documentation exports
+---
 # Agent-readable documentation exports
 
 ## Goal

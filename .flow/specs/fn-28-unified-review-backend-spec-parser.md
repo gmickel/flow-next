@@ -1,3 +1,8 @@
+---
+id: fn-28-unified-review-backend-spec-parser
+title: Unified review backend spec parser (model + effort)
+after: [fn-27-copilot-review-backend]
+---
 # Unified Review Backend Spec Parser (model + effort)
 
 ## Overview

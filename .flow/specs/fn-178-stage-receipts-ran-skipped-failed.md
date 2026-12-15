@@ -1,3 +1,11 @@
+---
+id: fn-178-stage-receipts-ran-skipped-failed
+title: "Stage receipts: ran, skipped, failed visibility for every pipeline stage"
+tracker:
+  id: "762ce852-60bc-4a9c-9951-bcefe38b64fd"
+  identifier: "FLOW-102"
+  url: "https://linear.app/gmickel/issue/FLOW-102"
+---
 # Overview
 
 Issue #293 proved a pipeline stage can silently no-op for weeks: plan-sync's downstream extraction read the wrong JSON shape, errors went to stderr, and the empty result was indistinguishable from "nothing to do." Separately, the flow-efficiency campaign could only measure flow-next's own costs by hand-building external trace analyzers - the pipeline cannot see its own stage outcomes or timings. This spec makes stage outcomes explicit and cheaply observable.

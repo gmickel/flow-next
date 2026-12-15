@@ -1,3 +1,7 @@
+---
+id: fn-98-re-check-codex-mav2-subagent-model
+title: Re-check codex MAv2 subagent model steering fixes (watch, ~2026-07-22)
+---
 # fn-98 Codex MAv2: steering re-check, docs currency, and the read-only guarantee
 
 *(Originally a watch stub for subagent model steering. Absorbed fn-161 - the Codex read-only guarantee - on 2026-08-03: same host, same generated roles, same `platforms.md` paragraphs, and both investigations closed by the same probe matrix. Keeping them separate guaranteed a conflicting rewrite of one file.)*

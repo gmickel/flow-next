@@ -1,3 +1,7 @@
+---
+id: fn-190-flowctl-startup-importable-entry-for
+title: "flowctl startup: importable entry for the main CLI path, one verdict-status site"
+---
 # fn-190-flowctl-startup-importable-entry-for flowctl startup: importable entry for the main CLI path, one verdict→status site
 
 > **DEFERRED 2026-08-14 (Gordon) — nothing here is must-have.** Kept open, not

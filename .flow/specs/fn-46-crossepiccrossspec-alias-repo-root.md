@@ -1,3 +1,7 @@
+---
+id: fn-46-crossepiccrossspec-alias-repo-root
+title: crossEpic→crossSpec alias + repo-root SPEC.md discovery
+---
 # crossEpic→crossSpec alias + repo-root SPEC.md discovery
 
 ## Overview

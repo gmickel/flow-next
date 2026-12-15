@@ -1,3 +1,7 @@
+---
+id: fn-350-one-screenshots-inline-in-the-pr-live
+title: "One: screenshots inline in the PR; live proof names its commit"
+---
 ## Goal & Context
 
 One promises a pull request that shows what the agent verified. Its prove-live playbook already says screenshots are evidence and belong in the PR body. Until recently no forge CLI could put an image there, so agents do one of two things:

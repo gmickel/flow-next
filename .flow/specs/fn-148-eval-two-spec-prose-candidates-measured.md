@@ -1,3 +1,8 @@
+---
+id: fn-148-eval-two-spec-prose-candidates-measured
+title: Eval two spec-prose candidates - measured claims and verified-vs-inferred facts
+after: [fn-147-source-tags-in-interview-provenance-for]
+---
 ## Goal & Context
 <!-- scope: business -->
 

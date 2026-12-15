@@ -1,3 +1,8 @@
+---
+id: fn-275-lighter-refine-ask-only-what-would
+title: "Lighter refine: ask only what would change the build"
+after: [fn-274-agent-first-sweep-defect-route-stops]
+---
 # Lighter refine: ask only what would change the build
 
 ## Goal & Context

@@ -1,3 +1,11 @@
+---
+id: fn-70-tracker-sync-jira-adapter-rest-api
+title: tracker-sync Jira adapter — REST PAT + agentic Atlassian MCP (Linear-style ladder)
+tracker:
+  id: "FLOW-19"
+  identifier: "FLOW-19"
+  url: "https://linear.app/gmickel/issue/FLOW-19"
+---
 # fn-70 tracker-sync Jira adapter — Jira REST API + token (Cloud v3 / DC v2, single rung, GitHub-shaped)
 
 ## Goal & Context

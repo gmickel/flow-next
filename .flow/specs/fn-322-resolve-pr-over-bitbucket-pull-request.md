@@ -1,3 +1,8 @@
+---
+id: fn-322-resolve-pr-over-bitbucket-pull-request
+title: resolve-pr over Bitbucket pull request comments
+after: [fn-321-bitbucket-cloud-forge-adapter-and-make]
+---
 # resolve-pr over Bitbucket pull request comments
 
 > **Captured 2026-11-13** from GitHub issue #602 (filed by @benjamin-benz-42, who tests and contributes). Second of three Bitbucket specs: the Bitbucket Cloud forge adapter and make-pr, this one, then land and merge evidence. Builds on the first spec's forge rule and per-skill forge references, as fn-316 built on fn-73.

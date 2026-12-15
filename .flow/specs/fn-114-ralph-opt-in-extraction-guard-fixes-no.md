@@ -1,3 +1,7 @@
+---
+id: fn-114-ralph-opt-in-extraction-guard-fixes-no
+title: "ralph opt-in extraction: guard fixes + no-default-install"
+---
 # fn-114 ralph opt-in extraction: guard fixes + no-default-install
 
 > STUB from the fn-101 audit (2026-07-19), expanded same day by maintainer direction: Ralph becomes FULLY optional - nothing Ralph-related installed or firing by default. Supersedes the earlier "feature-freeze only" shape of this spec. Interview/plan before building.

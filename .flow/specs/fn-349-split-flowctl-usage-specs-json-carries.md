@@ -1,3 +1,7 @@
+---
+id: fn-349-split-flowctl-usage-specs-json-carries
+title: Split flowctl usage; specs --json carries dependencies
+---
 ## Goal & Context
 
 Two token savers salvaged from the discarded efficiency wave 2, as one small change with no gate or compatibility risk.

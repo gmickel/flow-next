@@ -1,3 +1,12 @@
+---
+id: fn-135-chart-decision-map-discovery-for
+title: "chart: decision-map discovery for oversized ideas (pre-capture)"
+tracker:
+  id: "1701e97d-d9b3-42fe-93a2-771033dc4066"
+  identifier: "FLOW-73"
+  url: "https://linear.app/gmickel/issue/FLOW-73"
+after: [fn-141-tracker-determinism-c-prose-teardown]
+---
 # fn-135 chart: decision-map discovery for oversized ideas (pre-capture)
 
 ## Goal & Context

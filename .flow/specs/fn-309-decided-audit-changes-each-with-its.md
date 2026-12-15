@@ -1,3 +1,7 @@
+---
+id: fn-309-decided-audit-changes-each-with-its
+title: Decided audit changes, each with its test (audit 2026-10 wave 3)
+---
 # Decided audit changes, each with its test (audit 2026-10 wave 3)
 
 ## Goal & Context

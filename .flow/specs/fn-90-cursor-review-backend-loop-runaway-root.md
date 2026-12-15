@@ -1,3 +1,11 @@
+---
+id: fn-90-cursor-review-backend-loop-runaway-root
+title: "Cursor review backend loop runaway: root-cause analysis + convergence fix"
+tracker:
+  id: "904484df-9b66-45b9-be18-b56f6cbe7c8e"
+  identifier: "FLOW-33"
+  url: "https://linear.app/gmickel/issue/FLOW-33"
+---
 # fn-90 Cursor review backend loop runaway: root-cause analysis + convergence fix
 
 > Created from external-team field feedback 2026-07-09; **root-cause investigation completed same day** (see Decision Context → Investigation findings; baseline dataset in `.flow/artifacts/fn-90-baseline/`). Interview/plan ceremony intentionally skipped — the design below is grounded in the live repro. Two tasks: (1) implement the fixes and validate against the same dataset; (2) productionize, document, stage for release.

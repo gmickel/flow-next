@@ -1,3 +1,7 @@
+---
+id: fn-30-memory-schema-upgrade-categorized-yaml
+title: "Memory schema upgrade: categorized YAML-frontmatter learnings with overlap detection and Ralph auto-capture rewrite"
+---
 # Memory schema upgrade: categorized YAML-frontmatter learnings with overlap detection and Ralph auto-capture rewrite
 
 ## Overview

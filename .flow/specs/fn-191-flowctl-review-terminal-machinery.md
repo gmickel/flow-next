@@ -1,3 +1,8 @@
+---
+id: fn-191-flowctl-review-terminal-machinery
+title: "flowctl review-terminal machinery: extract to a package on the proven pattern"
+after: [fn-190-flowctl-startup-importable-entry-for]
+---
 # fn-191-flowctl-review-terminal-machinery flowctl review-terminal machinery: extract to a package on the proven pattern
 
 ## Goal & Context

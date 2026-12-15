@@ -1,3 +1,7 @@
+---
+id: fn-212-flowctl-memory-upsert-deterministic
+title: flowctl memory upsert - deterministic find-or-create
+---
 # flowctl memory upsert — deterministic find-or-create for recurrence-deduped memos
 
 ## Problem

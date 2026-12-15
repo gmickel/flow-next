@@ -1,3 +1,12 @@
+---
+id: fn-59-build-loop-skill-autonomous-spec-to-pr
+title: "Build-loop skill: autonomous spec-to-PR conductor (pilot)"
+tracker:
+  id: "38831313-e129-4619-b03b-b703923f19f7"
+  identifier: "FLOW-8"
+  url: "https://linear.app/gmickel/issue/FLOW-8"
+after: [fn-58-spec-readiness-signal-ready-flag]
+---
 ## Conversation Evidence
 
 > user: "runs the gamut of flow-next:plan into :work, into make-pr into resolve-pr"

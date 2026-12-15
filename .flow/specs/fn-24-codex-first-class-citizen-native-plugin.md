@@ -1,3 +1,7 @@
+---
+id: fn-24-codex-first-class-citizen-native-plugin
+title: "Codex first-class citizen: native plugin, dual skills, pre-built agents"
+---
 # Codex First-Class Citizen: Native Plugin, Dual Skills, Pre-Built Agents
 
 ## Goal & Context

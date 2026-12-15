@@ -1,3 +1,11 @@
+---
+id: fn-91-personal-onboarding-per-developer
+title: "Personal onboarding: per-developer profile + adaptive interview/output calibration"
+tracker:
+  id: "1e13118c-5236-471d-8853-3279426f28ab"
+  identifier: "FLOW-34"
+  url: "https://linear.app/gmickel/issue/FLOW-34"
+---
 # fn-91 Personal onboarding: per-developer profile + adaptive interview/output calibration
 
 > **STUB** (created from external-team field feedback, 2026-07-09; idea credited to two senior devs on the pilot team). Let a developer onboard into flow-next once, declare where they're strong and how AI-native they are, and have flow-next adapt its interviews, guard-rails, and suggestions accordingly. Refine via `/flow-next:interview` before planning.

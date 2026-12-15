@@ -1,3 +1,7 @@
+---
+id: fn-287-move-the-scouts-that-hold-up-to-haiku-55
+title: Move the scouts that hold up to Haiku 5.5
+---
 # Move the scouts that hold up to Haiku 5.5
 
 ## Conversation Evidence
