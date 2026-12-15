@@ -495,6 +495,30 @@ class LandGitHubSpecSelectorTest(unittest.TestCase):
         self.assertFalse(any("/git/trees/" in " ".join(call) for call in gh.calls))
         self.assertFalse(any("/git/blobs/" in " ".join(call) for call in gh.calls))
 
+    def test_explicit_empty_expected_snapshot_does_not_run_full_selection(self):
+        gh = FakeGitHub()
+        gh.add_pr_reads(pull("a"), pull("a"))
+        commit_oid = oid("a")
+        root_oid = root_tree_oid(commit_oid)
+        gh.commits[("julie/fork", commit_oid)] = {
+            "sha": commit_oid,
+            "tree": {"sha": root_oid},
+        }
+        gh.add_tree("julie/fork", root_oid, tree(root_oid, []), recursive=True)
+        stdout = io.StringIO()
+        args = [
+            "--url",
+            "https://github.com/owner/project/pull/7",
+            "--expected-snapshot",
+            "",
+        ]
+        with patch.object(select_specs.subprocess, "run", gh.run), contextlib.redirect_stdout(stdout):
+            code = select_specs.main(args)
+        result = json.loads(stdout.getvalue())
+        self.assertEqual(result["verdict"], "NEEDS_HUMAN")
+        self.assertEqual(code, 1)
+        self.assertFalse(any("/pulls/7" in " ".join(call) for call in gh.calls))
+
 
 if __name__ == "__main__":
     unittest.main()
