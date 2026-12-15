@@ -3042,14 +3042,21 @@ class TestReviewScopeIsResolvable(unittest.TestCase):
             cwd=self.repo, capture_output=True, text=True, check=True,
         ).stdout.split("\n")
         at_head = set(tracked)
+        # Ask git which paths were deleted: a binary deletion's numstat reads
+        # `-\t-`, so the added count cannot tell a deletion apart.
+        deleted = set(subprocess.run(
+            ["git", "diff", "--name-only", "--no-renames", "--diff-filter=D",
+             "-z", base, head],
+            cwd=self.repo, capture_output=True, text=True, check=True,
+        ).stdout.split("\0"))
         checked = 0
         for line in scope.split("\n"):
             parts = line.split("\t")
             if len(parts) != 3:
                 continue
-            added, _deleted, path = parts
-            if added == "0":
-                continue  # a pure deletion is correctly absent at head
+            _added, _deleted, path = parts
+            if path in deleted:
+                continue  # a deletion is correctly absent at head
             self.assertIn(
                 path, at_head,
                 f"scope names {path!r}, which does not exist at the reviewed "
