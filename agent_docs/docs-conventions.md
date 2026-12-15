@@ -41,15 +41,15 @@ Codex mirror generation, formerly `docs/sync-codex.md`, is maintainer-only and l
 
 ## Conventions
 
-- **Cross-link discipline.** Canonical sources (`templates/spec.md`, `STRATEGY.md`,
-  `GLOSSARY.md`) are linked, never re-embedded.
+- **Cross-link discipline.** Canonical sources (`templates/spec.md`, the
+  [site glossary](https://flow-next.dev/reference/glossary/)) are linked, never re-embedded.
 - **Links stay inside the installed tree.** Shipped docs link relatively only to files under
   `plugins/flow-next/` (other docs, `skills/`, `templates/`, `references/`, `schema/`, `tests/`).
-  Anything outside it (repo root, `STRATEGY.md`, `GLOSSARY.md`, `CONTRIBUTING.md`,
+  Anything outside it (repo root, `CONTRIBUTING.md`,
   `agent_docs/`, `scripts/`, `.flow/`) is either an absolute `https://flow-next.dev/...` or
   `https://github.com/gmickel/flow-next/...` URL, or it is maintainer material that belongs in
   `agent_docs/`. Installed plugins have no repo root, and in a consumer's repository a relative
-  `GLOSSARY.md` or `STRATEGY.md` resolves to their file, not ours.
+  `GLOSSARY.md` or `STRATEGY.md` resolves to their own file.
 - **Codex install layout.** The mirror installs docs under `$CODEX_HOME/docs/flow-next/`.
   `sync-codex.sh` rewrites mirrored links by target class and its link-closure guard fails the
   sync on any mirrored link that neither resolves on disk nor is an absolute URL.

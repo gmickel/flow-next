@@ -20,7 +20,7 @@ import sys
 from pathlib import Path
 
 ROOTS = ("plugins/flow-next/docs", "plugins/flow-next/skills", "agent_docs")
-EXTRA_FILES = ("README.md", "CLAUDE.md", "CONTRIBUTING.md", "GLOSSARY.md", "STRATEGY.md")
+EXTRA_FILES = ("README.md", "CLAUDE.md", "CONTRIBUTING.md")
 SKIP_DIRS = {"codex", "node_modules", ".flow"}
 LINK = re.compile(r"\[[^\]]*\]\(([^)\s]+\.md)#([^)\s]+)\)")
 HEADING = re.compile(r"(?m)^(#{1,6})\s+(.+?)\s*$")

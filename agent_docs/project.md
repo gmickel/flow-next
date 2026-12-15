@@ -27,8 +27,8 @@ Read [orchestration.md](../plugins/flow-next/docs/orchestration.md) and
 Pass resolvable artifact paths and commit ranges instead of embedding evidence
 bodies in prompts. Preserve the no-embed dispatch contract; prompt payload
 fitters and truncators are not a remedy. Genuine transport limits stay explicit.
-[STRATEGY.md](../STRATEGY.md) holds the rationale and active product boundaries;
-[GLOSSARY.md](../GLOSSARY.md) owns vocabulary.
+Classic's [strategy](classic/strategy.md) holds its rationale and product
+boundaries; the [site glossary](https://flow-next.dev/reference/glossary/) owns vocabulary.
 
 ## Sources and ownership
 
@@ -174,7 +174,7 @@ maintenance does not require a customer release announcement.
 
 | Task | Read |
 |---|---|
-| Product direction or a new architecture boundary | [STRATEGY.md](../STRATEGY.md), [GLOSSARY.md](../GLOSSARY.md) |
+| Product direction or a new architecture boundary | [classic/strategy.md](classic/strategy.md), [site glossary](https://flow-next.dev/reference/glossary/) |
 | Add/change skills or platform behavior | [adding-skills.md](adding-skills.md) |
 | Setup, instruction snippets, artifact resolution | [setup.md](setup.md) |
 | Local plugin loading or integration testing | [local-dev.md](local-dev.md) |

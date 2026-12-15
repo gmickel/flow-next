@@ -41,8 +41,6 @@ jobs:
             README.md
             CONTRIBUTING.md
             SECURITY.md
-            GLOSSARY.md
-            STRATEGY.md
             agent_docs
             plugins/flow-next/README.md
             plugins/flow-next/docs
