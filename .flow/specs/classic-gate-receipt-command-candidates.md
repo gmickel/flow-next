@@ -15,6 +15,7 @@ Keep an applicable green receipt discoverable while retaining the existing bound
 - **R2:** The candidate bound still limits Git ancestry and path checks to the eight newest command-matching candidates, ranked by timestamp descending with filename as the deterministic tie-breaker. Focused tests cover the bound and ordering.
 - **R3:** Reuse still passes through the existing receipt validator and candidate checks. Expired, future-dated, malformed, mismatched, or non-ancestor receipts remain ineligible. A tracked product change or execution-affecting `.flow/config.json` change between the receipt and HEAD still makes `gate check` exit 1.
 - **R4:** Focused regression tests exercise `flowctl gate receipt` and `flowctl gate check` against disposable Git repositories, count verification executions for the reproduction, and retain relevant existing gate-receipt coverage. The focused suite, full repository tests, and Ruff pass.
+- **R5:** Update the canonical gate-check documentation in `plugins/flow-next/docs/flowctl.md` to describe filtering by command fingerprint before the bounded ancestor walk, and regenerate its Codex mirror at `plugins/flow-next/codex/docs/flow-next/flowctl.md`. The mirror check passes.
 
 ## Boundaries
 
@@ -26,15 +27,19 @@ Keep an applicable green receipt discoverable while retaining the existing bound
 
 The baseline reproduction uses a passing command recorded at one commit, followed by bookkeeping-only commits with eight newer receipts for distinct command variants using the same gate ID. The command's receipt is initially honored, then the unchanged Classic CLI returns exit 1 with `no honorable receipt for HEAD`. Re-running the command increments the fixture's execution count. Filtering by the already-required command fingerprint before the bounded Git checks addresses this miss while leaving the shared validator authoritative.
 
+The existing `test_walk_evaluates_only_eight_newest_candidates` originally used newer receipts for different commands, which encoded the regression case rather than the Git-check bound. It now uses same-command receipts on non-ancestor commits so the cap remains covered independently of command filtering.
+
 The receipt certifies one exact gate and command. Reusing its verification result does not establish any review verdict or change review applicability.
 
 ## Quick Commands
 
 ```bash
-cd plugins/flow-next/tests && python3 -m unittest test_gate_receipt -q
-uvx ruff@0.16.0 check plugins/flow-next/scripts/flowctl.py plugins/flow-next/tests/test_gate_receipt.py
+python3 -m unittest discover -s plugins/flow-next/tests -p 'test_gate_receipt.py' -q
+python3 scripts/run_tests_parallel.py
+uvx ruff@0.16.0 check .
+./scripts/sync-codex.sh --check
 ```
 
 ## Digest
 
-Filter the ancestor candidate set by the requested command before applying its existing eight-candidate Git-check bound. **R1–R4** cover reuse after unrelated command receipts, bounded deterministic checks, fail-closed validation, and CLI-level regression evidence. The scope is limited to gate receipt selection. No open questions.
+Filter the ancestor candidate set by the requested command before applying its existing eight-candidate Git-check bound. **R1–R5** cover receipt reuse, bounded checks, fail-closed validation, CLI regression evidence, and documentation parity. No open questions.
