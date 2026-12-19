@@ -2,7 +2,7 @@
   "files": [
     {
       "path": "flowctl.py",
-      "sha256": "1444f28092da5f7df6b523e055d515220f786faaec7c53156f0a0567e5b33ee5"
+      "sha256": "6ec63ad3e78e3f7ef4e7de6ad73ae09d258194736dfdde0f20bbfc270444ea6a"
     },
     {
       "path": "flowctl_tracker/__init__.py",

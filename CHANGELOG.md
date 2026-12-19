@@ -4,6 +4,12 @@ All notable changes to the flow-next.
 
 Flow-Next changed shape with 5.0.0. One command, `/flow-next:flow`, reads whatever you have and picks the route, and `flow --auto` runs the same route unattended. If you are arriving from 4.x, start with [the 5.0.0 entry](#flow-next-500---2026-09-12) and [the flow skill](plugins/flow-next/skills/flow-next-flow/SKILL.md) before reading the items below.
 
+## Unreleased
+
+### Fixed
+
+- **A green gate receipt stays discoverable when newer receipts use other commands under the same gate ID.** The bounded ancestor search now applies its eight-candidate limit after filtering by the requested command fingerprint.
+
 ## [flow-next 9.20.3] - 2026-12-12
 
 ### Fixed
