@@ -520,6 +520,31 @@ class GateReceiptAncestorWalkTestCase(GateReceiptHarness):
         self.assertEqual(result.returncode, 0, result.stderr or result.stdout)
         self.assertIn(receipt_head[:8], result.stdout)
 
+    def test_walk_filters_command_before_eight_candidate_bound(self) -> None:
+        base_timestamp = datetime.now(timezone.utc) - timedelta(minutes=5)
+        eligible_head = self._git("rev-parse", "HEAD")
+        self._write_receipt(
+            eligible_head,
+            timestamp=base_timestamp.isoformat(),
+        )
+        for index in range(8):
+            receipt_head = self._commit(
+                f".flow/tasks/variant-{index}.md",
+                f"state {index}\n",
+                f"flow variant {index}",
+            )
+            self._write_receipt(
+                receipt_head,
+                command=f"{COMMAND} variant {index}",
+                timestamp=(base_timestamp + timedelta(seconds=index + 1)).isoformat(),
+            )
+        self._commit(".flow/tasks/final.md", "final\n", "final flow state")
+
+        result = self._check()
+
+        self.assertEqual(result.returncode, 0, result.stderr or result.stdout)
+        self.assertIn(eligible_head[:8], result.stdout)
+
     def test_walk_rejects_non_ignored_commit_path(self) -> None:
         self._receipt()
         self._commit("docs/next.md", "next\n", "docs change")
@@ -565,23 +590,26 @@ class GateReceiptAncestorWalkTestCase(GateReceiptHarness):
             shutil.rmtree(outside, ignore_errors=True)
 
     def test_walk_evaluates_only_eight_newest_candidates(self) -> None:
-        oldest_head = ""
-        base_timestamp = datetime.now(timezone.utc)
-        for index in range(9):
-            commit = self._commit(
-                f".flow/tasks/state-{index}.md", f"{index}\n", f"flow state {index}"
+        starting_branch = self._git("branch", "--show-current")
+        base_timestamp = datetime.now(timezone.utc) - timedelta(minutes=5)
+        eligible_head = self._git("rev-parse", "HEAD")
+        self._write_receipt(eligible_head, timestamp=base_timestamp.isoformat())
+        self._git("checkout", "-qb", "ineligible-receipts", starting_branch)
+        for index in range(8):
+            receipt_head = self._commit(
+                f".flow/tasks/ineligible-{index}.md",
+                f"state {index}\n",
+                f"ineligible receipt {index}",
             )
-            if index == 0:
-                oldest_head = commit
             self._write_receipt(
-                commit,
-                command=COMMAND if index == 0 else "mismatched command",
-                timestamp=(base_timestamp + timedelta(seconds=index)).isoformat(),
+                receipt_head,
+                timestamp=(base_timestamp + timedelta(seconds=index + 1)).isoformat(),
             )
+        self._git("checkout", "-q", starting_branch)
         self._commit(".flow/tasks/final.md", "final\n", "final flow state")
         result = self._check()
         self.assertEqual(result.returncode, 1, result.stderr or result.stdout)
-        self.assertNotIn(oldest_head[:8], result.stdout)
+        self.assertNotIn(eligible_head[:8], result.stdout)
 
     def test_walk_tries_next_candidate_after_command_fingerprint_mismatch(self) -> None:
         older_head = self._git("rev-parse", "HEAD")
