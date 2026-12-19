@@ -593,20 +593,24 @@ class GateReceiptAncestorWalkTestCase(GateReceiptHarness):
         starting_branch = self._git("branch", "--show-current")
         base_timestamp = datetime.now(timezone.utc) - timedelta(minutes=5)
         eligible_head = self._git("rev-parse", "HEAD")
-        self._write_receipt(eligible_head, timestamp=base_timestamp.isoformat())
         self._git("checkout", "-qb", "ineligible-receipts", starting_branch)
+        ineligible_heads = []
         for index in range(8):
             receipt_head = self._commit(
                 f".flow/tasks/ineligible-{index}.md",
                 f"state {index}\n",
                 f"ineligible receipt {index}",
             )
+            ineligible_heads.append(receipt_head)
+        self._git("checkout", "-q", starting_branch)
+        self._commit(".flow/tasks/final.md", "final\n", "final flow state")
+        self._write_receipt(eligible_head, timestamp=base_timestamp.isoformat())
+        for index, receipt_head in enumerate(ineligible_heads):
             self._write_receipt(
                 receipt_head,
                 timestamp=(base_timestamp + timedelta(seconds=index + 1)).isoformat(),
             )
-        self._git("checkout", "-q", starting_branch)
-        self._commit(".flow/tasks/final.md", "final\n", "final flow state")
+        self.assertEqual(len(list(self._receipt_dir().glob(f"*-{GATE_ID}.json"))), 9)
         result = self._check()
         self.assertEqual(result.returncode, 1, result.stderr or result.stdout)
         self.assertNotIn(eligible_head[:8], result.stdout)
