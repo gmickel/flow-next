@@ -53187,9 +53187,10 @@ def cmd_gate_check(args: argparse.Namespace) -> None:
         )
         _gate_exit_check(args, exact_valid, exact_reason, sha8)
 
-    # Exact HEAD receipt missing: rank every parseable candidate deterministically
+    # Exact HEAD receipt missing: rank parseable receipts for this gate and command
     # before performing the bounded (at most eight) git-heavy candidate checks.
     candidates: list[tuple[Path, dict[str, Any], datetime]] = []
+    command_sha256 = None
     try:
         candidate_paths = receipt_path.parent.glob(f"*-{args.gate_id}.json")
         for candidate_path in candidate_paths:
@@ -53201,6 +53202,13 @@ def cmd_gate_check(args: argparse.Namespace) -> None:
             # the authoritative identity; anything else is another gate's
             # receipt and is skipped.
             if candidate.get("gate_id") != args.gate_id:
+                continue
+            if command_sha256 is None:
+                try:
+                    command_sha256 = _gate_command_sha256(args.command)
+                except UnicodeEncodeError:
+                    break
+            if candidate.get("command_sha256") != command_sha256:
                 continue
             timestamp, timestamp_error = _gate_receipt_timestamp(candidate)
             if timestamp_error or timestamp is None:
