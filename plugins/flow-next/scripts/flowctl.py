@@ -7643,7 +7643,7 @@ BACKEND_REGISTRY: dict[str, dict[str, Any]] = {
         # consults ``cursor-agent --list-models`` on failure and dispatches the
         # best ``list ∩ ranking`` entry. Model strings are verbatim from
         # ``cursor-agent --list-models`` (2026.11.19-f005e9d, listed
-        # 2026-11-20); keep synced. That list has no GPT-6.x model, so GPT-5.6
+        # 2026-11-20); keep synced. That list had no GPT-6.x model, so GPT-5.6
         # Sol stays the top family, at medium per the reviewer study; it no
         # longer lists gpt-5.6-terra, claude-opus-4-7 or gpt-5.4. The probing
         # account has third-party models off, so it refused every OpenAI and
@@ -7658,7 +7658,8 @@ BACKEND_REGISTRY: dict[str, dict[str, Any]] = {
             "gpt-5.6-sol-max",
             "gpt-5.6-sol-low",
             "gpt-5.6-luna-high",
-            "claude-opus-5-5-high",  # listed 2026-11-20; high matches the claude backend's default effort
+            "claude-opus-5-6-high",  # listed 2026-12-21 (2026.12.04-3564be9); high matches the claude backend's default effort
+            "claude-opus-5-5-high",  # listed 2026-11-20
             "claude-opus-5-thinking-high",  # probed live 2026-07-24 (launch-day slug)
             "claude-opus-4-8-thinking-high",
             "gpt-5.5-high",
@@ -7683,11 +7684,14 @@ BACKEND_REGISTRY: dict[str, dict[str, Any]] = {
         # a bad model, so exit codes are never the signal). Ids probed
         # 2026-09-05 on Claude Code 2.1.260; the 5.5 ids probed 2026-09-29 on
         # 2.1.284 (older CLIs tag them unrecognized, so the ladder steps past);
-        # claude-haiku-5-5 probed 2026-10-07 on 2.1.293.
+        # claude-haiku-5-5 probed 2026-10-07 on 2.1.293; the 5.6 ids probed
+        # 2026-12-21 on 2.1.354.
         # The CLI has no ``--list-models``.
         "models": [
+            "claude-opus-5-6",
             "claude-opus-5-5",
             "claude-opus-5",
+            "claude-sonnet-5-6",
             "claude-sonnet-5-5",
             "claude-sonnet-5",
             "claude-haiku-5-5",
@@ -7695,7 +7699,7 @@ BACKEND_REGISTRY: dict[str, dict[str, Any]] = {
         ],
         # The CLI's own ``--effort`` set (2.1.260).
         "efforts": {"low", "medium", "high", "xhigh", "max"},
-        "default_model": "claude-opus-5-5",  # == models[0] (fn-76 invariant)
+        "default_model": "claude-opus-5-6",  # == models[0] (fn-76 invariant)
         "default_effort": "high",
         # The most expensive Claude tier; claude-fable-5-2 served by Claude
         # Code (observed 2026-11-18).
@@ -9000,7 +9004,7 @@ def run_claude_exec(
         floor_model=None,
         version_fn=get_claude_version,
         resolution_out=resolution_out,
-        max_steps=2,
+        max_steps=4,  # past three Opus rungs, so an account without Opus reaches Sonnet
     )
 
 

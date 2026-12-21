@@ -254,7 +254,7 @@ class TestPinnedOnlyModels(unittest.TestCase):
         rows = (
             ("codex", ("gpt-6.2-sol", "medium")),
             ("copilot", ("gpt-6.2-sol", "medium")),
-            ("claude", ("claude-opus-5-5", "high")),
+            ("claude", ("claude-opus-5-6", "high")),
         )
         for raw, (model, effort) in rows:
             with self.subTest(spec=raw):

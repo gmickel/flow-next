@@ -4,6 +4,19 @@ All notable changes to the flow-next.
 
 Flow-Next changed shape with 5.0.0. One command, `/flow-next:flow`, reads whatever you have and picks the route, and `flow --auto` runs the same route unattended. If you are arriving from 4.x, start with [the 5.0.0 entry](#flow-next-500---2026-09-12) and [the flow skill](plugins/flow-next/skills/flow-next-flow/SKILL.md) before reading the items below.
 
+## [flow-next 9.21.0] - 2026-12-21
+
+Claude reviews run on Claude Opus 5.6, and a Claude Code install that does not serve it yet falls back to Opus 5.5 without any setup.
+
+**What changes when you upgrade.** A bare `claude` reviewer moves from Opus 5.5 to Opus 5.6 at the next review, still at high effort. Opus 5.6 requires 30-day data retention unless your organization is eligible to use it with zero data retention. If yours does not meet that, or you want to stay on 5.5, run `flowctl config set review.backend claude:claude-opus-5-5:high`: a retention error stops the review instead of stepping to the next model.
+
+### Changed
+
+- **A bare `claude` reviewer runs Opus 5.6 at high effort.** The fallback order is now Opus 5.6, Opus 5.5, Opus 5, Sonnet 5.6, Sonnet 5.5, Sonnet 5, Haiku 5.5, Haiku 4.5. Both 5.6 ids ran on Claude Code 2.1.354. The fallback takes up to four steps instead of two, so an account without Opus still reaches Sonnet. A review setting that names a model runs that model as before.
+- **A bare `cursor` reviewer can fall back to Opus 5.6.** `claude-opus-5-6-high` joins the fallback ahead of Opus 5.5. The default stays GPT-5.6 Sol at medium effort.
+
+The scouts follow Claude Code's `sonnet` alias, which resolves to Sonnet 5.6 on Claude Code 2.1.354, so they need no change. The `copilot` list is unchanged because GitHub's supported-models page does not list either 5.6 model.
+
 ## [flow-next 9.20.3] - 2026-12-12
 
 ### Fixed
