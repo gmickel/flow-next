@@ -129,7 +129,7 @@ Bundled agents carry a model field grouped by task shape - the family alias in e
 | `opus` | quality-auditor | bug and gap detection, where a miss is invisible |
 | `inherit` | worker, pr-comment-resolver | implementation follows the session model |
 
-Scouts pin `sonnet` rather than `inherit` so a session on a pricier model (planning on Fable, say) does not run every scout fan-out on that model too. The `sonnet` alias follows the current Sonnet release: Sonnet 5.5 scores close to Opus 5.5 on coding and knowledge-work benchmarks at lower cost and latency, so it replaced the interim Opus pin. The alias resolves to Sonnet 5.5 from Claude Code 2.1.284; an older Claude Code resolves it to Sonnet 5. A routing block's `fast scout` / `thinking scout` lines still move scouts to another model.
+Scouts pin `sonnet` rather than `inherit` so a session on a pricier model (planning on Fable, say) does not run every scout fan-out on that model too. The `sonnet` alias follows the current Sonnet release: Sonnet 5.5 scored close to Opus 5.5 on coding and knowledge-work benchmarks at lower cost and latency, so it replaced the interim Opus pin. The alias resolves to Sonnet 5.6 on Claude Code 2.1.354 (observed 2026-12-21); an older Claude Code resolves it to an earlier Sonnet. A routing block's `fast scout` / `thinking scout` lines still move scouts to another model.
 
 The Codex install maps these groups to that host's own tiers when its agent files are generated; the generation-time environment overrides them. The worker keeps `inherit` on both platforms (your session model rules); an OPT-IN sync-time pin lets Codex-host work threads ride a cheaper tier. Details: [`platforms.md`](platforms.md).
 
