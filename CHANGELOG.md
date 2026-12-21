@@ -12,7 +12,7 @@ Claude reviews run on Claude Opus 5.6, and a Claude Code install that does not s
 
 ### Changed
 
-- **A bare `claude` reviewer runs Opus 5.6 at high effort.** The fallback order is now Opus 5.6, Opus 5.5, Opus 5, Sonnet 5.6, Sonnet 5.5, Sonnet 5, Haiku 5.5, Haiku 4.5. Both 5.6 ids ran on Claude Code 2.1.354. A review setting that names a model runs that model as before.
+- **A bare `claude` reviewer runs Opus 5.6 at high effort.** The fallback order is now Opus 5.6, Opus 5.5, Opus 5, Sonnet 5.6, Sonnet 5.5, Sonnet 5, Haiku 5.5, Haiku 4.5. Both 5.6 ids ran on Claude Code 2.1.354. The fallback takes up to four steps instead of two, so an account without Opus still reaches Sonnet. A review setting that names a model runs that model as before.
 - **A bare `cursor` reviewer can fall back to Opus 5.6.** `claude-opus-5-6-high` joins the fallback ahead of Opus 5.5. The default stays GPT-5.6 Sol at medium effort.
 
 The scouts follow Claude Code's `sonnet` alias, which resolves to Sonnet 5.6 on Claude Code 2.1.354, so they need no change. The `copilot` list is unchanged because GitHub's supported-models page does not list either 5.6 model.

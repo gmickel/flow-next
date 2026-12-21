@@ -97,7 +97,7 @@ CURSOR_OK_STREAM = '{"type":"result","is_error":false,"result":"ok","session_id"
 # EXITS 0; the signature is the JSON payload (``is_error`` + ``api_error_status``
 # 404 + the selected-model text) and/or the stderr tag. Exit code is never the
 # signal, so every claude fixture below returns rc 0.
-CLAUDE_TOP, CLAUDE_SECOND, CLAUDE_THIRD = BACKEND_REGISTRY["claude"]["models"][:3]
+CLAUDE_TOP, CLAUDE_SECOND = BACKEND_REGISTRY["claude"]["models"][:2]
 CLAUDE_OK_STREAM = (
     '{"type":"result","subtype":"success","is_error":false,'
     '"result":"<verdict>SHIP</verdict>","session_id":"claude-s1"}'
@@ -689,7 +689,20 @@ class TestClaudeLadder(unittest.TestCase):
                 output=out, stderr=err, exit_code=rc,
             )
 
-    def test_max_two_steps_then_floor_omits_model_and_effort(self) -> None:
+    def test_account_without_opus_still_reaches_sonnet(self) -> None:
+        # Either Sonnet may be the newest one an install serves.
+        for served in ("claude-sonnet-5-6", "claude-sonnet-5-5"):
+            with self.subTest(served=served):
+                res: dict = {}
+
+                def result(model, _served=served):
+                    return (CLAUDE_OK_STREAM if model == _served else CLAUDE_UNAVAILABLE_JSON, "", 0)
+
+                with _repo() as root:
+                    _, _, rc, _ = self._run(root, result, res=res)
+                self.assertEqual((rc, res["model"]), (0, served))
+
+    def test_max_four_steps_then_floor_omits_model_and_effort(self) -> None:
         calls: list = []
         res: dict = {}
 
@@ -702,10 +715,10 @@ class TestClaudeLadder(unittest.TestCase):
         dispatched = [c for c in calls if "-p" in c]
         self.assertEqual(
             [_model_of(c) for c in dispatched],
-            [CLAUDE_TOP, CLAUDE_SECOND, CLAUDE_THIRD, None],
+            [*BACKEND_REGISTRY["claude"]["models"][:5], None],
         )
         # Every non-floor rung carried the resolved effort; the floor neither.
-        for argv in dispatched[:3]:
+        for argv in dispatched[:5]:
             self.assertIn("--effort", argv)
         floor_argv = dispatched[-1]
         self.assertNotIn("--model", floor_argv)
@@ -1293,11 +1306,12 @@ class TestFallbackCacheExecutionStatus(unittest.TestCase):
         "cursor": BACKEND_REGISTRY["cursor"]["models"][1],
         "claude": CLAUDE_SECOND,
     }
-    _THIRD = {
-        "codex": CODEX_THIRD,
-        "copilot": BACKEND_REGISTRY["copilot"]["models"][2],
-        "cursor": BACKEND_REGISTRY["cursor"]["models"][2],
-        "claude": CLAUDE_THIRD,
+    # The rungs between the second one and the floor.
+    _REST = {
+        "codex": (CODEX_THIRD,),
+        "copilot": tuple(BACKEND_REGISTRY["copilot"]["models"][2:3]),
+        "cursor": tuple(BACKEND_REGISTRY["cursor"]["models"][2:3]),
+        "claude": tuple(BACKEND_REGISTRY["claude"]["models"][2:5]),
     }
     _FLOOR = {"codex": None, "copilot": "auto", "cursor": "auto", "claude": None}
 
@@ -1433,9 +1447,9 @@ class TestFallbackCacheExecutionStatus(unittest.TestCase):
     def test_failed_floor_is_not_cached_or_warned_and_top_is_rechecked(self) -> None:
         for backend in self._BACKENDS:
             with self.subTest(backend=backend), _repo() as root:
-                top, second, third, floor = (
+                top, second, rest, floor = (
                     self._TOP[backend], self._SECOND[backend],
-                    self._THIRD[backend], self._FLOOR[backend],
+                    self._REST[backend], self._FLOOR[backend],
                 )
 
                 floor_failures = [
@@ -1455,13 +1469,13 @@ class TestFallbackCacheExecutionStatus(unittest.TestCase):
                             backend=backend,
                             top=top,
                             second=second,
-                            third=third,
+                            rest=rest,
                             floor_failure=floor_failure,
                         ):
                             if backend == "cursor":
                                 if model in (top, second):
                                     return self._unavailable(backend)
-                            elif model in (top, second, third):
+                            elif model in (top, second, *rest):
                                 return self._unavailable(backend)
                             return floor_failure
 
@@ -1470,7 +1484,7 @@ class TestFallbackCacheExecutionStatus(unittest.TestCase):
                             list_models=self._cursor_models(backend),
                         )
                         self.assertEqual(rc, 1 if backend == "claude" else 7)
-                        expected = [top, second, floor] if backend == "cursor" else [top, second, third, floor]
+                        expected = [top, second, floor] if backend == "cursor" else [top, second, *rest, floor]
                         self.assertEqual(self._dispatches(backend, calls), expected)
                         self.assertEqual(self._cached_models(root), {})
                         self.assertNotIn("Cached temporarily", diagnostics.getvalue())
@@ -1492,9 +1506,9 @@ class TestFallbackCacheExecutionStatus(unittest.TestCase):
     def test_successful_floor_remains_cached_for_any_backend(self) -> None:
         for backend in self._BACKENDS:
             with self.subTest(backend=backend), _repo() as root:
-                top, second, third, floor = (
+                top, second, rest, floor = (
                     self._TOP[backend], self._SECOND[backend],
-                    self._THIRD[backend], self._FLOOR[backend],
+                    self._REST[backend], self._FLOOR[backend],
                 )
 
                 def result(
@@ -1502,12 +1516,12 @@ class TestFallbackCacheExecutionStatus(unittest.TestCase):
                     backend=backend,
                     top=top,
                     second=second,
-                    third=third,
+                    rest=rest,
                     floor=floor,
                 ):
                     if backend == "cursor":
                         return self._unavailable(backend) if model != floor else self._success(backend)
-                    return self._unavailable(backend) if model in (top, second, third) else self._success(backend)
+                    return self._unavailable(backend) if model in (top, second, *rest) else self._success(backend)
 
                 calls: list = []
                 diagnostics = io.StringIO()
@@ -1515,7 +1529,7 @@ class TestFallbackCacheExecutionStatus(unittest.TestCase):
                     backend, root, result, calls, diagnostics,
                     list_models=self._cursor_models(backend),
                 )
-                expected = [top, second, floor] if backend == "cursor" else [top, second, third, floor]
+                expected = [top, second, floor] if backend == "cursor" else [top, second, *rest, floor]
                 self.assertEqual(rc, 0)
                 self.assertEqual(self._dispatches(backend, calls), expected)
                 self.assertEqual(list(self._cached_models(root).values()), [flowctl._MODEL_CACHE_FLOOR])
@@ -1566,9 +1580,9 @@ class TestFallbackCacheExecutionStatus(unittest.TestCase):
     def test_failed_cached_floor_is_invalidated_without_same_call_retry(self) -> None:
         for backend in self._BACKENDS:
             with self.subTest(backend=backend), _repo() as root:
-                top, second, third, floor = (
+                top, second, rest, floor = (
                     self._TOP[backend], self._SECOND[backend],
-                    self._THIRD[backend], self._FLOOR[backend],
+                    self._REST[backend], self._FLOOR[backend],
                 )
 
                 def successful_fallback(
@@ -1576,12 +1590,12 @@ class TestFallbackCacheExecutionStatus(unittest.TestCase):
                     backend=backend,
                     top=top,
                     second=second,
-                    third=third,
+                    rest=rest,
                     floor=floor,
                 ):
                     if backend == "cursor":
                         return self._unavailable(backend) if model != floor else self._success(backend)
-                    return self._unavailable(backend) if model in (top, second, third) else self._success(backend)
+                    return self._unavailable(backend) if model in (top, second, *rest) else self._success(backend)
 
                 self._run(
                     backend, root, successful_fallback, [], io.StringIO(),

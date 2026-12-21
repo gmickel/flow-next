@@ -9004,7 +9004,7 @@ def run_claude_exec(
         floor_model=None,
         version_fn=get_claude_version,
         resolution_out=resolution_out,
-        max_steps=2,
+        max_steps=4,  # past three Opus rungs, so an account without Opus reaches Sonnet
     )
 
 
