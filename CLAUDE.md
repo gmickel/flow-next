@@ -29,9 +29,9 @@ For a Claude-family writer, the maintainer's preferred tiers are:
 
 ```text
 reviewer: gpt-6.2-sol at medium
-implementer: opus-5.5
-fast scout: opus-5.5
-thinking scout: opus-5.5
+implementer: opus-5.6
+fast scout: opus-5.6
+thinking scout: opus-5.6
 ```
 
 Reviews focus on overengineering, slop and YAGNI, and on whether a change to a skill's
