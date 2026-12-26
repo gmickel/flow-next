@@ -62,7 +62,8 @@ def _idea_write_refusal(key: str, requested: Optional[str] = None) -> TrackerErr
         ErrorClass.CAPABILITY,
         f"{named} is an idea in a discovery project (tracker.perTracker."
         "ideaProjectKeys); flow-next never writes to an idea except its "
-        f"delivery link (flowctl tracker idea link). Read {idea_reference()} "
+        "delivery link (`edge tracker idea link <idea> <parent-key>`). "
+        f"Read {idea_reference()} "
         "for the idea-intake steps",
         subtype="idea_read_only",
         details={"capability": "idea_read_only", "reference": idea_reference()})

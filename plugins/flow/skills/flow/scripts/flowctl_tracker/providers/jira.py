@@ -83,7 +83,7 @@ def _project_inputs(config: dict) -> Union[tuple, TrackerError]:
     if not base or not key:
         return TrackerError(ErrorClass.UNRESOLVED,
                             "tracker.perTracker.baseUrl/projectKey are not set; "
-                            "run the discovery ceremony first", subtype="destination")
+                            "set them in .flow/config.json", subtype="destination")
     return base, str(key)
 
 

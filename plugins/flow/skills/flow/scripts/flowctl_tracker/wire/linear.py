@@ -626,9 +626,8 @@ def list_open(config: dict, execute: Execute, *, any_lane: bool = False,
             "linear list-open needs tracker.readyState (the workflow-state name "
             "of the ready lane) and it is unset, so there is no lane to "
             "enumerate; this is a refusal, not an empty board. To enumerate, "
-            "set it with `flowctl config set tracker.readyState \"<state name>\"` "
-            "or answer the readiness question during tracker setup; leaving it "
-            "unset is a valid configuration.",
+            "set it to that state name in .flow/config.json; leaving it unset "
+            "is a valid configuration.",
             subtype="ready_state",
             details={"key": "tracker.readyState"})
     dest = _destination(config)

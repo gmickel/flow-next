@@ -510,7 +510,7 @@ class ListOpen(unittest.TestCase):
                 self.assertEqual(out.details, {"key": "tracker.readyState"})
                 # Names WHAT is unresolved and HOW to resolve it...
                 self.assertIn("tracker.readyState", out.message)
-                self.assertIn("flowctl config set tracker.readyState", out.message)
+                self.assertIn(".flow/config.json", out.message)
                 # ...without telling the user to arm the projection.
                 self.assertIn("valid configuration", out.message)
                 self.assertEqual(ex.calls, [])

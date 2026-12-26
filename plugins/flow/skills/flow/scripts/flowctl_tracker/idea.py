@@ -101,8 +101,7 @@ def _check(config: dict, ref: Any) -> Any:
         return TrackerError(
             ErrorClass.UNRESOLVED,
             "no idea source configured; set tracker.perTracker.ideaProjectKeys "
-            "to the discovery project keys, e.g. "
-            "flowctl config set tracker.perTracker.ideaProjectKeys '[\"IDEAS\"]'",
+            "in .flow/config.json to the discovery project keys, e.g. [\"IDEAS\"]",
             subtype="idea_source", details={"key": "tracker.perTracker.ideaProjectKeys"})
     if not isinstance(keys, list) or not all(isinstance(k, str) and k for k in keys):
         return TrackerError(
@@ -344,7 +343,7 @@ def _parent_level(config: dict, execute) -> Any:
     if not project_key or not type_id:
         return TrackerError(ErrorClass.UNRESOLVED,
                             "jira destination missing projectKey/issueTypeId; "
-                            "run flowctl tracker resolve",
+                            "run `edge tracker resolve`",
                             subtype="destination")
     raw = _jira(execute, "idea-project", "GET",
                 f"{base}/rest/api/2/project/{quote(project_key, safe='')}",
@@ -399,7 +398,7 @@ def _post_link(config: dict, execute, *, type_id: str, parent_key: str,
 
 
 def _retry(idea_key: str, parent_key: str) -> str:
-    return f"flowctl tracker idea link {idea_key} {parent_key}"
+    return f"edge tracker idea link {idea_key} {parent_key}"
 
 
 def link(config: dict, ref: Any, parent_key: Any, execute) -> Any:

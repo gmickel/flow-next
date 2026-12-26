@@ -244,7 +244,7 @@ def create_jira(config: dict, execute: Execute, *, title: str, body: str,
                 f"issue type {issue_type_id}'s create screen has no Labels field, so the "
                 "parent cannot carry the label a rerun finds it by; nothing was "
                 "created. Add Labels to that screen, or create the parent yourself "
-                "and link it with `flowctl tracker idea link <idea> <parent-key>`",
+                "and link it with `edge tracker idea link <idea> <parent-key>`",
                 subtype="labels", details={"capability": "labels"})
         fields["labels"] = labels
     raw = _jira(execute, "lifecycle-create", "POST",

@@ -4,6 +4,14 @@ All notable changes to the flow-next.
 
 Flow-Next changed shape with 5.0.0. One command, `/flow-next:flow`, reads whatever you have and picks the route, and `flow --auto` runs the same route unattended. If you are arriving from 4.x, start with [the 5.0.0 entry](#flow-next-500---2026-09-12) and [the flow skill](plugins/flow-next/skills/flow-next-flow/SKILL.md) before reading the items below.
 
+## [flow 1.0.3] - 2026-12-26
+
+Flow-Next One only; Classic is unchanged.
+
+### Fixed
+
+- **Tracker errors in Flow-Next One name steps that exist there.** Several messages told you to run `flowctl`, which One does not ship. When Linear could not be reached while a new issue was being linked, `edge tracker status` and `edge tracker relate` then sent you to a `sync` command One does not have. They now name the way out: run the same `edge tracker persist-external` command again, or, on another tracker, put the issue's id in the spec. The other messages name the matching `edge tracker` command, or the setting to edit in `.flow/config.json`. Error classes and exit codes are unchanged.
+
 ## [flow-next 9.21.0] - 2026-12-21
 
 Claude reviews run on Claude Opus 5.6, and a Claude Code install that does not serve it yet falls back to Opus 5.5 without any setup.
