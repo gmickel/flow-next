@@ -6,6 +6,7 @@ Fake transport = the injected executor seam from fn-139.2 / test_tracker_wire.
 from __future__ import annotations
 
 import json
+import re
 import sys
 import tempfile
 import unittest
@@ -242,6 +243,34 @@ class PersistExternal(unittest.TestCase):
             self.assertEqual(degraded.get("identifier"), "WOR-17")
             self.assertEqual(degraded.get("url"),
                              "https://linear.app/x/issue/WOR-17")
+
+    def test_identifier_only_message_names_the_command_that_links(self) -> None:
+        import edge  # noqa: PLC0415
+        for cls in (ErrorClass.TRANSPORT, ErrorClass.RATE_LIMITED):
+            with self.subTest(cls=cls), tempfile.TemporaryDirectory() as tmp:
+                flow = Path(tmp) / ".flow"
+                path = _write_flow(flow, ln_cfg())
+                L.persist_external(
+                    flow, "fn-1-demo", identifier="WOR-17", source="mcp",
+                    execute=fake_execute({
+                        "lifecycle-resolve-uuid": TrackerError(cls, "unreachable")}))
+                refused = L.require_durable(_saved_tracker(path))
+                self.assertEqual(refused.subtype, "identifier_only")
+
+                command = re.search(r"`edge ([^`]+)`", refused.message)
+                self.assertIsNotNone(command, refused.message)
+                args = edge.build_parser().parse_args(
+                    command.group(1).replace("<spec-id>", "fn-1-demo")
+                    .replace("<KEY>", "WOR-17").split())
+                payload, code = L.run(
+                    flow, args.lifecycle_verb, spec_id=args.spec_id,
+                    identifier=args.identifier, source=args.source,
+                    execute=fake_execute({"lifecycle-resolve-uuid": ok({
+                        "data": {"issue": {"id": LN_UUID, "identifier": "WOR-17",
+                                           "url": "https://linear.app/x/issue/WOR-17"}},
+                    })}))
+                self.assertEqual(code, 0, payload)
+                self.assertEqual(L.require_durable(_saved_tracker(path)), LN_UUID)
 
     def test_non_mcp_source_is_invalid_input(self) -> None:
         with tempfile.TemporaryDirectory() as tmp:
