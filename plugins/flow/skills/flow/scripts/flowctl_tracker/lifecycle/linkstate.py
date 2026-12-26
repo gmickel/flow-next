@@ -31,8 +31,10 @@ def require_durable(tracker_block: Any) -> Union[str, TrackerError]:
         return TrackerError(
             ErrorClass.UNRESOLVED,
             "tracker linkState is identifier_only (display identifier present, "
-            "durable id missing); run `flowctl tracker sync <spec-id> "
-            "--op reconcile` to complete the UUID",
+            "durable id missing); on Linear, run `edge tracker persist-external "
+            "<spec-id> --identifier <KEY> --source mcp` with the identifier "
+            "already recorded to complete the link; on other trackers, set "
+            "tracker.id in the spec's frontmatter to the issue's durable id",
             subtype="identifier_only",
         )
     return TrackerError(

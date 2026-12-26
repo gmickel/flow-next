@@ -138,7 +138,7 @@ def _assignment_to_data(assignment: Assignment) -> Union[dict, TrackerError]:
         return TrackerError(
             ErrorClass.CONFLICT,
             f"slot {assignment.conflict['normalized']!r} is ambiguous; pick one "
-            "with `flowctl tracker resolve --select <slot>=<id>`",
+            "with `edge tracker resolve --select <slot>=<id>`",
             subtype="ambiguous_slot", details=assignment.conflict)
     if assignment.missing_required:
         slot = assignment.missing_required[0]

@@ -119,8 +119,8 @@ def resolve_destination(config: dict, execute: Callable) -> Union[dict, TrackerE
     team_id = _team_id(config)
     if not team_id:
         return TrackerError(ErrorClass.UNRESOLVED,
-                            "tracker.perTracker.teamId is not set; run the "
-                            "discovery ceremony first", subtype="destination")
+                            "tracker.perTracker.teamId is not set; set it in "
+                            ".flow/config.json", subtype="destination")
     data = _gql(execute, "resolve-destination", _TEAM_QUERY, {"teamId": team_id})
     if isinstance(data, TrackerError):
         return data

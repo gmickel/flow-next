@@ -379,7 +379,7 @@ def plan_transition(trigger: Trigger, *, attempt: int = 1,
         # A consuming verb NEVER resolves implicitly mid-operation and NEVER
         # invents a false capability `false`. Backfill is `resolve`'s job (R9).
         return Action(kind="fail", error_class=ErrorClass.UNRESOLVED,
-                      note="run `flowctl tracker resolve` to backfill")
+                      note="run `edge tracker resolve` to backfill")
     if trigger is Trigger.ABSENT_FIELD:
         return Action(kind="resolve_scope", scope=scope, retry_operation=True)
     if trigger is Trigger.STALE_ID:

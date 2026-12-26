@@ -127,7 +127,7 @@ def destination(config: dict) -> Union[dict, TrackerError]:
     dest = dict_(dict_(dict_(config.get("tracker")).get("resolved")).get("destination"))
     if not dest:
         return TrackerError(ErrorClass.UNRESOLVED,
-                            "no resolved destination; run `flowctl tracker resolve` first",
+                            "no resolved destination; run `edge tracker resolve` first",
                             subtype="destination")
     return dest
 

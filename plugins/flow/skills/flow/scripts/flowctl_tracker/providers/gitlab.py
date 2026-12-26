@@ -71,8 +71,8 @@ def resolve_destination(config: dict, execute: Callable) -> Union[dict, TrackerE
     path = per.get("project")
     if not path:
         return TrackerError(ErrorClass.UNRESOLVED,
-                            "tracker.perTracker.project is not set; run the "
-                            "discovery ceremony first", subtype="destination")
+                            "tracker.perTracker.project is not set; set it in "
+                            ".flow/config.json", subtype="destination")
     result = execute(Request(
         provider="gitlab", op="resolve-destination", method="GET",
         **_glab(config, f"projects/{quote(str(path), safe='')}"),
