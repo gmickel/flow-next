@@ -14,7 +14,7 @@ Record one line wherever the `Flow-Review:` lines go, `Flow-Proof: <proven commi
 
 Do everything `pr.md` asks for before opening one, including filing the spec, and check the resulting commit: that commit is the one delivered. Open no PR. The hand-back carries what the PR body would have held: why, what needs the person, what changed with its evidence, and the review and proof lines.
 
-- **On a branch:** push the branch when the repository has a remote, then stop. Its head is the checked commit.
+- **On a branch:** push the branch when the repository has a remote, then stop. Its head is the checked commit. This holds whenever work stops on a branch, also when landing lacked consent or was refused.
 - **On the default branch:** land only on current consent that names it, from this session or invocation; a convention chooses this ending but never authorises it, so without consent stop on the branch and say it is ready. Fetch first. The checked commit must already contain the default branch's latest remote head; push that commit as a fast-forward and confirm the remote default branch now holds it. When the default branch has moved, bring the branch up to date, check the new commit again the same way, and try once more; when it has moved again, stop. Never force a push, and when the remote refuses direct pushes, stop on the branch and say so; do not open a PR instead. With no remote, the local default branch is the target: the same consent and checks apply, and it is fast-forwarded. Leave uncommitted changes you did not make exactly as they are. Then run `land.md`'s after-merge steps.
 
 ## Unattended
