@@ -19,7 +19,7 @@
     },
     {
       "name": "flow",
-      "version": "1.0.3",
+      "version": "1.1.0",
       "source": {
         "source": "local",
         "path": "./plugins/flow"

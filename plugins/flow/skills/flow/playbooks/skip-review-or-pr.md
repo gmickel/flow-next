@@ -8,7 +8,7 @@ Run `prove-live.md` on the committed change and drive every criterion a user can
 
 Proof counts only when it passed on the exact commit being delivered. When the app cannot start, sign-in is missing, or a criterion could not be driven, it is inconclusive: run the review instead, and say so. A criterion with nothing to observe is covered by its tests, named as such.
 
-Record one line wherever the `Flow-Review:` lines go, `Flow-Proof: <proven commit, 40 hex> <PASS|FAIL|INCONCLUSIVE>`, beside `Flow-Review: <same commit> UNREVIEWED` when no review ran.
+Record the `Flow-Proof:` line from `prove-live.md`, beside `Flow-Review: <same commit> UNREVIEWED` when no review ran.
 
 ## Ending without a PR
 

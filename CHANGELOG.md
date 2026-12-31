@@ -4,6 +4,26 @@ All notable changes to the flow-next.
 
 Flow-Next changed shape with 5.0.0. One command, `/flow-next:flow`, reads whatever you have and picks the route, and `flow --auto` runs the same route unattended. If you are arriving from 4.x, start with [the 5.0.0 entry](#flow-next-500---2026-09-12) and [the flow skill](plugins/flow-next/skills/flow-next-flow/SKILL.md) before reading the items below.
 
+## [flow 1.1.0] - 2026-12-31
+
+You can now tell Flow-Next One how you want to work: skip the second model's review, skip the pull request, or both. Say it in a request, or put one line in `CLAUDE.md` or `AGENTS.md` for the whole team. If you say nothing, One reviews your features and opens a pull request as before.
+
+With "live proof is enough", One runs your app, tries every requirement and hands over the commit it tested. In our test on a small shop app this took about half the time. It also sees less: live proof and review both caught all 18 planted bugs, but review found 17 to 25 other real problems and live proof 5.
+
+Flow-Next One only; Classic is unchanged.
+
+### Added
+
+- **Live proof in place of review.** Changes to stored data, concurrency, security or migrations are still reviewed, and so is any change One could not prove because the app would not start.
+- **Work that ends on a branch or on `main`, without a pull request.** One lands on `main` only when you ask for it in that request or session; a line in a file is not enough. It lands exactly the commit it checked, never forces a push, and brings the branch up to date and checks again when someone else got there first. If the remote refuses, the finished work stays on a pushed branch. Without a remote, the same rules apply to your local `main`.
+- **Unattended runs report work that has no pull request.** The last line names the branch or merged commit, the commit that was verified, and whether by live proof, review or both.
+- **Screenshots in the pull request.** Where the `gh` or `glab` on your machine can attach files, One's screenshots appear beside the claim they support instead of being described or committed. One checks them for credentials and personal data first.
+
+### Changed
+
+- **Live proof names the commit it ran on,** in a `Flow-Proof:` line beside the review lines. Before a merge, One tells you about commits added after the proof.
+- **Telling One about a mistake agents keep making** now also gets the existing copies of that mistake fixed, and a new check is tried on a real past case before you keep it.
+
 ## [flow 1.0.3] - 2026-12-26
 
 Flow-Next One only; Classic is unchanged.
