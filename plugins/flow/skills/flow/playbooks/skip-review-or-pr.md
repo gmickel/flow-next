@@ -6,7 +6,7 @@ Read this when the request or the team's convention asks for live proof in place
 
 Run `prove-live.md` on the committed change and drive every criterion a user can observe. A failure is fixed, committed and proven again. Proof that passes replaces the review, also for a multi-file feature. A change that touches persisted or shared state, concurrency, security, data layout or migrations is still reviewed, unless the person waives review for this change in this session or invocation; a convention cannot waive it.
 
-Proof counts only when it passed on the exact commit being delivered, so make every other commit first, filing the spec included. When the app cannot start, sign-in is missing, or a criterion could not be driven, it is inconclusive: run the review instead, and say so. A criterion with nothing to observe is covered by its tests, named as such.
+Proof counts only when it passed on the exact commit being delivered, so make every other commit first, filing the spec included. When the app cannot start, sign-in is missing, or a criterion could not be driven, it is inconclusive: run the review instead, even for a change `review.md` would leave unreviewed, and say so. A criterion with nothing to observe is covered by its tests, named as such.
 
 Record the `Flow-Proof:` line from `prove-live.md`, beside `Flow-Review: <same commit> UNREVIEWED` when no review ran.
 
