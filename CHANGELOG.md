@@ -16,7 +16,7 @@ Flow-Next One only; Classic is unchanged.
 
 - **Live proof in place of review.** Changes to stored data, concurrency, security or migrations are still reviewed, and so is any change One could not prove because the app would not start.
 - **Work that ends on a branch or on `main`, without a pull request.** One lands on `main` only when you ask for it in that request or session; a line in a file is not enough. It lands exactly the commit it checked, never forces a push, and brings the branch up to date and checks again when someone else got there first. If the remote refuses, the finished work stays on a pushed branch. Without a remote, the same rules apply to your local `main`.
-- **Unattended runs report work that has no pull request.** The last line names the branch or merged commit, the commit that was verified, and whether by live proof, review or both.
+- **Unattended runs report work that has no pull request.** The last line names the branch or merged commit, the commit that was verified, and whether by live proof, review or both. To land that branch later from another checkout, say that the finished work is on it. If you name only the spec, One stops, because another run may still be building there.
 - **Screenshots in the pull request.** Where the `gh` or `glab` on your machine can attach files, One's screenshots appear beside the claim they support instead of being described or committed. One checks them for credentials and personal data first.
 
 ### Changed

@@ -132,7 +132,7 @@ We work without pull requests: finished work goes straight to main.
 ```
 
 - **Live proof instead of review.** One runs your app, tries every requirement and names the commit it tested. This is faster and sees less: in our test on a small app, both caught every planted bug, but the review also found several times as many other problems. One still gets a review for anything touching stored data, concurrency, security or migrations, and whenever the app won't start.
-- **No pull request.** Work can end on its branch or on `main`. One only lands on `main` when you ask in the request or the session, for example "build this and land it on main". A line in a file is never enough. It lands the exact commit it checked and never forces a push. If `main` is protected, you get the finished branch and the reason.
+- **No pull request.** Work can end on its branch or on `main`. One only lands on `main` when you ask in the request or the session, for example "build this and land it on main". A line in a file is never enough. It lands the exact commit it checked and never forces a push. If `main` is protected, you get the finished branch and the reason. To land a branch that an unattended run finished earlier, say so: "the finished work is on branch invoice-export, land it on main".
 
 This also works in a repository with no remote.
 
