@@ -4,7 +4,7 @@ All notable changes to the flow-next.
 
 Flow-Next changed shape with 5.0.0. One command, `/flow-next:flow`, reads whatever you have and picks the route, and `flow --auto` runs the same route unattended. If you are arriving from 4.x, start with [the 5.0.0 entry](#flow-next-500---2026-09-12) and [the flow skill](plugins/flow-next/skills/flow-next-flow/SKILL.md) before reading the items below.
 
-## [flow 1.1.0] - 2026-12-31
+## [flow 1.1.0] - 2027-01-01
 
 You can now tell Flow-Next One how you want to work: skip the second model's review, skip the pull request, or both. Say it in a request, or put one line in `CLAUDE.md` or `AGENTS.md` for the whole team. If you say nothing, One reviews your features and opens a pull request as before.
 
