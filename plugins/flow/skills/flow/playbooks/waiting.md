@@ -1,6 +1,6 @@
 # Waiting
 
-A spec may wait on others with one frontmatter line, `after: [<spec-id>, ...]`, kept on one line. It is ready when every id it names is a finished spec on the default branch's latest remote state; an id still in `open/` or `parked/`, or only on an unmerged branch, is not finished, and an id that exists nowhere is unknown and is reported. `grep -H '^after:' .flow/specs/open/*.md` reads every relation among waiting specs, and `tsort` orders them and names a loop (read its messages, not its exit code; order by reading where it is missing).
+A spec may wait on others with one frontmatter line, `after: [<spec-id>, ...]`, kept on one line. It is ready when every id it names is a finished spec on the default branch's latest remote state (the local branch when there is no remote); an id still in `open/` or `parked/`, or only on an unmerged branch, is not finished, and an id that exists nowhere is unknown and is reported. `grep -H '^after:' .flow/specs/open/*.md` reads every relation among waiting specs, and `tsort` orders them and names a loop (read its messages, not its exit code; order by reading where it is missing).
 
 When writing or changing an `after` line, check for a loop and stop on one. Dropping a waiting spec deletes its file and fixes every `after` that names it, in any spec folder, in the same commit.
 

@@ -122,6 +122,20 @@ Set the effort for all delegated work with `Budget: medium` in your instruction 
 
 For work spanning multiple pull requests, give One a [goal](https://flow-next.dev/one/goals/). Each change gets its own spec and pull request. One needs your permission to [merge](https://flow-next.dev/one/pull-requests-and-landing/#land-the-change). When the last PR merges, One checks the whole result against the goal.
 
+## Working without a review or a pull request
+
+A second model reviews your features and the work ends at a pull request, unless you say otherwise. You can change either one for a single request, or for the whole team with a line in `CLAUDE.md` or `AGENTS.md`.
+
+```text
+Live proof is enough to check ordinary changes.
+We work without pull requests: finished work goes straight to main.
+```
+
+- **Live proof instead of review.** One runs your app, tries every requirement and names the commit it tested. This is faster and sees less: in our test on a small app, both caught every planted bug, but the review also found several times as many other problems. One still gets a review for anything touching stored data, concurrency, security or migrations, and whenever the app won't start.
+- **No pull request.** Work can end on its branch or on `main`. One only lands on `main` when you ask in the request or the session, for example "build this and land it on main". A line in a file is never enough. It lands the exact commit it checked and never forces a push. If `main` is protected, you get the finished branch and the reason. To land a branch that an unattended run finished earlier, say so: "the finished work is on branch invoice-export, land it on main".
+
+This also works in a repository with no remote.
+
 ## If you also use Flow-Next Classic
 
 Use one plugin per repository, One (`flow`) or Classic (`flow-next`). In Claude Code, merge the following settings into `.claude/settings.local.json`. Leave the rest of your settings as they are.

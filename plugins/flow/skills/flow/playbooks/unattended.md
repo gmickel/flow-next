@@ -20,7 +20,7 @@ Stages are `spec`, `build`, `review`, `pr`, and `land`; use `-` for `spec` or `s
 
 - `ADVANCED`: the spec has merged (`merged=<sha>`), or its PR entered a merge queue. When this run merged the work of a spec living in another repository and could not file the spec there, `reason` says so and names the branch.
 - `NO_WORK`: nothing eligible to run.
-- `DEFERRED_TO_LAND`: the PR is open, waiting on merge consent or the caller.
+- `DEFERRED_TO_LAND`: the PR is open, or the work is finished on its branch where `skip-review-or-pr.md` applies, waiting on merge consent or the caller.
 - `BLOCKED`: a transient failure or an expired wait stopped the run; running the same invocation again is safe.
 - `ASKED`: posted closing questions on an issue that missed the bar and moved it out of ready.
 - `NEEDS_HUMAN`: stopped for a person on any other decision or failure after posting and un-readying the item.

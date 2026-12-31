@@ -12,7 +12,7 @@ Be plain about limits and gaps: state what was not verified, where you looked, a
 
 ## Visual shapes
 
-Use plain markdown shapes that render identically in terminals and on every forge; never emit images or HTML. Add a shape only when it lands faster than a paragraph, place it beside the one or two sentences it supports, and include only the nodes needed for the current question. Every path, symbol, or relationship must come from files or state you actually read.
+Use plain markdown shapes that render identically in terminals and on every forge; never emit generated images or HTML. Captured screenshots and recordings of the running app are evidence, not visuals, and are welcome (`prove-live.md`). Add a shape only when it lands faster than a paragraph, place it beside the one or two sentences it supports, and include only the nodes needed for the current question. Every path, symbol, or relationship must come from files or state you actually read.
 
 - **Table:** comparing options or listing short enumerable facts; keep explanations in surrounding prose, not inside cells.
 - **Indented text tree:** file layout, module ownership, or a call or component hierarchy, with one-line roles.
