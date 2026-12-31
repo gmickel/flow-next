@@ -16,7 +16,7 @@ A person or a team convention can now choose each of the two, in one plain sente
 - **R3:** Work can end on its branch or on the default branch without a PR. A branch is pushed when the repository has a remote. The hand-back carries what the PR body would have held.
 - **R4:** Landing on the default branch needs consent given in this session or invocation. A convention chooses this ending and never authorises it. Without consent the run stops on the branch and says the work is ready.
 - **R5:** Landing is a fast-forward of the exact commit that was checked, never a forced push. Errors: the default branch moved → bring the branch up to date, check the new commit again, try once more, then stop as `BLOCKED`; the remote refuses the push → the work stays on a pushed branch, no PR is opened instead, and the refusal is reported.
-- **R6:** The two choices are independent, and what the person asks for now wins over the convention. Goals and their children keep PRs.
+- **R6:** The two choices are independent, and what the person asks for now wins over the convention. Goals and their children keep PRs, and so does a spec whose `repo` names another repository.
 - **R7:** Without a remote, the local default branch is the target under the same consent and checks. Uncommitted changes the run did not make stay exactly as they are.
 - **R8:** Unattended, the terminal line keeps its codes. `reason` starts with `branch= head= verified= by=`, `merged= verified= by=`, or `pr= verified= by=`, with full commits. `verified` is the one commit on which every check named in `by` passed.
 - **R9:** Live proof leaves one line, `Flow-Proof: <commit, 40 hex> <PASS|FAIL|INCONCLUSIVE>`, wherever the `Flow-Review:` lines go. This is also how `fn-350-one-screenshots-inline-in-the-pr-live` R3 names the commit.
@@ -28,7 +28,7 @@ A person or a team convention can now choose each of the two, in one plain sente
 - No setting, flag or new command; the choice is a sentence.
 - No merge queue, scheduling or recovery in One. A caller that runs several specs at once should let each end on its branch and land them itself.
 - No fields or wording for a particular caller.
-- Goals without PRs, and a standing consent to land that lives in a file, are not part of this.
+- Goals and cross-repository specs without PRs (filing such a spec at home relies on the work's PR), and a standing consent to land that lives in a file, are not part of this.
 - No Classic changes.
 
 ## Decision Context

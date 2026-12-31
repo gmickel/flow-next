@@ -1,12 +1,12 @@
 # Skip Review or the PR
 
-Read this when the request or the team's convention asks for live proof in place of review, or for an ending other than an open PR. The two choices are independent: take only the one that was asked for and keep the default for the other. What the person asks for now wins over the convention. Where this file and another playbook differ on that choice, this file applies. Goals and their children keep PRs.
+Read this when the request or the team's convention asks for live proof in place of review, or for an ending other than an open PR. The two choices are independent: take only the one that was asked for and keep the default for the other. What the person asks for now wins over the convention. Where this file and another playbook differ on that choice, this file applies. Goals and their children keep PRs, and so does a spec whose `repo` names another repository.
 
 ## Live proof in place of review
 
-Run `prove-live.md` on the committed change and drive every criterion a user can observe. A failure is fixed, committed and proven again. Changes `review.md` always reviews (persisted or shared state, concurrency, security, data layout, migrations) are still reviewed, unless the person waives review for this change in this session or invocation; a convention cannot waive it.
+Run `prove-live.md` on the committed change and drive every criterion a user can observe. A failure is fixed, committed and proven again. Proof that passes replaces the review, also for a multi-file feature. A change that touches persisted or shared state, concurrency, security, data layout or migrations is still reviewed, unless the person waives review for this change in this session or invocation; a convention cannot waive it.
 
-Proof counts only when it passed on the exact commit being delivered. When the app cannot start, sign-in is missing, or a criterion could not be driven, it is inconclusive: run the review instead, and say so. A criterion with nothing to observe is covered by its tests, named as such.
+Proof counts only when it passed on the exact commit being delivered, so make every other commit first, filing the spec included. When the app cannot start, sign-in is missing, or a criterion could not be driven, it is inconclusive: run the review instead, and say so. A criterion with nothing to observe is covered by its tests, named as such.
 
 Record the `Flow-Proof:` line from `prove-live.md`, beside `Flow-Review: <same commit> UNREVIEWED` when no review ran.
 
@@ -23,6 +23,6 @@ The terminal line keeps its codes. Put these in `reason`, first and in this orde
 
 - Finished on a branch: `DEFERRED_TO_LAND`, `stage=review`, `branch=<name> head=<sha> verified=<sha> by=<checks>`.
 - Landed on the default branch: `ADVANCED`, `stage=land`, `merged=<sha> verified=<sha> by=<checks>`.
-- An open PR checked by live proof: `DEFERRED_TO_LAND`, `stage=pr`, `pr=<number> verified=<sha> by=<checks>`.
+- An open PR, by live proof or the review that replaced it: `DEFERRED_TO_LAND`, `stage=pr`, `pr=<number> verified=<sha> by=<checks>`.
 
 `verified` is the one commit on which every check named in `by` passed. `by` is `live`, `review`, `live+review`, or `none` when `review.md` leaves the change unreviewed and nothing was proven; then omit `verified`. The default branch moving twice ends as `BLOCKED`. A refused push, or inconclusive proof with no reviewer to reach, ends as `NEEDS_HUMAN`; name the branch and head there too, so the work can be picked up.
