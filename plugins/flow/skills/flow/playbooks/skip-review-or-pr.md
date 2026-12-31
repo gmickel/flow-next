@@ -1,4 +1,4 @@
-# Deliver Another Way
+# Skip Review or the PR
 
 Read this when the request or the team's convention asks for live proof in place of review, or for an ending other than an open PR. The two choices are independent: take only the one that was asked for and keep the default for the other. What the person asks for now wins over the convention. Where this file and another playbook differ on that choice, this file applies. Goals and their children keep PRs.
 
