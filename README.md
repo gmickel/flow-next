@@ -208,7 +208,7 @@ Follow the instructions in the project you're working on. This repository's `AGE
 | [Models and orchestration](https://flow-next.dev/one/models-and-orchestration/) | [Model routing](https://flow-next.dev/guides/model-routing/) · [Review backends](https://flow-next.dev/reference/review-backends/) |
 | [Running unattended](https://flow-next.dev/one/running-unattended/) · [Goals](https://flow-next.dev/one/goals/) | [Going autonomous](https://flow-next.dev/autonomy/going-autonomous/) · [For teams](https://flow-next.dev/guides/for-teams/) |
 | [Commands by host](https://flow-next.dev/one/commands-by-host/) · [FAQ](https://flow-next.dev/one/faq/) | [Configuration](https://flow-next.dev/flowctl/configuration/) · [CLI reference](https://flow-next.dev/flowctl/cli-reference/) · [Regulated environments](https://flow-next.dev/guides/regulated-environments/) |
-| [One 1.0.0](https://github.com/gmickel/flow-next/tree/flow-v1.0.0) · [Plugin](plugins/flow/README.md) | [Release highlights](https://flow-next.dev/releases/changelog/) · [Full changelog](CHANGELOG.md) · [Runtime docs](plugins/flow-next/docs/README.md) |
+| [What's new](https://flow-next.dev/one/whats-new/) · [Plugin](plugins/flow/README.md) | [Release highlights](https://flow-next.dev/releases/changelog/) · [Full changelog](CHANGELOG.md) · [Runtime docs](plugins/flow-next/docs/README.md) |
 
 ## License
 
